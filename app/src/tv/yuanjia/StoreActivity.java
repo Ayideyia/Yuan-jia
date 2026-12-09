@@ -1,6 +1,7 @@
 package tv.yuanjia;
 
 import android.app.Activity;
+import android.content.Context;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
@@ -26,6 +27,11 @@ abstract class StoreActivity extends Activity {
             onDownloadsChanged();
         }
     };
+
+    @Override
+    protected void attachBaseContext(Context newBase) {
+        super.attachBaseContext(Screen.wrap(newBase));
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
