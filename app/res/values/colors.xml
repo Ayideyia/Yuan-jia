@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="page">#E7DDD0</color>
+    <color name="ink">#1B1612</color>
+    <color name="muted">#8A7B6C</color>
+    <color name="rule">#D3C4B2</color>
+    <color name="accent">#C4452D</color>
+    <color name="star">#9A6B24</color>
+    <color name="paper">#F6F0E7</color>
+    <color name="cover">#221C17</color>
+    <color name="cover_ink">#F6F0E6</color>
+    <color name="cover_soft">#D5C6B6</color>
+    <color name="cover_gold">#E6C27A</color>
+    <color name="cover_cream">#F3E6D4</color>
+    <color name="white">#FFFFFF</color>
+</resources>

@@ -1,0 +1,738 @@
+{
+  "categories": [
+    {
+      "id": "影音",
+      "apps": [
+        {
+          "name": "SmartTube",
+          "description": "专为 Android TV 打造的 YouTube 客户端，无广告、支持 SponsorBlock，遥控器操作友好",
+          "stars": 37050,
+          "license": "MIT",
+          "notes": "所有 GitHub Release 均标记为 pre-release，按 beta/stable 命名区分；此处取最新 stable 版",
+          "tv_friendly": true,
+          "latest_release": {
+            "version": "32.80s",
+            "published_at": "2026-11-19",
+            "prerelease": false
+          },
+          "downloads": {
+            "arm64-v8a": "https://github.com/yuliskov/SmartTube/releases/download/32.80s/SmartTube_stable_32.80_arm64-v8a.apk",
+            "armeabi-v7a": "https://github.com/yuliskov/SmartTube/releases/download/32.80s/SmartTube_stable_32.80_armeabi-v7a.apk",
+            "x86": "https://github.com/yuliskov/SmartTube/releases/download/32.80s/SmartTube_stable_32.80_x86.apk",
+            "universal": "https://github.com/yuliskov/SmartTube/releases/download/32.80s/SmartTube_stable_32.80_universal.apk"
+          }
+        },
+        {
+          "name": "CloudStream",
+          "description": "基于扩展源的影视/动漫聚合播放器",
+          "stars": 11551,
+          "license": "GPL-3.0",
+          "notes": "内容来自第三方扩展源，请注意版权合规",
+          "tv_friendly": true,
+          "latest_release": {
+            "version": "v4.9.1",
+            "published_at": "2026-11-09",
+            "prerelease": false
+          },
+          "downloads": {
+            "universal": "https://github.com/recloudstream/cloudstream/releases/download/v4.9.1/4.9.1.apk"
+          }
+        },
+        {
+          "name": "NuvioTV",
+          "description": "面向 Android TV 的影视流媒体客户端",
+          "stars": 3833,
+          "license": "GPL-3.0",
+          "tv_friendly": true,
+          "latest_release": {
+            "version": "1.1.1",
+            "published_at": "2026-11-21",
+            "prerelease": false
+          },
+          "downloads": {
+            "arm64-v8a": "https://github.com/NuvioMedia/NuvioTV/releases/download/1.1.1/app-full-arm64-v8a-release.apk",
+            "armeabi-v7a": "https://github.com/NuvioMedia/NuvioTV/releases/download/1.1.1/app-full-armeabi-v7a-release.apk",
+            "x86": "https://github.com/NuvioMedia/NuvioTV/releases/download/1.1.1/app-full-x86-release.apk",
+            "universal": "https://github.com/NuvioMedia/NuvioTV/releases/download/1.1.1/app-full-universal-release.apk",
+            "x86_64": "https://github.com/NuvioMedia/NuvioTV/releases/download/1.1.1/app-full-x86_64-release.apk"
+          }
+        },
+        {
+          "name": "Ghosten Player",
+          "description": "支持网盘直连、元数据刮削、IPTV 的视频播放器，提供 TV 版 APK",
+          "stars": 3506,
+          "license": "AGPL-3.0",
+          "tv_friendly": true,
+          "latest_release": {
+            "version": "v2.4.7",
+            "published_at": "2026-09-22",
+            "prerelease": false
+          },
+          "downloads": {
+            "arm64-v8a": "https://github.com/GhostenEditor/Ghosten-Player/releases/download/v2.4.7/app-arm64-v8a-release.apk",
+            "armeabi-v7a": "https://github.com/GhostenEditor/Ghosten-Player/releases/download/v2.4.7/app-armeabi-v7a-release.apk",
+            "tv_arm64-v8a": "https://github.com/GhostenEditor/Ghosten-Player/releases/download/v2.4.7/app-arm64-v8a-tv-release.apk",
+            "tv_armeabi-v7a": "https://github.com/GhostenEditor/Ghosten-Player/releases/download/v2.4.7/app-armeabi-v7a-tv-release.apk"
+          }
+        },
+        {
+          "name": "Just (Video) Player",
+          "description": "基于 ExoPlayer 的简洁本地/网络视频播放器",
+          "stars": 2844,
+          "license": "Unlicense",
+          "tv_friendly": true,
+          "latest_release": {
+            "version": "v0.220",
+            "published_at": "2026-11-12",
+            "prerelease": false
+          },
+          "downloads": {
+            "universal": "https://github.com/moneytoo/Player/releases/download/v0.220/Just.Player.v0.220.apk",
+            "legacy_universal": "https://github.com/moneytoo/Player/releases/download/v0.220/Just.Player.v0.220-legacy.apk"
+          }
+        },
+        {
+          "name": "mpv-android",
+          "description": "mpv 播放器的 Android 移植版，格式支持广",
+          "stars": 3768,
+          "license": "MIT",
+          "tv_friendly": true,
+          "latest_release": {
+            "version": "2026-09-17",
+            "published_at": "2026-09-17",
+            "prerelease": false
+          },
+          "downloads": {
+            "arm64-v8a": "https://github.com/mpv-android/mpv-android/releases/download/2026-09-17/app-default-arm64-v8a-release.apk",
+            "armeabi-v7a": "https://github.com/mpv-android/mpv-android/releases/download/2026-09-17/app-default-armeabi-v7a-release.apk",
+            "x86": "https://github.com/mpv-android/mpv-android/releases/download/2026-09-17/app-default-x86-release.apk",
+            "universal": "https://github.com/mpv-android/mpv-android/releases/download/2026-09-17/app-default-universal-release.apk",
+            "allstorage_universal": "https://github.com/mpv-android/mpv-android/releases/download/2026-09-17/app-allstorage-universal-release.apk",
+            "x86_64": "https://github.com/mpv-android/mpv-android/releases/download/2026-09-17/app-default-x86_64-release.apk"
+          }
+        },
+        {
+          "name": "Nova Video Player",
+          "description": "本地与网络共享（SMB/UPnP）视频播放器，带刮削信息墙",
+          "stars": 4874,
+          "license": "Apache-2.0",
+          "notes": "源码以 git submodule 形式分布在同组织的多个仓库中",
+          "tv_friendly": true,
+          "latest_release": {
+            "version": "v6.6.11",
+            "published_at": "2026-12-07",
+            "prerelease": false
+          },
+          "downloads": {
+            "arm64-v8a": "https://github.com/nova-video-player/aos-AVP/releases/download/v6.6.11/org.courville.nova-2677205-6.6.11-20261207.2233-arm64-v8a-release.apk",
+            "armeabi-v7a": "https://github.com/nova-video-player/aos-AVP/releases/download/v6.6.11/org.courville.nova-2677205-6.6.11-20261207.2233-armeabi-v7a-release.apk",
+            "x86": "https://github.com/nova-video-player/aos-AVP/releases/download/v6.6.11/org.courville.nova-2677205-6.6.11-20261207.2233-x86-release.apk",
+            "universal": "https://github.com/nova-video-player/aos-AVP/releases/download/v6.6.11/org.courville.nova-2677205-6.6.11-20261207.2233-universal-release.apk",
+            "x86_64": "https://github.com/nova-video-player/aos-AVP/releases/download/v6.6.11/org.courville.nova-2677205-6.6.11-20261207.2233-x86_64-release.apk"
+          }
+        },
+        {
+          "name": "VLC for Android",
+          "description": "老牌全格式播放器，官方支持 Android TV 界面",
+          "stars": 4204,
+          "license": "GPL-2.0",
+          "notes": "GitHub 仓库没有 Releases，APK 取自 VideoLAN 官方下载站",
+          "tv_friendly": true,
+          "latest_release": {
+            "version": "3.7.2",
+            "published_at": "2026-10-14",
+            "prerelease": false
+          },
+          "downloads": {
+            "arm64-v8a": "https://download.videolan.org/pub/videolan/vlc-android/3.7.2/VLC-Android-3.7.2-arm64-v8a.apk",
+            "armeabi-v7a": "https://download.videolan.org/pub/videolan/vlc-android/3.7.2/VLC-Android-3.7.2-armeabi-v7a.apk",
+            "x86": "https://download.videolan.org/pub/videolan/vlc-android/3.7.2/VLC-Android-3.7.2-x86.apk",
+            "x86_64": "https://download.videolan.org/pub/videolan/vlc-android/3.7.2/VLC-Android-3.7.2-x86_64.apk"
+          }
+        },
+        {
+          "name": "Next Player",
+          "description": "基于 Media3 的现代本地视频播放器",
+          "stars": 4887,
+          "license": "GPL-3.0",
+          "tv_friendly": true,
+          "latest_release": {
+            "version": "v0.21.0",
+            "published_at": "2026-11-14",
+            "prerelease": false
+          },
+          "downloads": {
+            "arm64-v8a": "https://github.com/anilbeesetti/nextplayer/releases/download/v0.21.0/nextplayer-v0.21.0-arm64-v8a.apk",
+            "armeabi-v7a": "https://github.com/anilbeesetti/nextplayer/releases/download/v0.21.0/nextplayer-v0.21.0-armeabi-v7a.apk",
+            "x86": "https://github.com/anilbeesetti/nextplayer/releases/download/v0.21.0/nextplayer-v0.21.0-x86.apk",
+            "universal": "https://github.com/anilbeesetti/nextplayer/releases/download/v0.21.0/nextplayer-v0.21.0-universal.apk",
+            "x86_64": "https://github.com/anilbeesetti/nextplayer/releases/download/v0.21.0/nextplayer-v0.21.0-x86_64.apk"
+          }
+        },
+        {
+          "name": "OwnTV",
+          "description": "原生 Android TV IPTV 播放器，支持 M3U 与 EPG",
+          "stars": 948,
+          "license": "GPL-3.0",
+          "tv_friendly": true,
+          "latest_release": {
+            "version": "v5.2.2",
+            "published_at": "2026-11-09",
+            "prerelease": false
+          },
+          "downloads": {
+            "universal": "https://github.com/ahXN00/OwnTV/releases/download/v5.2.2/OwnTV.apk",
+            "x86_64": "https://github.com/ahXN00/OwnTV/releases/download/v5.2.2/OwnTV-x86_64-v5.2.2.apk"
+          }
+        },
+        {
+          "name": "Megacubo",
+          "description": "跨平台 IPTV 播放器，支持 M3U 列表和节目单",
+          "stars": 637,
+          "license": "GPL-3.0",
+          "tv_friendly": true,
+          "latest_release": {
+            "version": "v17.8.2",
+            "published_at": "2026-12-09",
+            "prerelease": false
+          },
+          "downloads": {
+            "universal": "https://github.com/EdenwareApps/Megacubo/releases/download/v17.8.2/Megacubo_17.8.2_android.apk"
+          }
+        },
+        {
+          "name": "yourTV",
+          "description": "安卓电视直播应用，支持 IPTV 与网页视频，可自定义源",
+          "stars": 1362,
+          "license": "MIT",
+          "tv_friendly": true,
+          "latest_release": {
+            "version": "v2.4.3",
+            "published_at": "2026-07-03",
+            "prerelease": false
+          },
+          "downloads": {
+            "universal": "https://github.com/horsemail/yourtv/releases/download/v2.4.3/yourtv_v2.4.3.apk"
+          }
+        },
+        {
+          "name": "HTV",
+          "description": "免费无广告的电视直播 App，手机与电视盒子通用",
+          "stars": 881,
+          "license": "Apache-2.0",
+          "tv_friendly": true,
+          "latest_release": {
+            "version": "v6.0.8",
+            "published_at": "2026-11-11",
+            "prerelease": false
+          },
+          "downloads": {
+            "armeabi-v7a": "https://github.com/HTWMedia/HTV/releases/download/v6.0.8/HTV-6.0.8-armeabi-v7a.apk",
+            "universal": "https://github.com/HTWMedia/HTV/releases/download/v6.0.8/HTV-6.0.8.apk"
+          }
+        },
+        {
+          "name": "Jellyfin for Android TV",
+          "description": "Jellyfin 官方 Android TV 客户端",
+          "stars": 4791,
+          "license": "GPL-2.0",
+          "tv_friendly": true,
+          "latest_release": {
+            "version": "v0.20.2",
+            "published_at": "2026-12-07",
+            "prerelease": false
+          },
+          "downloads": {
+            "universal": "https://github.com/jellyfin/jellyfin-androidtv/releases/download/v0.20.2/jellyfin-androidtv-v0.20.2-release.apk"
+          }
+        },
+        {
+          "name": "Wholphin",
+          "description": "第三方开源 Jellyfin Android TV 客户端",
+          "stars": 3485,
+          "license": "GPL-2.0",
+          "tv_friendly": true,
+          "latest_release": {
+            "version": "v1.1.2",
+            "published_at": "2026-11-20",
+            "prerelease": false
+          },
+          "downloads": {
+            "arm64-v8a": "https://github.com/damontecres/Wholphin/releases/download/v1.1.2/Wholphin-arm64-v8a.apk",
+            "armeabi-v7a": "https://github.com/damontecres/Wholphin/releases/download/v1.1.2/Wholphin-armeabi-v7a.apk",
+            "universal": "https://github.com/damontecres/Wholphin/releases/download/v1.1.2/Wholphin.apk",
+            "x86_64": "https://github.com/damontecres/Wholphin/releases/download/v1.1.2/Wholphin-x86_64.apk"
+          }
+        },
+        {
+          "name": "Streamyfin",
+          "description": "基于 Expo 的现代 Jellyfin 客户端，提供 TV 版 APK",
+          "stars": 5413,
+          "license": "MPL-2.0",
+          "tv_friendly": true,
+          "latest_release": {
+            "version": "v0.55.2",
+            "published_at": "2026-10-16",
+            "prerelease": false
+          },
+          "downloads": {
+            "tv_universal": "https://github.com/streamyfin/streamyfin/releases/download/v0.55.2/streamyfin-android-tv-apk.apk",
+            "phone_universal": "https://github.com/streamyfin/streamyfin/releases/download/v0.55.2/streamyfin-android-phone-apk.apk"
+          }
+        },
+        {
+          "name": "Kodi",
+          "description": "著名的开源家庭影院媒体中心，电视盒子常用",
+          "stars": 21600,
+          "license": "GPL-2.0",
+          "notes": "GitHub Releases 没有 APK 资产，APK 取自 Kodi 官方镜像站",
+          "tv_friendly": true,
+          "latest_release": {
+            "version": "21.3 Omega",
+            "published_at": "2025-12-13",
+            "prerelease": false
+          },
+          "downloads": {
+            "arm64-v8a": "https://mirrors.kodi.tv/releases/android/arm64-v8a/kodi-21.3-Omega-arm64-v8a.apk",
+            "armeabi-v7a": "https://mirrors.kodi.tv/releases/android/arm/kodi-21.3-Omega-armeabi-v7a.apk",
+            "x86": "https://mirrors.kodi.tv/releases/android/x86/kodi-21.3-Omega-x86.apk"
+          }
+        },
+        {
+          "name": "Immich Android TV",
+          "description": "自托管相册 Immich 的 Android TV 客户端",
+          "stars": 944,
+          "license": "GPL-3.0",
+          "tv_friendly": true,
+          "latest_release": {
+            "version": "v7.0.0",
+            "published_at": "2026-11-13",
+            "prerelease": false
+          },
+          "downloads": {
+            "universal": "https://github.com/giejay/Immich-Android-TV/releases/download/v7.0.0/ImmichTV-7.0.0.apk"
+          }
+        },
+        {
+          "name": "Moonlight",
+          "description": "GameStream/Sunshine 游戏串流客户端，支持 Android TV",
+          "stars": 7757,
+          "license": "GPL-3.0",
+          "tv_friendly": true,
+          "latest_release": {
+            "version": "v12.2",
+            "published_at": "2026-09-12",
+            "prerelease": false
+          },
+          "downloads": {
+            "universal": "https://github.com/moonlight-stream/moonlight-android/releases/download/v12.2/app-nonRoot-release.apk",
+            "root_universal": "https://github.com/moonlight-stream/moonlight-android/releases/download/v12.2/app-root-release.apk"
+          }
+        },
+        {
+          "name": "JellyBox Player",
+          "description": "Navidrome/Jellyfin/Emby 音乐播放器，Android TV 上有专为遥控器设计的电视界面",
+          "stars": 909,
+          "license": "AGPL-3.0",
+          "notes": "手机和电视共用同一个 APK，在电视上自动使用电视界面",
+          "tv_friendly": true,
+          "latest_release": {
+            "version": "v2.13.0",
+            "published_at": "2026-11-25",
+            "prerelease": false
+          },
+          "downloads": {
+            "universal": "https://github.com/avdept/JellyBoxPlayer/releases/download/v2.13.0/jellybox-universal.apk"
+          }
+        },
+        {
+          "name": "ZL-Music TV",
+          "description": "面向 Android TV/电视盒子的大屏音乐播放器（洛雪音乐生态二开），支持遥控器焦点导航和手机扫码控制",
+          "stars": 272,
+          "license": "Apache-2.0",
+          "notes": "基于洛雪音乐手机版二次开发；在线音乐来自第三方平台，请注意版权与平台条款",
+          "tv_friendly": true,
+          "latest_release": {
+            "version": "v1.9.33",
+            "published_at": "2026-12-07",
+            "prerelease": false
+          },
+          "downloads": {
+            "arm64-v8a": "https://github.com/kaosZL/ZL_Musicos/releases/download/v1.9.33/ZL-Musicos-v1.9.33-arm64-v8a.apk",
+            "armeabi-v7a": "https://github.com/kaosZL/ZL_Musicos/releases/download/v1.9.33/ZL-Musicos-v1.9.33-armeabi-v7a.apk",
+            "x86": "https://github.com/kaosZL/ZL_Musicos/releases/download/v1.9.33/ZL-Musicos-v1.9.33-x86.apk",
+            "x86_64": "https://github.com/kaosZL/ZL_Musicos/releases/download/v1.9.33/ZL-Musicos-v1.9.33-x86_64.apk",
+            "universal": "https://github.com/kaosZL/ZL_Musicos/releases/download/v1.9.33/ZL-Musicos-v1.9.33-universal.apk"
+          }
+        }
+      ]
+    },
+    {
+      "id": "桌面",
+      "apps": [
+        {
+          "name": "Aerial TV",
+          "description": "参照 tvOS 设计的开源 Android TV 桌面，无广告",
+          "stars": 14348,
+          "license": "MIT",
+          "tv_friendly": true,
+          "latest_release": {
+            "version": "v2.27",
+            "published_at": "2026-12-08",
+            "prerelease": false
+          },
+          "downloads": {
+            "standard_universal": "https://github.com/pengchujin/aerial-tv/releases/download/v2.27/aerial-standard.apk",
+            "guard_universal": "https://github.com/pengchujin/aerial-tv/releases/download/v2.27/aerial-guard.apk",
+            "lite_universal": "https://github.com/pengchujin/aerial-tv/releases/download/v2.27/aerial-lite.apk"
+          }
+        },
+        {
+          "name": "AndroidTVLauncher",
+          "description": "Leanback 风格的电视桌面",
+          "stars": 3140,
+          "license": "GPL-3.0",
+          "notes": "最新版本发布于 2020 年，项目较久未更新",
+          "tv_friendly": true,
+          "latest_release": {
+            "version": "2.1",
+            "published_at": "2020-03-16",
+            "prerelease": false
+          },
+          "downloads": {
+            "universal": "https://github.com/JackyAndroid/AndroidTVLauncher/releases/download/2.1/app.apk"
+          }
+        },
+        {
+          "name": "Lightning Launcher",
+          "description": "Android TV 替代桌面",
+          "stars": 681,
+          "license": "GPL-3.0",
+          "tv_friendly": true,
+          "latest_release": {
+            "version": "10.0.1",
+            "published_at": "2026-07-13",
+            "prerelease": false
+          },
+          "downloads": {
+            "universal": "https://github.com/threethan/LightningLauncher/releases/download/10.0.1/LightningLauncher.apk"
+          }
+        },
+        {
+          "name": "LTvLauncher",
+          "description": "极简开源 Android TV 桌面，带流量小组件与屏保",
+          "stars": 517,
+          "license": "GPL-3.0",
+          "tv_friendly": true,
+          "latest_release": {
+            "version": "v2026.12.06",
+            "published_at": "2026-12-05",
+            "prerelease": false
+          },
+          "downloads": {
+            "arm64-v8a": "https://github.com/leanbitlab-org/LtvLauncher/releases/download/v2026.12.06/LTvLauncher-arm64-v8a-release.apk",
+            "armeabi-v7a": "https://github.com/leanbitlab-org/LtvLauncher/releases/download/v2026.12.06/LTvLauncher-armeabi-v7a-release.apk",
+            "universal": "https://github.com/leanbitlab-org/LtvLauncher/releases/download/v2026.12.06/LTvLauncher-universal-release.apk"
+          }
+        },
+        {
+          "name": "Tigris",
+          "description": "tvOS 风格 Android TV 桌面",
+          "stars": 711,
+          "license": "MIT",
+          "tv_friendly": true,
+          "latest_release": {
+            "version": "v2.0.30",
+            "published_at": "2026-12-02",
+            "prerelease": false
+          },
+          "downloads": {
+            "standard_universal": "https://github.com/lesnolie/Tigris/releases/download/v2.0.30/Tigris-v2.0.30.apk",
+            "guard_universal": "https://github.com/lesnolie/Tigris/releases/download/v2.0.30/Tigris-guard-v2.0.30.apk"
+          }
+        },
+        {
+          "name": "GenTV",
+          "description": "无广告的 Android TV 桌面，可用手机安装和遥控",
+          "stars": 779,
+          "license": "MIT",
+          "tv_friendly": true,
+          "latest_release": {
+            "version": "v3.7.28",
+            "published_at": "2026-12-08",
+            "prerelease": false
+          },
+          "downloads": {
+            "universal": "https://github.com/Elaine-Lynn/GenTV/releases/download/v3.7.28/gentv-tv-v3.7.28-code50.apk"
+          }
+        }
+      ]
+    },
+    {
+      "id": "文件",
+      "apps": [
+        {
+          "name": "Ultimate File Manager",
+          "description": "文件管理器，单独提供 TV 版 APK",
+          "stars": 384,
+          "license": "GPL-3.0",
+          "tv_friendly": true,
+          "latest_release": {
+            "version": "v2.2.9",
+            "published_at": "2026-12-04",
+            "prerelease": false
+          },
+          "downloads": {
+            "tv_universal": "https://github.com/Kilowatch/ultimate-file-manager-pro/releases/download/v2.2.9/tv-foss-release.apk",
+            "mobile_universal": "https://github.com/Kilowatch/ultimate-file-manager-pro/releases/download/v2.2.9/mobile-foss-release.apk"
+          }
+        },
+        {
+          "name": "Fluffy",
+          "description": "面向电视的文件管理器，界面以电视为主，支持常见压缩包浏览与解压",
+          "stars": 232,
+          "license": "GPL-3.0",
+          "tv_friendly": true,
+          "latest_release": {
+            "version": "4.7.3",
+            "published_at": "2026-12-06",
+            "prerelease": false
+          },
+          "downloads": {
+            "arm64-v8a": "https://github.com/mlm-games/Fluffy/releases/download/4.7.3/fluffy-4.7.3-arm64-v8a.apk",
+            "armeabi-v7a": "https://github.com/mlm-games/Fluffy/releases/download/4.7.3/fluffy-4.7.3-armeabi-v7a.apk",
+            "x86": "https://github.com/mlm-games/Fluffy/releases/download/4.7.3/fluffy-4.7.3-x86.apk",
+            "x86_64": "https://github.com/mlm-games/Fluffy/releases/download/4.7.3/fluffy-4.7.3-x86_64.apk",
+            "universal": "https://github.com/mlm-games/Fluffy/releases/download/4.7.3/fluffy-4.7.3-universal.apk"
+          }
+        },
+        {
+          "name": "LocalSend",
+          "description": "局域网跨平台文件/文本传输工具",
+          "stars": 102933,
+          "license": "Apache-2.0",
+          "tv_friendly": true,
+          "latest_release": {
+            "version": "v1.19.0",
+            "published_at": "2026-11-24",
+            "prerelease": false
+          },
+          "downloads": {
+            "arm64-v8a": "https://github.com/localsend/localsend/releases/download/v1.19.0/LocalSend-1.19.0-android-arm64v8.apk",
+            "armeabi-v7a": "https://github.com/localsend/localsend/releases/download/v1.19.0/LocalSend-1.19.0-android-arm32v7.apk",
+            "x86_64": "https://github.com/localsend/localsend/releases/download/v1.19.0/LocalSend-1.19.0-android-x64.apk"
+          }
+        },
+        {
+          "name": "PlayBridge（TV Player）",
+          "description": "开源投屏套件：手机浏览，电视播放",
+          "stars": 419,
+          "license": "MPL-2.0",
+          "notes": "alpha 阶段；此处为 TV 端播放器",
+          "tv_friendly": true,
+          "latest_release": {
+            "version": "tv-player-v0.17.0",
+            "published_at": "2026-12-02",
+            "prerelease": false
+          },
+          "downloads": {
+            "arm64-v8a": "https://github.com/playbridgeapp/playbridge/releases/download/tv-player-v0.17.0/playbridge-tv-player-0.17.0-app-foss-arm64-v8a-release.apk",
+            "armeabi-v7a": "https://github.com/playbridgeapp/playbridge/releases/download/tv-player-v0.17.0/playbridge-tv-player-0.17.0-app-foss-armeabi-v7a-release.apk",
+            "universal": "https://github.com/playbridgeapp/playbridge/releases/download/tv-player-v0.17.0/playbridge-tv-player-0.17.0-app-foss-universal-release.apk"
+          }
+        },
+        {
+          "name": "Android AirPlay Server",
+          "description": "在 Android 设备上接收 AirPlay 投屏",
+          "stars": 1163,
+          "license": "GPL-3.0",
+          "tv_friendly": true,
+          "latest_release": {
+            "version": "v0.0.36",
+            "published_at": "2026-10-19",
+            "prerelease": false
+          },
+          "downloads": {
+            "universal": "https://github.com/jqssun/android-airplay-server/releases/download/v0.0.36/app-release.apk"
+          }
+        },
+        {
+          "name": "LibreTorrent",
+          "description": "开源 BT 下载客户端",
+          "stars": 4169,
+          "license": "GPL-3.0",
+          "tv_friendly": true,
+          "latest_release": {
+            "version": "4.1.1",
+            "published_at": "2026-07-24",
+            "prerelease": false
+          },
+          "downloads": {
+            "arm64-v8a": "https://github.com/proninyaroslav/libretorrent/releases/download/4.1.1/LibreTorrent-4.1.1-arm64-v8a.apk",
+            "armeabi-v7a": "https://github.com/proninyaroslav/libretorrent/releases/download/4.1.1/LibreTorrent-4.1.1-armeabi-v7a.apk",
+            "x86": "https://github.com/proninyaroslav/libretorrent/releases/download/4.1.1/LibreTorrent-4.1.1-x86.apk",
+            "universal": "https://github.com/proninyaroslav/libretorrent/releases/download/4.1.1/LibreTorrent-4.1.1-universal.apk",
+            "x86_64": "https://github.com/proninyaroslav/libretorrent/releases/download/4.1.1/LibreTorrent-4.1.1-x86_64.apk"
+          }
+        }
+      ]
+    },
+    {
+      "id": "工具",
+      "apps": [
+        {
+          "name": "MATVT",
+          "description": "用电视遥控器控制的 Android TV 虚拟鼠标",
+          "stars": 399,
+          "license": "GPL-3.0",
+          "notes": "最新的 v1.0.7-pre（2022 年）是预发布版，此处取最新正式版 v1.0.6",
+          "tv_friendly": true,
+          "latest_release": {
+            "version": "v1.0.6",
+            "published_at": "2021-10-10",
+            "prerelease": false
+          },
+          "downloads": {
+            "universal": "https://github.com/virresh/matvt/releases/download/v1.0.6/matvt-app-release-v1.0.6.apk"
+          }
+        },
+        {
+          "name": "OpenShelf",
+          "description": "Android TV 应用商店，从 GitHub 安装开源电视应用",
+          "stars": 1324,
+          "license": "GPL-3.0",
+          "tv_friendly": true,
+          "latest_release": {
+            "version": "v0.13.0",
+            "published_at": "2026-12-08",
+            "prerelease": false
+          },
+          "downloads": {
+            "universal": "https://github.com/wingedpanther/openshelf/releases/download/v0.13.0/OpenShelf.apk"
+          }
+        },
+        {
+          "name": "APKUpdater",
+          "description": "从 GitHub/F-Droid 等来源检查并更新已安装应用",
+          "stars": 4117,
+          "license": "GPL-3.0",
+          "tv_friendly": true,
+          "latest_release": {
+            "version": "0.0.604-ci",
+            "published_at": "2026-05-28",
+            "prerelease": false
+          },
+          "downloads": {
+            "universal": "https://github.com/rumboalla/apkupdater/releases/download/0.0.604-ci/com.apkupdater.ci-release.apk"
+          }
+        },
+        {
+          "name": "Flicky",
+          "description": "面向 Android TV 的 F-Droid 客户端，电视界面为主",
+          "stars": 490,
+          "license": "GPL-3.0",
+          "tv_friendly": true,
+          "latest_release": {
+            "version": "4.6.5",
+            "published_at": "2026-12-08",
+            "prerelease": false
+          },
+          "downloads": {
+            "arm64-v8a": "https://github.com/mlm-games/flicky/releases/download/4.6.5/flicky-4.6.5-arm64-v8a.apk",
+            "armeabi-v7a": "https://github.com/mlm-games/flicky/releases/download/4.6.5/flicky-4.6.5-armeabi-v7a.apk",
+            "x86": "https://github.com/mlm-games/flicky/releases/download/4.6.5/flicky-4.6.5-x86.apk",
+            "x86_64": "https://github.com/mlm-games/flicky/releases/download/4.6.5/flicky-4.6.5-x86_64.apk",
+            "universal": "https://github.com/mlm-games/flicky/releases/download/4.6.5/flicky-4.6.5-universal.apk"
+          }
+        },
+        {
+          "name": "LeanKeyboard",
+          "description": "专为 Android TV/机顶盒设计的遥控器键盘",
+          "stars": 418,
+          "license": "MIT",
+          "tv_friendly": true,
+          "latest_release": {
+            "version": "6.1.31",
+            "published_at": "2025-04-22",
+            "prerelease": false
+          },
+          "downloads": {
+            "universal": "https://github.com/yuliskov/LeanKeyboard/releases/download/6.1.31/LeanKeyboard_v6.1.31_playstore_r.apk"
+          }
+        }
+      ]
+    },
+    {
+      "id": "娱乐",
+      "apps": [
+        {
+          "name": "Lemuroid",
+          "description": "多合一复古游戏模拟器",
+          "stars": 4601,
+          "license": "GPL-3.0",
+          "notes": "支持手柄",
+          "tv_friendly": true,
+          "latest_release": {
+            "version": "1.17.0",
+            "published_at": "2026-04-21",
+            "prerelease": false
+          },
+          "downloads": {
+            "universal": "https://github.com/Swordfish90/Lemuroid/releases/download/1.17.0/lemuroid-app-free-dynamic-release.apk"
+          }
+        },
+        {
+          "name": "Zangetsu",
+          "description": "动漫、影视、漫画与轻小说聚合应用，单独提供 Android TV 版 APK",
+          "stars": 636,
+          "license": "GPL-3.0",
+          "notes": "内容来自第三方扩展源，请注意版权合规",
+          "tv_friendly": true,
+          "latest_release": {
+            "version": "v2.3.7",
+            "published_at": "2026-11-29",
+            "prerelease": false
+          },
+          "downloads": {
+            "tv_universal": "https://github.com/Spyou/Zangetsu/releases/download/v2.3.7/Zangetsu-v2.3.7-tv.apk",
+            "arm64-v8a": "https://github.com/Spyou/Zangetsu/releases/download/v2.3.7/Zangetsu-v2.3.7-arm64-v8a.apk",
+            "armeabi-v7a": "https://github.com/Spyou/Zangetsu/releases/download/v2.3.7/Zangetsu-v2.3.7-armeabi-v7a.apk",
+            "universal": "https://github.com/Spyou/Zangetsu/releases/download/v2.3.7/Zangetsu-v2.3.7-universal.apk"
+          }
+        },
+        {
+          "name": "Aves",
+          "description": "注重隐私与元数据的图库",
+          "stars": 5637,
+          "license": "BSD-3-Clause",
+          "tv_friendly": true,
+          "latest_release": {
+            "version": "v1.15.14",
+            "published_at": "2026-12-05",
+            "prerelease": false
+          },
+          "downloads": {
+            "arm64-v8a": "https://github.com/deckerst/aves/releases/download/v1.15.14/app-libre-arm64-v8a-release.apk",
+            "armeabi-v7a": "https://github.com/deckerst/aves/releases/download/v1.15.14/app-libre-armeabi-v7a-release.apk",
+            "x86_64": "https://github.com/deckerst/aves/releases/download/v1.15.14/app-libre-x86_64-release.apk"
+          }
+        },
+        {
+          "name": "Aerial Views",
+          "description": "Apple TV 风格航拍视频屏保",
+          "stars": 1244,
+          "license": "GPL-3.0",
+          "tv_friendly": true,
+          "latest_release": {
+            "version": "1.9.0",
+            "published_at": "2026-12-03",
+            "prerelease": false
+          },
+          "downloads": {
+            "universal": "https://github.com/theothernt/AerialViews/releases/download/1.9.0/aerial-views-1.9.0.apk"
+          }
+        }
+      ]
+    }
+  ]
+}
