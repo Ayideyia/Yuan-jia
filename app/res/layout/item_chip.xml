@@ -6,9 +6,9 @@
     android:gravity="center_vertical"
     android:orientation="horizontal"
     android:paddingLeft="10dp"
-    android:paddingTop="8dp"
+    android:paddingTop="13dp"
     android:paddingRight="10dp"
-    android:paddingBottom="8dp">
+    android:paddingBottom="13dp">
 
     <TextView
         android:id="@+id/chip_rank"
@@ -16,7 +16,7 @@
         android:layout_height="wrap_content"
         android:fontFamily="serif"
         android:textColor="@color/accent"
-        android:textSize="13sp"
+        android:textSize="15sp"
         android:textStyle="bold" />
 
     <TextView
@@ -28,7 +28,7 @@
         android:ellipsize="end"
         android:maxLines="1"
         android:textColor="@color/ink"
-        android:textSize="13sp" />
+        android:textSize="15sp" />
 
     <TextView
         android:id="@+id/chip_stars"
@@ -36,5 +36,5 @@
         android:layout_height="wrap_content"
         android:layout_marginLeft="6dp"
         android:textColor="@color/muted"
-        android:textSize="12sp" />
+        android:textSize="13sp" />
 </LinearLayout>

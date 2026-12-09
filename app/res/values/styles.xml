@@ -13,6 +13,12 @@
     <style name="ProxyDialog" parent="@android:style/Theme.Material.Light.Dialog.NoActionBar">
         <item name="android:windowBackground">@android:color/transparent</item>
         <item name="android:backgroundDimAmount">0.45</item>
+        <item name="android:windowAnimationStyle">@style/ProxyDialogAnim</item>
+    </style>
+
+    <style name="ProxyDialogAnim" parent="@android:style/Animation.Dialog">
+        <item name="android:windowEnterAnimation">@anim/dialog_enter</item>
+        <item name="android:windowExitAnimation">@anim/dialog_exit</item>
     </style>
 
     <style name="NoAnim" parent="@android:style/Animation">

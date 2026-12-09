@@ -43,11 +43,7 @@ final class DetailPage {
         Focus.arm(button, 1.04f, new Focus.Skin() {
             @Override
             public void apply(boolean focused) {
-                GradientDrawable bg = Focus.round(accent, Focus.dp(context, 6));
-                if (focused) {
-                    bg.setStroke(Focus.dp(context, 2), ink);
-                }
-                button.setBackground(bg);
+                button.setBackground(Focus.round(accent, Focus.dp(context, 6)));
             }
         });
         TextView cancel = page.findViewById(R.id.detail_cancel);
@@ -56,6 +52,7 @@ final class DetailPage {
         cancel(cancel, showCancel);
         TextView state = page.findViewById(R.id.detail_status);
         status(state, status);
+        Motion.enter(page, 0);
         content.addView(page);
         return button;
     }

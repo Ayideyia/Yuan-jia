@@ -39,7 +39,7 @@
         android:theme="@style/AppTheme">
 
         <activity
-            android:name=".HomeActivity"
+            android:name=".MainActivity"
             android:banner="@drawable/tv_banner"
             android:exported="true"
             android:launchMode="singleTask"
@@ -50,21 +50,5 @@
                 <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
             </intent-filter>
         </activity>
-        <activity
-            android:name=".SectionActivity"
-            android:exported="false"
-            android:screenOrientation="sensorLandscape" />
-        <activity
-            android:name=".SettingsActivity"
-            android:exported="false"
-            android:screenOrientation="sensorLandscape" />
-        <activity
-            android:name=".DownloadActivity"
-            android:exported="false"
-            android:screenOrientation="sensorLandscape" />
-        <activity
-            android:name=".DetailActivity"
-            android:exported="false"
-            android:screenOrientation="sensorLandscape" />
     </application>
 </manifest>

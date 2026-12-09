@@ -51,6 +51,7 @@ final class AppListPage {
                 Sections.leadGap(card, gap);
             }
             Focus.arm(card, 1.03f, Focus.outline(context, card));
+            Motion.enter(card, i);
             if (opener != null) {
                 card.setOnClickListener(new View.OnClickListener() {
                     @Override

@@ -2,6 +2,7 @@ package tv.yuanjia;
 
 import android.content.Context;
 import android.graphics.drawable.GradientDrawable;
+import android.view.KeyEvent;
 import android.view.View;
 
 final class Focus {
@@ -19,9 +20,24 @@ final class Focus {
             @Override
             public void onFocusChange(View v, boolean hasFocus) {
                 skin.apply(hasFocus);
-                float next = hasFocus ? scale : 1f;
-                v.setScaleX(next);
-                v.setScaleY(next);
+                Motion.elevate(v, hasFocus);
+                Motion.focusScale(v, hasFocus ? scale : 1f);
+            }
+        });
+        view.setOnKeyListener(new View.OnKeyListener() {
+            @Override
+            public boolean onKey(View v, int keyCode, KeyEvent event) {
+                if (keyCode != KeyEvent.KEYCODE_DPAD_CENTER
+                        && keyCode != KeyEvent.KEYCODE_ENTER) {
+                    return false;
+                }
+                float target = v.hasFocus() ? scale : 1f;
+                if (event.getAction() == KeyEvent.ACTION_DOWN && event.getRepeatCount() == 0) {
+                    Motion.pressDown(v, target);
+                } else if (event.getAction() == KeyEvent.ACTION_UP) {
+                    Motion.pressUp(v, target);
+                }
+                return false;
             }
         });
     }
@@ -33,6 +49,8 @@ final class Focus {
             @Override
             public void onFocusChange(View v, boolean hasFocus) {
                 paintField(context, v, hasFocus);
+                Motion.elevate(v, hasFocus);
+                Motion.focusScale(v, hasFocus ? 1.02f : 1f);
             }
         });
     }
@@ -41,8 +59,7 @@ final class Focus {
         int padH = dp(context, 14);
         int padV = dp(context, 10);
         GradientDrawable bg = round(context.getColor(R.color.paper), dp(context, 6));
-        int stroke = focused ? R.color.accent : R.color.rule;
-        bg.setStroke(dp(context, focused ? 2 : 1), context.getColor(stroke));
+        bg.setStroke(dp(context, 1), context.getColor(R.color.rule));
         view.setBackground(bg);
         view.setPadding(padH, padV, padH, padV);
     }
@@ -64,13 +81,8 @@ final class Focus {
         return new Skin() {
             @Override
             public void apply(boolean focused) {
-                int radius = dp(context, 6);
-                view.setBackground(round(context.getColor(R.color.paper), radius));
-                if (!focused) {
-                    view.setForeground(null);
-                    return;
-                }
-                ring(view, context.getColor(R.color.accent), radius, dp(context, 2));
+                view.setBackground(round(context.getColor(R.color.paper), dp(context, 6)));
+                view.setForeground(null);
             }
         };
     }
@@ -79,11 +91,7 @@ final class Focus {
         return new Skin() {
             @Override
             public void apply(boolean focused) {
-                GradientDrawable bg = round(context.getColor(R.color.paper), dp(context, 6));
-                if (focused) {
-                    bg.setStroke(dp(context, 2), context.getColor(R.color.accent));
-                }
-                view.setBackground(bg);
+                view.setBackground(round(context.getColor(R.color.paper), dp(context, 6)));
             }
         };
     }

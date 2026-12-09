@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">源架</string>
-    <string name="brand_kicker">开源应用商店</string>
+    <string name="app_name">开源应用商店</string>
+    <string name="brand_kicker">GitHub 开源目录</string>
     <string name="nav_home">首页</string>
     <string name="nav_settings">关于</string>
     <string name="nav_downloads">下载</string>

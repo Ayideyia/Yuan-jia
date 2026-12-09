@@ -2,9 +2,10 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginTop="8dp"
+    android:layout_marginTop="12dp"
     android:clipChildren="false"
     android:gravity="center_vertical"
+    android:minHeight="72dp"
     android:orientation="horizontal">
 
     <TextView
@@ -13,9 +14,10 @@
         android:layout_height="match_parent"
         android:fontFamily="serif"
         android:gravity="center"
+        android:minWidth="72dp"
         android:paddingLeft="14dp"
         android:paddingRight="14dp"
-        android:textSize="18sp"
+        android:textSize="26sp"
         android:textStyle="bold" />
 
     <LinearLayout
@@ -33,18 +35,18 @@
             android:ellipsize="end"
             android:maxLines="1"
             android:textColor="@color/ink"
-            android:textSize="16sp"
+            android:textSize="18sp"
             android:textStyle="bold" />
 
         <TextView
             android:id="@+id/download_status"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
+            android:layout_marginTop="4dp"
             android:ellipsize="end"
             android:maxLines="1"
             android:textColor="@color/muted"
-            android:textSize="13sp" />
+            android:textSize="14sp" />
     </LinearLayout>
 
     <TextView
@@ -54,9 +56,9 @@
         android:gravity="center"
         android:minWidth="108dp"
         android:paddingLeft="14dp"
-        android:paddingTop="10dp"
+        android:paddingTop="13dp"
         android:paddingRight="14dp"
-        android:paddingBottom="10dp"
+        android:paddingBottom="13dp"
         android:textColor="@color/ink"
         android:textSize="14sp" />
 
@@ -68,9 +70,9 @@
         android:gravity="center"
         android:minWidth="108dp"
         android:paddingLeft="14dp"
-        android:paddingTop="10dp"
+        android:paddingTop="13dp"
         android:paddingRight="14dp"
-        android:paddingBottom="10dp"
+        android:paddingBottom="13dp"
         android:text="@string/cancel_download"
         android:textColor="@color/ink"
         android:textSize="14sp" />
@@ -83,9 +85,9 @@
         android:gravity="center"
         android:minWidth="72dp"
         android:paddingLeft="14dp"
-        android:paddingTop="10dp"
+        android:paddingTop="13dp"
         android:paddingRight="14dp"
-        android:paddingBottom="10dp"
+        android:paddingBottom="13dp"
         android:text="@string/install"
         android:textColor="@color/ink"
         android:textSize="14sp" />
@@ -97,9 +99,9 @@
         android:layout_marginLeft="8dp"
         android:gravity="center"
         android:paddingLeft="14dp"
-        android:paddingTop="10dp"
+        android:paddingTop="13dp"
         android:paddingRight="14dp"
-        android:paddingBottom="10dp"
+        android:paddingBottom="13dp"
         android:text="@string/delete_apk"
         android:textColor="@color/ink"
         android:textSize="14sp" />

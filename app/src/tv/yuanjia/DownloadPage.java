@@ -38,7 +38,7 @@ final class DownloadPage {
         }
         View first = null;
         for (int i = 0; i < tasks.size(); i++) {
-            View button = row(context, content, catalog, tasks.get(i), actions);
+            View button = row(context, content, catalog, tasks.get(i), actions, i);
             if (first == null) {
                 first = button;
             }
@@ -69,7 +69,7 @@ final class DownloadPage {
         return true;
     }
 
-    private static View row(final Context context, LinearLayout content, Catalog catalog, final Downloads.Task task, final Actions actions) {
+    private static View row(final Context context, LinearLayout content, Catalog catalog, final Downloads.Task task, final Actions actions, int index) {
         View row = LayoutInflater.from(context).inflate(R.layout.item_download, content, false);
         row.setTag("row:" + task.name);
         Catalog.AppEntry app = catalog == null ? null : catalog.find(task.name);
@@ -125,6 +125,7 @@ final class DownloadPage {
                 actions.delete(task);
             }
         });
+        Motion.enter(row, index);
         content.addView(row);
         if (toggle.getVisibility() == View.VISIBLE) {
             return toggle;

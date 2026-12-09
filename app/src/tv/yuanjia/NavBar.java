@@ -2,6 +2,7 @@ package tv.yuanjia;
 
 import android.content.Context;
 import android.graphics.Typeface;
+import android.view.KeyEvent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.LinearLayout;
@@ -23,7 +24,6 @@ final class NavBar {
     private final int accent;
     private final int paper;
     private String section = Catalog.HOME;
-    private View held;
 
     NavBar(Context context, LinearLayout menu, LinearLayout settings, List<String> categories, Listener listener) {
         this.context = context;
@@ -65,6 +65,15 @@ final class NavBar {
         }
     }
 
+    boolean hasFocus() {
+        for (int i = 0; i < items.size(); i++) {
+            if (items.get(i).view.hasFocus()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     String title(String id) {
         for (int i = 0; i < items.size(); i++) {
             if (id.equals(items.get(i).id)) {
@@ -92,6 +101,24 @@ final class NavBar {
             @Override
             public void onFocusChange(View view, boolean hasFocus) {
                 paint();
+                Motion.elevate(view, hasFocus);
+                Motion.focusScale(view, hasFocus ? 1.05f : 1f);
+            }
+        });
+        item.setOnKeyListener(new View.OnKeyListener() {
+            @Override
+            public boolean onKey(View v, int keyCode, KeyEvent event) {
+                if (keyCode != KeyEvent.KEYCODE_DPAD_CENTER
+                        && keyCode != KeyEvent.KEYCODE_ENTER) {
+                    return false;
+                }
+                float target = v.hasFocus() ? 1.05f : 1f;
+                if (event.getAction() == KeyEvent.ACTION_DOWN && event.getRepeatCount() == 0) {
+                    Motion.pressDown(v, target);
+                } else if (event.getAction() == KeyEvent.ACTION_UP) {
+                    Motion.pressUp(v, target);
+                }
+                return false;
             }
         });
         item.setOnClickListener(new View.OnClickListener() {
@@ -103,38 +130,11 @@ final class NavBar {
         parent.addView(item);
     }
 
-    void hold(String id) {
-        held = null;
-        for (int i = 0; i < items.size(); i++) {
-            Item item = items.get(i);
-            boolean keep = id != null && id.equals(item.id);
-            item.view.setFocusable(keep);
-            item.view.setFocusableInTouchMode(keep);
-            item.view.setFocusedByDefault(keep);
-            if (keep) {
-                held = item.view;
-                item.view.requestFocus();
-            }
-        }
-    }
-
-    View held() {
-        return held;
-    }
-
-    void release() {
-        for (int i = 0; i < items.size(); i++) {
-            Item item = items.get(i);
-            item.view.setFocusable(true);
-            item.view.setFocusableInTouchMode(true);
-            item.view.setFocusedByDefault(false);
-        }
-    }
-
     private void paint() {
         for (int i = 0; i < items.size(); i++) {
             Item item = items.get(i);
-            boolean selected = section.equals(item.id) || ("all".equals(section) && Catalog.HOME.equals(item.id));
+            boolean selected = section.equals(item.id)
+                    || (Catalog.ALL.equals(section) && Catalog.HOME.equals(item.id));
             boolean focused = item.view.hasFocus();
             item.label.setTextColor(selected ? ink : (focused ? accent : muted));
             item.label.setTypeface(selected || focused ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);

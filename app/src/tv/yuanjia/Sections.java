@@ -30,7 +30,7 @@ final class Sections {
             action.setText(actionText);
             action.setVisibility(View.VISIBLE);
             action.setOnClickListener(more);
-            Focus.arm(action, 1f, new Focus.Skin() {
+            Focus.arm(action, 1.03f, new Focus.Skin() {
                 @Override
                 public void apply(boolean focused) {
                     if (focused) {
