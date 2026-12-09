@@ -106,7 +106,16 @@ else
     KEY_ALIAS="androiddebugkey"
     KEY_DNAME="CN=Android Debug,O=Android,C=US"
 fi
-KEY_PASS="android"
+if [ "$RELEASE" -eq 1 ]; then
+    # Release signing password comes from the environment, never from the repo.
+    KEY_PASS="${RELEASE_KEYSTORE_PASSWORD:-}"
+    if [ -z "$KEY_PASS" ]; then
+        echo "RELEASE_KEYSTORE_PASSWORD is not set." >&2
+        exit 1
+    fi
+else
+    KEY_PASS="android"
+fi
 if [ ! -f "$KEYSTORE" ]; then
     keytool -genkeypair -keystore "$KEYSTORE" -storepass "$KEY_PASS" -keypass "$KEY_PASS" -alias "$KEY_ALIAS" -keyalg RSA -keysize 2048 -validity 10000 -dname "$KEY_DNAME"
 fi

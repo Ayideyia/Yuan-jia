@@ -105,7 +105,15 @@ if ($Release) {
     $KeyAlias = "androiddebugkey"
     $KeyDname = "CN=Android Debug,O=Android,C=US"
 }
-$KeyPass = "android"
+if ($Release) {
+    # Release signing password comes from the environment, never from the repo.
+    $KeyPass = $env:RELEASE_KEYSTORE_PASSWORD
+    if (-not $KeyPass) {
+        throw "RELEASE_KEYSTORE_PASSWORD is not set."
+    }
+} else {
+    $KeyPass = "android"
+}
 if (-not (Test-Path $Keystore)) {
     & keytool -genkeypair -keystore $Keystore -storepass $KeyPass -keypass $KeyPass -alias $KeyAlias -keyalg RSA -keysize 2048 -validity 10000 -dname $KeyDname
     if ($LASTEXITCODE -ne 0) { throw "keytool failed: $LASTEXITCODE" }
