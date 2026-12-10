@@ -22,9 +22,22 @@ final class Sections {
     }
 
     static void heading(final Context context, LinearLayout content, String title, String actionText, View.OnClickListener more) {
+        heading(context, content, title, -1, actionText, more);
+    }
+
+    static void headingWithCount(Context context, LinearLayout content, String title, int count) {
+        heading(context, content, title, count, null, null);
+    }
+
+    private static void heading(final Context context, LinearLayout content, String title, int count, String actionText, View.OnClickListener more) {
         View row = LayoutInflater.from(context).inflate(R.layout.item_heading, content, false);
         TextView label = row.findViewById(R.id.heading_title);
         label.setText(title);
+        if (count >= 0) {
+            TextView tally = row.findViewById(R.id.heading_count);
+            tally.setText(context.getString(R.string.heading_count, count));
+            tally.setVisibility(View.VISIBLE);
+        }
         final TextView action = row.findViewById(R.id.heading_more);
         if (more != null) {
             action.setText(actionText);

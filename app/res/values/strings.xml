@@ -21,6 +21,7 @@
     <string name="settings_proxy_host">主机</string>
     <string name="settings_proxy_port">端口</string>
     <string name="settings_proxy_hint">留空则沿用系统代理。填写主机和端口后，下载安装包走这个 HTTP 代理。</string>
+    <string name="heading_count">%1$d 个</string>
     <string name="empty_category">这个分类还没有应用</string>
     <string name="catalog_failed">目录读取失败</string>
     <string name="install">安装</string>

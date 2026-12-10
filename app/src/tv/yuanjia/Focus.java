@@ -58,7 +58,7 @@ final class Focus {
     private static void paintField(Context context, View view, boolean focused) {
         int padH = dp(context, 14);
         int padV = dp(context, 10);
-        GradientDrawable bg = round(context.getColor(R.color.paper), dp(context, 6));
+        GradientDrawable bg = round(context.getColor(R.color.page), dp(context, 6));
         bg.setStroke(dp(context, 1), context.getColor(R.color.rule));
         view.setBackground(bg);
         view.setPadding(padH, padV, padH, padV);

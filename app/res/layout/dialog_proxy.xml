@@ -2,19 +2,34 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="420dp"
     android:layout_height="wrap_content"
+    android:clipChildren="false"
+    android:clipToPadding="false"
     android:orientation="vertical"
     android:paddingLeft="22dp"
     android:paddingTop="20dp"
     android:paddingRight="22dp"
     android:paddingBottom="18dp">
 
-    <TextView
+    <LinearLayout
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="@string/proxy_config"
-        android:textColor="@color/ink"
-        android:textSize="18sp"
-        android:textStyle="bold" />
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <View
+            android:layout_width="8dp"
+            android:layout_height="8dp"
+            android:background="@drawable/bg_mark" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="8dp"
+            android:text="@string/proxy_config"
+            android:textColor="@color/ink"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+    </LinearLayout>
 
     <TextView
         android:layout_width="match_parent"
@@ -32,32 +47,60 @@
         android:clipChildren="false"
         android:orientation="horizontal">
 
-        <EditText
-            android:id="@+id/proxy_host"
+        <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:hint="@string/settings_proxy_host"
-            android:imeOptions="actionNext"
-            android:inputType="textNoSuggestions"
-            android:maxLines="1"
-            android:textColor="@color/ink"
-            android:textColorHint="@color/muted"
-            android:textSize="16sp" />
+            android:clipChildren="false"
+            android:orientation="vertical">
 
-        <EditText
-            android:id="@+id/proxy_port"
-            android:layout_width="96dp"
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/settings_proxy_host"
+                android:textColor="@color/muted"
+                android:textSize="13sp" />
+
+            <EditText
+                android:id="@+id/proxy_host"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:imeOptions="actionNext"
+                android:inputType="textNoSuggestions"
+                android:maxLines="1"
+                android:textColor="@color/ink"
+                android:textColorHint="@color/muted"
+                android:textSize="16sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="112dp"
             android:layout_height="wrap_content"
-            android:layout_marginLeft="8dp"
-            android:hint="@string/settings_proxy_port"
-            android:imeOptions="actionDone"
-            android:inputType="number"
-            android:maxLength="5"
-            android:maxLines="1"
-            android:textColor="@color/ink"
-            android:textColorHint="@color/muted"
-            android:textSize="16sp" />
+            android:layout_marginLeft="10dp"
+            android:clipChildren="false"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/settings_proxy_port"
+                android:textColor="@color/muted"
+                android:textSize="13sp" />
+
+            <EditText
+                android:id="@+id/proxy_port"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:imeOptions="actionDone"
+                android:inputType="number"
+                android:maxLength="5"
+                android:maxLines="1"
+                android:textColor="@color/ink"
+                android:textColorHint="@color/muted"
+                android:textSize="16sp" />
+        </LinearLayout>
     </LinearLayout>
 
     <LinearLayout
@@ -89,12 +132,13 @@
             android:layout_marginLeft="8dp"
             android:gravity="center"
             android:minWidth="72dp"
-            android:paddingLeft="14dp"
+            android:paddingLeft="18dp"
             android:paddingTop="10dp"
-            android:paddingRight="14dp"
+            android:paddingRight="18dp"
             android:paddingBottom="10dp"
             android:text="@string/proxy_save"
-            android:textColor="@color/ink"
-            android:textSize="14sp" />
+            android:textColor="@color/white"
+            android:textSize="14sp"
+            android:textStyle="bold" />
     </LinearLayout>
 </LinearLayout>

@@ -29,7 +29,7 @@ final class HomePage {
                 openAll.run();
             }
         });
-        slips(context, content, catalog.recommended(), opener, animate);
+        slips(context, content, catalog.recommended(posterApp), opener, animate);
         return poster;
     }
 

@@ -12,6 +12,7 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Random;
 
 final class Catalog {
     static final String HOME = "home";
@@ -22,6 +23,7 @@ final class Catalog {
     static final int TV_YES = 1;
     static final int TV_PARTIAL = 2;
     private static final int RECENT = 6;
+    private static final int RECOMMENDED = 4;
 
     private static final int[] COLORS = {
             0xFF2B6BFF, 0xFFFF8A00, 0xFF00B341, 0xFFEC4141,
@@ -80,27 +82,56 @@ final class Catalog {
         return take(list, RECENT);
     }
 
-    List<AppEntry> recommended() {
+    List<AppEntry> recommended(AppEntry poster) {
         List<AppEntry> used = new ArrayList<AppEntry>();
         used.addAll(hot());
         used.addAll(recent());
-        List<AppEntry> preferred = new ArrayList<AppEntry>();
-        List<AppEntry> rest = new ArrayList<AppEntry>();
-        for (int i = 0; i < apps.size(); i++) {
-            AppEntry app = apps.get(i);
-            if (used.contains(app)) {
-                continue;
+        if (poster != null) {
+            used.add(poster);
+        }
+        Random random = new Random();
+        List<String> fresh = new ArrayList<String>(categories);
+        List<String> drawn = new ArrayList<String>();
+        List<AppEntry> picks = new ArrayList<AppEntry>();
+        while (picks.size() < RECOMMENDED) {
+            List<String> pool = categoriesWithEligible(fresh, used);
+            if (pool.isEmpty()) {
+                pool = categoriesWithEligible(drawn, used);
             }
-            if (app.tvFriendly) {
-                preferred.add(app);
-            } else {
-                rest.add(app);
+            if (pool.isEmpty()) {
+                break;
+            }
+            String nav = pool.get(random.nextInt(pool.size()));
+            if (fresh.remove(nav)) {
+                drawn.add(nav);
+            }
+            List<AppEntry> eligible = eligibleIn(nav, used);
+            AppEntry pick = eligible.get(random.nextInt(eligible.size()));
+            picks.add(pick);
+            used.add(pick);
+        }
+        return picks;
+    }
+
+    private List<String> categoriesWithEligible(List<String> navs, List<AppEntry> used) {
+        List<String> list = new ArrayList<String>();
+        for (int i = 0; i < navs.size(); i++) {
+            if (!eligibleIn(navs.get(i), used).isEmpty()) {
+                list.add(navs.get(i));
             }
         }
-        sortByStars(preferred);
-        sortByStars(rest);
-        preferred.addAll(rest);
-        return take(preferred, 4);
+        return list;
+    }
+
+    private List<AppEntry> eligibleIn(String nav, List<AppEntry> used) {
+        List<AppEntry> list = new ArrayList<AppEntry>();
+        for (int i = 0; i < apps.size(); i++) {
+            AppEntry app = apps.get(i);
+            if (nav.equals(app.nav) && app.tvKind == TV_YES && !used.contains(app)) {
+                list.add(app);
+            }
+        }
+        return list;
     }
 
     List<AppEntry> inNav(String nav) {
@@ -166,12 +197,11 @@ final class Catalog {
         final int color;
         final int tvKind;
         final boolean prerelease;
-        final boolean tvFriendly;
         final String[] apkKeys;
         final String[] apkUrls;
 
         AppEntry(String name, String description, String version, String published, String license, String notes,
-                 String nav, int stars, int color, int tvKind, boolean prerelease, boolean tvFriendly,
+                 String nav, int stars, int color, int tvKind, boolean prerelease,
                  String[] apkKeys, String[] apkUrls) {
             this.name = name;
             this.description = description;
@@ -184,7 +214,6 @@ final class Catalog {
             this.color = color;
             this.tvKind = tvKind;
             this.prerelease = prerelease;
-            this.tvFriendly = tvFriendly;
             this.apkKeys = apkKeys;
             this.apkUrls = apkUrls;
         }
@@ -305,7 +334,6 @@ final class Catalog {
                     color,
                     tvKind,
                     prerelease,
-                    tvKind == TV_YES,
                     keys.toArray(new String[keys.size()]),
                     urls.toArray(new String[urls.size()]));
         }

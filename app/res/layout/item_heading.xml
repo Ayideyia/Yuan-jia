@@ -14,13 +14,17 @@
 
     <TextView
         android:id="@+id/heading_title"
-        android:layout_width="0dp"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginLeft="8dp"
-        android:layout_weight="1"
         android:textColor="@color/ink"
         android:textSize="16sp"
         android:textStyle="bold" />
+
+    <View
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
 
     <TextView
         android:id="@+id/heading_more"
@@ -32,6 +36,15 @@
         android:paddingBottom="4dp"
         android:text="@string/more"
         android:textColor="@color/accent"
+        android:textSize="14sp"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/heading_count"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:paddingLeft="10dp"
+        android:textColor="@color/muted"
         android:textSize="14sp"
         android:visibility="gone" />
 </LinearLayout>

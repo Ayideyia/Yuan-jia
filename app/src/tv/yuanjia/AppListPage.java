@@ -12,7 +12,7 @@ final class AppListPage {
     private static final int COLS = 2;
 
     static View show(Context context, LinearLayout content, String title, List<Catalog.AppEntry> apps, Catalog.Opener opener) {
-        Sections.heading(context, content, title, null);
+        Sections.headingWithCount(context, content, title, apps.size());
         if (apps.isEmpty()) {
             Sections.message(context, content, context.getString(R.string.empty_category));
             return null;
