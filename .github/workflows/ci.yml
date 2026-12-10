@@ -101,8 +101,8 @@ jobs:
           TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.release_tag || github.ref_name }}
         run: |
           if gh release view "$TAG" > /dev/null 2>&1; then
-            gh release upload "$TAG" build/yuanjia-release.apk --clobber
+            gh release upload "$TAG" build/yuanjia-release.apk app/assets/catalog.json --clobber
           else
-            gh release create "$TAG" build/yuanjia-release.apk --title "$TAG" --generate-notes --verify-tag
+            gh release create "$TAG" build/yuanjia-release.apk app/assets/catalog.json --title "$TAG" --generate-notes --verify-tag
           fi
           gh release view "$TAG" --json url,assets --jq '.url, (.assets[] | "\(.name) \(.size) bytes")'

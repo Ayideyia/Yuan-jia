@@ -43,6 +43,7 @@ final class Sections {
             action.setText(actionText);
             action.setVisibility(View.VISIBLE);
             action.setOnClickListener(more);
+            Focus.key(action, "heading-action");
             Focus.arm(action, 1.03f, focused -> {
                 if (focused) {
                     action.setBackground(Focus.round(context.getColor(R.color.paper), Focus.dp(context, 6)));

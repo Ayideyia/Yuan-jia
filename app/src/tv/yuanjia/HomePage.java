@@ -67,6 +67,28 @@ final class HomePage {
         return poster;
     }
 
+    /**
+     * The catalog was replaced by a refreshed one. Keep the current poster app
+     * (with its new data) if it is still listed, otherwise draw a new one.
+     */
+    static void catalogReplaced(Catalog catalog) {
+        posterCatalog = catalog;
+        if (posterApp == null) {
+            return;
+        }
+        Catalog.AppEntry fresh = catalog.find(posterApp.name);
+        if (fresh != null) {
+            posterApp = fresh;
+            return;
+        }
+        posterApp = null;
+        posterPickedAt = 0L;
+        if (posterView != null && posterView.isAttachedToWindow()) {
+            redrawPoster();
+            scheduleRotation();
+        }
+    }
+
     /** How long one poster stays before it is redrawn. */
     private static final long ROTATE_MS = 30_000L;
 
@@ -186,6 +208,7 @@ final class HomePage {
             frame.setForeground(null);
         });
         bindPoster(frame, app, opener);
+        Focus.key(frame, "home:poster");
         return frame;
     }
 
@@ -236,6 +259,7 @@ final class HomePage {
             poster.setNextFocusRightId(line.getId());
             line.setNextFocusLeftId(poster.getId());
         }
+        Focus.key(line, "home:runner:" + app.name);
         watch(line, app, opener);
         return cell;
     }
@@ -259,6 +283,7 @@ final class HomePage {
                 Motion.enter(chip, i - from);
             }
             final Catalog.AppEntry app = hot.get(i);
+            Focus.key(chip, "home:chip:" + app.name);
             watch(chip, app, opener);
             strip.addView(chip);
         }
@@ -286,6 +311,7 @@ final class HomePage {
             if (animate) {
                 Motion.enter(block, i);
             }
+            Focus.key(block, "home:recent:" + app.name);
             watch(block, app, opener);
             strip.addView(block);
         }
@@ -310,6 +336,7 @@ final class HomePage {
             if (animate) {
                 Motion.enter(slip, i);
             }
+            Focus.key(slip, "home:slip:" + app.name);
             watch(slip, app, opener);
             strip.addView(slip);
         }

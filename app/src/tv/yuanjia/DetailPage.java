@@ -47,9 +47,37 @@ final class DetailPage {
         cancel(cancel, showCancel);
         TextView state = page.findViewById(R.id.detail_status);
         status(state, status);
+        Focus.key(button, "detail:action");
+        Focus.key(cancel, "detail:cancel");
         Motion.enter(page, 0);
         content.addView(page);
         return button;
+    }
+
+    /** Refresh the text of the detail already on screen, in place: no rebuild, no animation. */
+    static void rebind(View root, Catalog.AppEntry app) {
+        TextView letter = root.findViewById(R.id.detail_letter);
+        letter.setText(app.letter());
+        letter.setTextColor((app.color & 0x00FFFFFF) | 0xAA000000);
+        root.findViewById(R.id.detail_band).setBackgroundColor(app.color);
+        TextView name = root.findViewById(R.id.detail_name);
+        name.setText(app.name);
+        TextView facts = root.findViewById(R.id.detail_facts);
+        facts.setText(factsOf(root.getContext(), app));
+        TextView desc = root.findViewById(R.id.detail_desc);
+        if (app.description.length() == 0) {
+            desc.setVisibility(View.GONE);
+        } else {
+            desc.setText(app.description);
+            desc.setVisibility(View.VISIBLE);
+        }
+        TextView notes = root.findViewById(R.id.detail_notes);
+        if (app.notes.length() == 0) {
+            notes.setVisibility(View.GONE);
+        } else {
+            notes.setText(app.notes);
+            notes.setVisibility(View.VISIBLE);
+        }
     }
 
     static void cancel(TextView button, boolean visible) {

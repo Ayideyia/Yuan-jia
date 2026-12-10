@@ -23,6 +23,14 @@ public class MainActivity extends Activity {
     private ScrollView scroller;
     private NavBar nav;
     private Catalog catalog;
+    private String catalogError;
+
+    /**
+     * Set while a detail is shown and the catalog changed underneath it: the
+     * saved source page is rebuilt from the new catalog when the detail closes.
+     */
+    private boolean sourceStale;
+    private String sourceFocusKey;
 
     /** Current section id ({@link Catalog#HOME}, a category, downloads, settings, or all). */
     private String page = Catalog.HOME;
@@ -33,6 +41,8 @@ public class MainActivity extends Activity {
 
     private View entry;
     private String downloadShape = "";
+    /** True while a page is rebuilt in place after a catalog refresh: no entrance animation. */
+    private boolean quietBind;
 
     /**
      * The source page kept intact while a detail is shown: its views, the
@@ -60,7 +70,7 @@ public class MainActivity extends Activity {
                 downloads.pause(task.name);
                 return;
             }
-            Catalog.AppEntry app = catalog.find(task.name);
+            Catalog.AppEntry app = catalog == null ? null : catalog.find(task.name);
             if (app != null) {
                 downloads.start(app, false);
             } else {
@@ -98,21 +108,31 @@ public class MainActivity extends Activity {
 
         List<String> categories = Collections.emptyList();
         try {
-            catalog = Catalog.load(this);
+            catalog = CatalogSync.loadLocal(this).catalog;
             categories = catalog.categories;
         } catch (Exception error) {
-            nav = new NavBar(this, findViewById(R.id.nav_menu), findViewById(R.id.nav_settings),
-                    categories, listener);
-            String message = error.getMessage();
-            Sections.message(this, content, message == null ? getString(R.string.catalog_failed) : message);
-            return;
+            // Nothing local to show yet; a background fetch may still recover.
+            catalog = null;
+            catalogError = error.getMessage();
         }
 
         nav = new NavBar(this, findViewById(R.id.nav_menu), findViewById(R.id.nav_settings),
                 categories, listener);
         page = Catalog.HOME;
-        bindAndFocus(false);
+        if (catalog != null) {
+            bindAndFocus(false);
+        } else {
+            showCatalogFailed();
+        }
         nav.setDownloadCount(Downloads.get(this).tasks().size());
+
+        CatalogSync.setListener(this::onCatalogFetched);
+        CatalogSync.refreshIfDue(this);
+    }
+
+    private void showCatalogFailed() {
+        content.removeAllViews();
+        Sections.message(this, content, catalogError == null ? getString(R.string.catalog_failed) : catalogError);
     }
 
     /** Show a top-level section. {@code focusNav} keeps focus on the matching nav item. */
@@ -158,6 +178,8 @@ public class MainActivity extends Activity {
     private void saveSource() {
         sourceScrollY = scroller == null ? 0 : scroller.getScrollY();
         sourceFocus = content.findFocus();
+        sourceFocusKey = Focus.keyOf(sourceFocus);
+        sourceStale = false;
         sourceEntry = entry;
         sourceViews.clear();
         for (int i = 0; i < content.getChildCount(); i++) {
@@ -168,6 +190,25 @@ public class MainActivity extends Activity {
 
     /** Put the saved source page back, with its scroll offset and focus. */
     private void restoreSource() {
+        if (sourceStale) {
+            // The catalog changed while the detail was open: rebuild the source
+            // page from the new catalog, keeping its scroll offset and focus.
+            sourceStale = false;
+            final String key = sourceFocusKey != null ? sourceFocusKey : Focus.keyOf(sourceFocus);
+            final boolean navWasHere = sourceFocus == null && nav.hasFocus();
+            final int scrollY = sourceScrollY;
+            dropSource();
+            content.removeAllViews();
+            quietBind = true;
+            try {
+                entry = bindPage();
+            } finally {
+                quietBind = false;
+            }
+            nav.paint(selectedNavId());
+            restoreFocusAndScroll(key, navWasHere, false, null, scrollY);
+            return;
+        }
         content.removeAllViews();
         for (int i = 0; i < sourceViews.size(); i++) {
             content.addView(sourceViews.get(i));
@@ -177,6 +218,7 @@ public class MainActivity extends Activity {
         sourceEntry = null;
         final View focus = sourceFocus;
         sourceFocus = null;
+        sourceFocusKey = null;
         final int scrollY = sourceScrollY;
         nav.paint(selectedNavId());
         if (scroller != null) {
@@ -214,6 +256,8 @@ public class MainActivity extends Activity {
     private void dropSource() {
         sourceViews.clear();
         sourceFocus = null;
+        sourceFocusKey = null;
+        sourceStale = false;
         sourceEntry = null;
         sourceScrollY = 0;
     }
@@ -245,10 +289,17 @@ public class MainActivity extends Activity {
 
     private View bindPage() {
         if (detail != null) {
-            final Catalog.AppEntry shown = detail;
-            return DetailPage.show(this, content, shown, actionLabel(), statusLabel(), canCancel(),
-                    view -> onDetailAction(shown),
-                    view -> Downloads.get(MainActivity.this).delete(shown.name));
+            return DetailPage.show(this, content, detail, actionLabel(), statusLabel(), canCancel(),
+                    view -> onDetailAction(),
+                    view -> {
+                        if (detail != null) {
+                            Downloads.get(MainActivity.this).delete(detail.name);
+                        }
+                    });
+        }
+        if (catalog == null) {
+            Sections.message(this, content, catalogError == null ? getString(R.string.catalog_failed) : catalogError);
+            return null;
         }
         if (Catalog.HOME.equals(page)) {
             return HomePage.show(this, content, catalog, () -> showSection(Catalog.ALL, false), opener);
@@ -259,12 +310,120 @@ public class MainActivity extends Activity {
         }
         if (Catalog.DOWNLOADS.equals(page)) {
             downloadShape = Downloads.get(this).shape();
-            return DownloadPage.show(this, content, catalog, Downloads.get(this).tasks(), downloadActions);
+            return DownloadPage.show(this, content, catalog, Downloads.get(this).tasks(), downloadActions, !quietBind);
         }
         List<Catalog.AppEntry> apps = Catalog.ALL.equals(page)
                 ? catalog.allByStars()
                 : catalog.inNav(page);
-        return AppListPage.show(this, content, nav.title(page), apps, opener);
+        return AppListPage.show(this, content, nav.title(page), apps, opener, !quietBind);
+    }
+
+    /** A section id that this catalog can show. */
+    private boolean sectionExists(String id) {
+        if (Catalog.HOME.equals(id) || Catalog.SETTINGS.equals(id)
+                || Catalog.DOWNLOADS.equals(id) || Catalog.ALL.equals(id)) {
+            return true;
+        }
+        return catalog != null && catalog.categories.contains(id);
+    }
+
+    /**
+     * The remote catalog of this version arrived and was cached. Success only:
+     * failures are silent and keep the cached or bundled catalog.
+     */
+    private void onCatalogFetched(CatalogSync.Result result) {
+        if (isDestroyed() || isFinishing() || nav == null) {
+            return;
+        }
+        if (result.changed) {
+            applyCatalog(result.catalog);
+            CatalogSync.markShown(result.raw);
+            Toast.makeText(this, R.string.catalog_updated, Toast.LENGTH_SHORT).show();
+            return;
+        }
+        // Same content: still a successful fetch (the clock and the update time
+        // were stored), but no toast. Only the about page's time may differ.
+        if (detail == null && Catalog.SETTINGS.equals(page)) {
+            SettingsPage.showCatalogUpdated(content);
+        } else if (detail != null && Catalog.SETTINGS.equals(page)) {
+            for (int i = 0; i < sourceViews.size(); i++) {
+                SettingsPage.showCatalogUpdated(sourceViews.get(i));
+            }
+        }
+    }
+
+    /** Swap in a changed catalog and refresh what is on screen without moving focus. */
+    private void applyCatalog(Catalog next) {
+        catalog = next;
+        HomePage.catalogReplaced(catalog);
+        nav.setCategories(catalog.categories);
+
+        if (detail != null) {
+            Catalog.AppEntry fresh = catalog.find(detail.name);
+            if (fresh != null) {
+                // Update the detail in place; its buttons read the detail field.
+                detail = fresh;
+                DetailPage.rebind(content, detail);
+                refreshDetailChrome();
+            }
+            // Gone from the new catalog: keep showing the old detail until the user leaves.
+            if (!sectionExists(page)) {
+                page = Catalog.HOME;
+                detailSource = Catalog.HOME;
+            }
+            sourceStale = true;
+            nav.paint(selectedNavId());
+            return;
+        }
+
+        if (!sectionExists(page)) {
+            page = Catalog.HOME;
+        }
+        View focused = getCurrentFocus();
+        boolean navFocused = nav.hasFocus();
+        String navId = nav.focusedId();
+        String key = navFocused ? null : Focus.keyOf(content.findFocus());
+        int scrollY = scroller == null ? 0 : scroller.getScrollY();
+        boolean hadFocus = focused != null;
+
+        content.removeAllViews();
+        quietBind = true;
+        try {
+            entry = bindPage();
+        } finally {
+            quietBind = false;
+        }
+        nav.paint(selectedNavId());
+        restoreFocusAndScroll(key, navFocused, hadFocus, navId, scrollY);
+    }
+
+    /**
+     * After an in-place rebuild: focus the item with the same key if it is still
+     * there, otherwise the selected nav item; keep the scroll offset.
+     */
+    private void restoreFocusAndScroll(String key, boolean navFocused, boolean hadFocus, String navId, int scrollY) {
+        View target = null;
+        if (navFocused) {
+            // Nav focus is kept by the nav itself; a removed category already fell back to 首页.
+        } else if (key != null) {
+            target = Focus.findKey(content, key);
+        }
+        if (target != null) {
+            target.requestFocus();
+        } else if (!navFocused && (hadFocus || key != null)) {
+            nav.focus(selectedNavId());
+        } else if (navFocused && navId != null && nav.focusedId() == null) {
+            nav.focus(navId);
+        }
+        if (scroller != null) {
+            final View restored = target;
+            scroller.post(() -> {
+                if (restored != null && !restored.hasFocus() && restored.isAttachedToWindow()) {
+                    restored.requestFocus();
+                }
+                scroller.scrollTo(0, scrollY);
+            });
+        }
     }
 
     /** Nav selection mark: "全部应用" keeps 首页 underlined. */
@@ -328,7 +487,11 @@ public class MainActivity extends Activity {
         }
     }
 
-    private void onDetailAction(Catalog.AppEntry shown) {
+    private void onDetailAction() {
+        Catalog.AppEntry shown = detail;
+        if (shown == null) {
+            return;
+        }
         Downloads downloads = Downloads.get(this);
         Downloads.Task task = downloads.task(shown.name);
         if (task != null && task.state == Downloads.RUN) {
@@ -408,7 +571,9 @@ public class MainActivity extends Activity {
         }
         onDownloadsChanged();
         HomePage.resumeRotation();
+        CatalogSync.refreshIfDue(this);
     }
+
 
     @Override
     protected void onPause() {

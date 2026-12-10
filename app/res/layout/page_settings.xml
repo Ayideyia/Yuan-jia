@@ -39,4 +39,13 @@
         android:layout_marginTop="18dp"
         android:textColor="@color/muted"
         android:textSize="14sp" />
+
+    <TextView
+        android:id="@+id/settings_catalog_updated"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:textColor="@color/muted"
+        android:textSize="14sp"
+        android:visibility="gone" />
 </LinearLayout>

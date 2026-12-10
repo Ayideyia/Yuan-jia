@@ -12,15 +12,20 @@ final class AppListPage {
     private static final int COLS = 2;
 
     static View show(Context context, LinearLayout content, String title, List<Catalog.AppEntry> apps, Catalog.Opener opener) {
+        return show(context, content, title, apps, opener, true);
+    }
+
+    /** {@code animate} is false when the page is rebuilt in place after a catalog refresh. */
+    static View show(Context context, LinearLayout content, String title, List<Catalog.AppEntry> apps, Catalog.Opener opener, boolean animate) {
         Sections.headingWithCount(context, content, title, apps.size());
         if (apps.isEmpty()) {
             Sections.message(context, content, context.getString(R.string.empty_category));
             return null;
         }
-        return grid(context, content, apps, opener);
+        return grid(context, content, apps, opener, animate);
     }
 
-    private static View grid(final Context context, LinearLayout content, List<Catalog.AppEntry> apps, final Catalog.Opener opener) {
+    private static View grid(final Context context, LinearLayout content, List<Catalog.AppEntry> apps, final Catalog.Opener opener, boolean animate) {
         View first = null;
         LinearLayout line = null;
         int gap = Focus.px(context, R.dimen.gap);
@@ -51,7 +56,10 @@ final class AppListPage {
                 Sections.leadGap(card, gap);
             }
             Focus.arm(card, 1.03f, Focus.outline(context, card));
-            Motion.enter(card, i);
+            if (animate) {
+                Motion.enter(card, i);
+            }
+            Focus.key(card, "list:" + app.name);
             if (opener != null) {
                 card.setOnClickListener(v -> opener.open(app));
             }

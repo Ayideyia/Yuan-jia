@@ -17,6 +17,7 @@ final class NavBar {
     }
 
     private final Context context;
+    private final LinearLayout menu;
     private final Listener listener;
     private final List<Item> items = new ArrayList<Item>();
     private final int ink;
@@ -27,6 +28,7 @@ final class NavBar {
 
     NavBar(Context context, LinearLayout menu, LinearLayout settings, List<String> categories, Listener listener) {
         this.context = context;
+        this.menu = menu;
         this.listener = listener;
         ink = context.getColor(R.color.ink);
         muted = context.getColor(R.color.muted);
@@ -41,6 +43,87 @@ final class NavBar {
         add(settings, Catalog.SETTINGS, context.getString(R.string.nav_settings));
         setDownloadCount(0);
         paint();
+    }
+
+    /**
+     * Replace the category items (between 首页 and the right-hand group) with
+     * {@code categories}. Items that keep their id keep their views, so focus on
+     * an unchanged category is not lost; a focused category that disappeared
+     * hands focus to 首页.
+     */
+    void setCategories(List<String> categories) {
+        List<Item> old = new ArrayList<Item>();
+        for (int i = 0; i < items.size(); i++) {
+            Item item = items.get(i);
+            if (!Catalog.HOME.equals(item.id) && !Catalog.DOWNLOADS.equals(item.id)
+                    && !Catalog.SETTINGS.equals(item.id)) {
+                old.add(item);
+            }
+        }
+        boolean same = old.size() == categories.size();
+        for (int i = 0; same && i < old.size(); i++) {
+            same = old.get(i).id.equals(categories.get(i));
+        }
+        if (same) {
+            return;
+        }
+        String focused = focusedId();
+        List<Item> next = new ArrayList<Item>();
+        for (int i = 0; i < items.size(); i++) {
+            if (Catalog.HOME.equals(items.get(i).id)) {
+                next.add(items.get(i));
+            }
+        }
+        for (int i = 0; i < old.size(); i++) {
+            menu.removeView(old.get(i).view);
+        }
+        for (int i = 0; i < categories.size(); i++) {
+            String id = categories.get(i);
+            Item reuse = null;
+            for (int j = 0; j < old.size(); j++) {
+                if (old.get(j).id.equals(id)) {
+                    reuse = old.get(j);
+                    break;
+                }
+            }
+            if (reuse != null) {
+                menu.addView(reuse.view);
+                next.add(reuse);
+            } else {
+                next.add(create(menu, id, id));
+            }
+        }
+        for (int i = 0; i < items.size(); i++) {
+            Item item = items.get(i);
+            if (Catalog.DOWNLOADS.equals(item.id) || Catalog.SETTINGS.equals(item.id)) {
+                next.add(item);
+            }
+        }
+        items.clear();
+        items.addAll(next);
+        paint();
+        if (focused != null) {
+            // Removing and re-adding a focused view drops its focus.
+            focus(contains(focused) ? focused : Catalog.HOME);
+        }
+    }
+
+    String focusedId() {
+        for (int i = 0; i < items.size(); i++) {
+            if (items.get(i).view.hasFocus()) {
+                return items.get(i).id;
+            }
+        }
+        return null;
+    }
+
+    private boolean contains(String id) {
+        for (int i = 0; i < items.size(); i++) {
+            if (id.equals(items.get(i).id)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     void setDownloadCount(int count) {
@@ -92,11 +175,14 @@ final class NavBar {
     }
 
     private void add(LinearLayout parent, final String id, String title) {
+        items.add(create(parent, id, title));
+    }
+
+    private Item create(LinearLayout parent, final String id, String title) {
         final View item = LayoutInflater.from(context).inflate(R.layout.item_nav, parent, false);
         TextView label = item.findViewById(R.id.nav_label);
         label.setText(title);
         final Item nav = new Item(id, title, item, label, item.findViewById(R.id.nav_bar));
-        items.add(nav);
         item.setOnFocusChangeListener((view, hasFocus) -> {
             paint();
             Motion.elevate(view, hasFocus);
@@ -117,6 +203,7 @@ final class NavBar {
         });
         item.setOnClickListener(view -> listener.onSelect(id));
         parent.addView(item);
+        return nav;
     }
 
     private void paint() {

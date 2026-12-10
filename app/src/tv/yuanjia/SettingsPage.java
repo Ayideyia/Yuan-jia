@@ -1,13 +1,14 @@
 package tv.yuanjia;
 
 import android.content.Context;
-import android.content.pm.PackageInfo;
-import android.content.pm.PackageManager;
-import android.os.Build;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.Locale;
 
 final class SettingsPage {
     static void show(Context context, LinearLayout content, int count) {
@@ -15,24 +16,24 @@ final class SettingsPage {
         TextView total = page.findViewById(R.id.settings_count);
         total.setText(String.valueOf(count));
         TextView version = page.findViewById(R.id.settings_version);
-        version.setText(context.getString(R.string.about_version, versionName(context)));
+        version.setText(context.getString(R.string.about_version, CatalogSync.versionName(context)));
+        showCatalogUpdated(page);
         content.addView(page);
     }
 
-    private static String versionName(Context context) {
-        try {
-            PackageInfo info = packageInfo(context);
-            return info.versionName == null ? "" : info.versionName;
-        } catch (PackageManager.NameNotFoundException error) {
-            return "";
+    /** 最近更新时间 line; hidden until this version's remote catalog was fetched once. */
+    static void showCatalogUpdated(View root) {
+        TextView updated = root.findViewById(R.id.settings_catalog_updated);
+        if (updated == null) {
+            return;
         }
-    }
-
-    private static PackageInfo packageInfo(Context context) throws PackageManager.NameNotFoundException {
-        if (Build.VERSION.SDK_INT >= 33) {
-            return context.getPackageManager().getPackageInfo(
-                    context.getPackageName(), PackageManager.PackageInfoFlags.of(0));
+        long at = CatalogSync.updatedAt(root.getContext());
+        if (at <= 0L) {
+            updated.setVisibility(View.GONE);
+            return;
         }
-        return context.getPackageManager().getPackageInfo(context.getPackageName(), 0);
+        SimpleDateFormat format = new SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.US);
+        updated.setText(root.getContext().getString(R.string.about_catalog_updated, format.format(new Date(at))));
+        updated.setVisibility(View.VISIBLE);
     }
 }

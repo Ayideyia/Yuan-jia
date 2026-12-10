@@ -10,6 +10,48 @@ final class Focus {
         void apply(boolean focused);
     }
 
+    /**
+     * Stable identity of a focusable view, used to put focus back on the same
+     * item after the page is rebuilt with a refreshed catalog.
+     */
+    static void key(View view, String key) {
+        view.setTag(R.id.focus_key, key);
+    }
+
+    /** First view in {@code root}'s subtree (including itself) marked with {@code key}. */
+    static View findKey(View root, String key) {
+        if (root == null || key == null) {
+            return null;
+        }
+        Object tag = root.getTag(R.id.focus_key);
+        if (key.equals(tag) && root.getVisibility() == View.VISIBLE) {
+            return root;
+        }
+        if (root instanceof android.view.ViewGroup group) {
+            for (int i = 0; i < group.getChildCount(); i++) {
+                View found = findKey(group.getChildAt(i), key);
+                if (found != null) {
+                    return found;
+                }
+            }
+        }
+        return null;
+    }
+
+    /** Key of {@code view} or of its nearest marked ancestor, or null. */
+    static String keyOf(View view) {
+        View current = view;
+        while (current != null) {
+            Object tag = current.getTag(R.id.focus_key);
+            if (tag instanceof String key) {
+                return key;
+            }
+            android.view.ViewParent parent = current.getParent();
+            current = parent instanceof View ? (View) parent : null;
+        }
+        return null;
+    }
+
     static void arm(final View view, final float scale, final Skin skin) {
         view.setFocusable(true);
         view.setFocusableInTouchMode(true);

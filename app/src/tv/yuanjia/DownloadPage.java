@@ -20,6 +20,11 @@ final class DownloadPage {
     }
 
     static View show(Context context, LinearLayout content, Catalog catalog, List<Downloads.Task> tasks, Actions actions) {
+        return show(context, content, catalog, tasks, actions, true);
+    }
+
+    /** {@code animate} is false when the page is rebuilt in place after a catalog refresh. */
+    static View show(Context context, LinearLayout content, Catalog catalog, List<Downloads.Task> tasks, Actions actions, boolean animate) {
         Sections.heading(context, content, context.getString(R.string.download_title),
                 context.getString(R.string.proxy_config), view -> {
                     if (context instanceof Activity activity) {
@@ -35,7 +40,7 @@ final class DownloadPage {
         }
         View first = null;
         for (int i = 0; i < tasks.size(); i++) {
-            View button = row(context, content, catalog, tasks.get(i), actions, i);
+            View button = row(context, content, catalog, tasks.get(i), actions, i, animate);
             if (first == null) {
                 first = button;
             }
@@ -66,7 +71,7 @@ final class DownloadPage {
         return true;
     }
 
-    private static View row(final Context context, LinearLayout content, Catalog catalog, final Downloads.Task task, final Actions actions, int index) {
+    private static View row(final Context context, LinearLayout content, Catalog catalog, final Downloads.Task task, final Actions actions, int index, boolean animate) {
         View row = LayoutInflater.from(context).inflate(R.layout.item_download, content, false);
         row.setTag("row:" + task.name);
         Catalog.AppEntry app = catalog == null ? null : catalog.find(task.name);
@@ -102,7 +107,13 @@ final class DownloadPage {
         cancel.setOnClickListener(view -> actions.delete(task));
         install.setOnClickListener(view -> actions.install(task));
         delete.setOnClickListener(view -> actions.delete(task));
-        Motion.enter(row, index);
+        if (animate) {
+            Motion.enter(row, index);
+        }
+        Focus.key(toggle, "download:toggle:" + task.name);
+        Focus.key(cancel, "download:cancel:" + task.name);
+        Focus.key(install, "download:install:" + task.name);
+        Focus.key(delete, "download:delete:" + task.name);
         content.addView(row);
         if (toggle.getVisibility() == View.VISIBLE) {
             return toggle;

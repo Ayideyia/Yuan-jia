@@ -33,19 +33,18 @@ final class Catalog {
     final List<String> categories = new ArrayList<String>();
     final List<AppEntry> apps = new ArrayList<AppEntry>();
 
+    /** Bundled catalog shipped inside the APK. */
     static Catalog load(Context context) throws Exception {
-        InputStream in = context.getAssets().open("catalog.json");
-        ByteArrayOutputStream buf = new ByteArrayOutputStream();
-        byte[] tmp = new byte[8192];
-        int n;
-        while ((n = in.read(tmp)) >= 0) {
-            if (n == 0) {
-                continue;
-            }
-            buf.write(tmp, 0, n);
+        return parse(readUtf8(context.getAssets().open("catalog.json")));
+    }
+
+    /** Parse catalog JSON text; throws when it is not a catalog. */
+    static Catalog parse(String json) throws Exception {
+        String text = json == null ? "" : json;
+        if (text.length() > 0 && text.charAt(0) == '\uFEFF') {
+            text = text.substring(1);
         }
-        in.close();
-        JSONObject root = new JSONObject(new String(buf.toByteArray(), "UTF-8"));
+        JSONObject root = new JSONObject(text);
         Catalog catalog = new Catalog();
         JSONArray categories = root.getJSONArray("categories");
         for (int i = 0; i < categories.length(); i++) {
@@ -60,6 +59,20 @@ final class Catalog {
             }
         }
         return catalog;
+    }
+
+    private static String readUtf8(InputStream in) throws Exception {
+        ByteArrayOutputStream buf = new ByteArrayOutputStream();
+        byte[] tmp = new byte[8192];
+        int n;
+        while ((n = in.read(tmp)) >= 0) {
+            if (n == 0) {
+                continue;
+            }
+            buf.write(tmp, 0, n);
+        }
+        in.close();
+        return new String(buf.toByteArray(), "UTF-8");
     }
 
     List<AppEntry> hot() {
