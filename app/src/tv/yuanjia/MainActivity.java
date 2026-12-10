@@ -503,7 +503,10 @@ public class MainActivity extends Activity {
         }
         Installer installer = Installer.get(this);
         if (installer.isCurrent(shown)) {
-            installer.launch(this, shown);
+            // Own app at the catalog version: button is "已安装", do not relaunch ourselves.
+            if (!installer.isSelf(shown)) {
+                installer.launch(this, shown);
+            }
             return;
         }
         if (task != null && task.state == Downloads.READY) {
@@ -521,13 +524,18 @@ public class MainActivity extends Activity {
         if (task != null && task.state == Downloads.INSTALLING) {
             return getString(R.string.installing);
         }
-        if (Installer.get(this).isCurrent(detail)) {
+        Installer installer = Installer.get(this);
+        if (installer.isCurrent(detail)) {
+            // Own store app: stay on "已安装" instead of "打开" (would only restart us).
+            if (installer.isSelf(detail)) {
+                return getString(R.string.installed);
+            }
             return getString(R.string.open_app);
         }
         if (task != null && (task.state == Downloads.PAUSE || task.state == Downloads.FAIL)) {
             return getString(R.string.resume_download);
         }
-        if (Installer.get(this).isInstalled(detail)) {
+        if (installer.isInstalled(detail)) {
             return getString(R.string.update_app);
         }
         return getString(R.string.install);

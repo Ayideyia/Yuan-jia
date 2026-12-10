@@ -121,11 +121,48 @@ final class Installer {
         }
     }
 
+    /**
+     * Catalog row for this store itself: download URL points at
+     * {@code github.com/Ayideyia/Yuan-jia} release APKs.
+     */
+    boolean isSelf(Catalog.AppEntry app) {
+        if (app == null || app.apkUrls == null) {
+            return false;
+        }
+        for (int i = 0; i < app.apkUrls.length; i++) {
+            if (isSelfDownloadUrl(app.apkUrls[i])) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Installed and already at the catalog version (no update offered).
+     * Own app uses PackageManager versionName vs catalog; other apps use the
+     * remembered catalog version string from a prior install through this store.
+     */
     boolean isCurrent(Catalog.AppEntry app) {
+        if (isSelf(app)) {
+            return isInstalled(app) && !hasUpdate(app);
+        }
         return isInstalled(app) && app.version.equals(prefs().getString(verKey(app.name), ""));
     }
 
+    /**
+     * Present on the device. Own app is detected via PackageManager even when
+     * it was not installed through this store; other apps need a remembered
+     * package in prefs.
+     */
     boolean isInstalled(Catalog.AppEntry app) {
+        if (isSelf(app)) {
+            try {
+                installedInfo(context.getPackageName());
+                return true;
+            } catch (PackageManager.NameNotFoundException error) {
+                return false;
+            }
+        }
         String pkg = prefs().getString(pkgKey(app.name), "");
         if (pkg.length() == 0) {
             return false;
@@ -138,7 +175,30 @@ final class Installer {
         }
     }
 
+    /**
+     * Catalog version is newer than what is on the device. Own app uses numeric
+     * version comparison against the installed package; other apps treat a
+     * remembered install whose catalog version string differs as an update.
+     */
+    boolean hasUpdate(Catalog.AppEntry app) {
+        if (isSelf(app)) {
+            String installed = installedVersionName(context.getPackageName());
+            if (installed == null) {
+                return false;
+            }
+            return Versions.catalogNewer(app.version, installed);
+        }
+        return isInstalled(app) && !app.version.equals(prefs().getString(verKey(app.name), ""));
+    }
+
+    /**
+     * Open another app installed through this store. Do not call for the own
+     * app when it is already current — that would only restart ourselves.
+     */
     void launch(Activity activity, Catalog.AppEntry app) {
+        if (isSelf(app)) {
+            return;
+        }
         String pkg = prefs().getString(pkgKey(app.name), "");
         PackageManager pm = activity.getPackageManager();
         Intent launch = pkg.length() == 0 ? null : pm.getLaunchIntentForPackage(pkg);
@@ -150,6 +210,25 @@ final class Installer {
             return;
         }
         activity.startActivity(launch);
+    }
+
+    private static boolean isSelfDownloadUrl(String url) {
+        if (url == null || url.length() == 0) {
+            return false;
+        }
+        int scheme = url.indexOf("://");
+        String path = scheme >= 0 ? url.substring(scheme + 3) : url;
+        return path.startsWith("github.com/Ayideyia/Yuan-jia/releases/")
+                && path.toLowerCase().contains(".apk");
+    }
+
+    private String installedVersionName(String pkg) {
+        try {
+            PackageInfo info = installedInfo(pkg);
+            return info.versionName;
+        } catch (PackageManager.NameNotFoundException error) {
+            return null;
+        }
     }
 
     private void begin(final String name, final String version, final File file) {
@@ -350,10 +429,7 @@ final class Installer {
     }
 
     private static String stripVersion(String version) {
-        if (version.startsWith("v") || version.startsWith("V")) {
-            return version.substring(1);
-        }
-        return version;
+        return Versions.strip(version);
     }
 
     private static Intent leanbackIntent(PackageManager pm, String pkg) {

@@ -106,3 +106,11 @@ jobs:
             gh release create "$TAG" build/yuanjia-release.apk app/assets/catalog.json --title "$TAG" --generate-notes --verify-tag
           fi
           gh release view "$TAG" --json url,assets --jq '.url, (.assets[] | "\(.name) \(.size) bytes")'
+
+      - name: Patch previous release catalog for old clients
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          python3 scripts/patch_previous_catalog.py --new-tag "$TAG" --upload

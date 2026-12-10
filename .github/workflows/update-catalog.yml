@@ -1,0 +1,114 @@
+name: Update catalog
+
+# Mondays 01:00 UTC == Mondays 09:00 Asia/Shanghai
+on:
+  schedule:
+    - cron: '0 1 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-catalog
+  cancel-in-progress: false
+
+jobs:
+  update:
+    name: Refresh app catalog
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout default branch
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Refresh catalog.json
+        id: refresh
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 scripts/update_catalog.py --report /tmp/catalog-report.json
+          echo "Report summary:"
+          python3 - <<'PY'
+          import json
+          r=json.load(open('/tmp/catalog-report.json'))
+          print(f"versionName={r['app_version_name']} tag={r['release_tag']} changed={r['file_changed']}")
+          print(f"updated apps: {r['changed_app_count']}")
+          for a in r['changed_apps']:
+              print(f" - {a['name']}: {', '.join(a['fields'])}")
+          PY
+
+      - name: Compare current app version release asset
+        id: release_asset
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.refresh.outputs.release_tag }}
+        run: |
+          if [ -z "$TAG" ]; then
+            echo "::error::release_tag output is empty"
+            exit 1
+          fi
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG does not exist; will not create one."
+            echo "release_exists=false" >> "$GITHUB_OUTPUT"
+            echo "release_asset_differs=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "release_exists=true" >> "$GITHUB_OUTPUT"
+          mkdir -p /tmp/release-catalog
+          if gh release download "$TAG" -p catalog.json -D /tmp/release-catalog --clobber; then
+            if cmp -s /tmp/release-catalog/catalog.json app/assets/catalog.json; then
+              echo "Release $TAG catalog.json matches the refreshed repo catalog."
+              echo "release_asset_differs=false" >> "$GITHUB_OUTPUT"
+            else
+              echo "Release $TAG catalog.json differs from the refreshed repo catalog."
+              echo "release_asset_differs=true" >> "$GITHUB_OUTPUT"
+            fi
+          else
+            echo "Release $TAG has no catalog.json asset; it will be uploaded."
+            echo "release_asset_differs=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Commit catalog if the repo file changed
+        id: commit
+        if: steps.refresh.outputs.catalog_changed == 'true'
+        env:
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          TAG: ${{ steps.refresh.outputs.release_tag }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add app/assets/catalog.json
+          if git diff --cached --quiet; then
+            echo "Repo catalog already matches the refreshed file; nothing to commit."
+            exit 0
+          fi
+          git commit -m "chore(catalog): weekly data refresh for ${TAG}"
+          git push origin "HEAD:${DEFAULT_BRANCH}"
+          echo "Pushed catalog commit to ${DEFAULT_BRANCH}"
+
+      - name: Upload catalog.json to current app version release
+        if: steps.release_asset.outputs.release_exists == 'true' && steps.release_asset.outputs.release_asset_differs == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.refresh.outputs.release_tag }}
+        run: |
+          gh release upload "$TAG" app/assets/catalog.json --clobber
+          echo "Replaced catalog.json on release $TAG"
+
+      - name: No release upload
+        if: steps.release_asset.outputs.release_asset_differs != 'true'
+        run: |
+          if [ "${{ steps.release_asset.outputs.release_exists }}" != "true" ]; then
+            echo "::warning::Current app version release does not exist; skipped asset upload."
+          else
+            echo "Release catalog.json already matches; no upload."
+          fi
