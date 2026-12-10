@@ -9,12 +9,12 @@
           "stars": 1,
           "tv_friendly": true,
           "latest_release": {
-            "version": "v0.0.3",
-            "published_at": "2026-12-10",
+            "version": "v0.0.4",
+            "published_at": "2026-12-11",
             "prerelease": false
           },
           "downloads": {
-            "universal": "https://github.com/Ayideyia/Yuan-jia/releases/download/v0.0.3/yuanjia-release.apk"
+            "universal": "https://github.com/Ayideyia/Yuan-jia/releases/download/v0.0.4/yuanjia-release.apk"
           }
         },
         {

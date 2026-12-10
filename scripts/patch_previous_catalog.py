@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
-"""Update the previous GitHub Release's catalog.json with this app's new version.
+"""Update every earlier GitHub Release's catalog.json with this app's new version.
 
 When a new Yuan-jia tag is published, old clients still fetch
   releases/download/v{theirVersionName}/catalog.json
-so that file must advertise the newest store APK. This script:
+so each earlier release catalog must advertise the newest store APK. This script:
 
-  * finds the release immediately before the new tag
-  * downloads that release's catalog.json (or starts from the repo catalog)
+  * finds every release whose version is below the new tag
+  * downloads each of those catalog.json files
   * updates only the Yuan-jia / 开源应用商店 entry (version + download URL),
     inserting it at the front of the first category when missing
   * leaves every other app untouched
+  * skips an earlier release that has no catalog.json, instead of publishing
+    the current repo catalog onto it
 
 Local verification (no upload):
 
@@ -19,7 +21,7 @@ Local verification (no upload):
       --catalog-out /tmp/patched.json \\
       --dry-run
 
-CI upload (clobber previous release asset only):
+CI upload (clobber catalog.json on every earlier release that already has one):
 
   python3 scripts/patch_previous_catalog.py --new-tag \"$TAG\" --upload
 """
@@ -44,6 +46,7 @@ SELF_DESCRIPTION = (
     "可以浏览、下载并安装开源应用的 Release 安装包。"
 )
 SELF_DOWNLOAD_MARK = "github.com/Ayideyia/Yuan-jia/releases/"
+
 def dump_catalog(data: dict[str, Any], path: Path) -> None:
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
 
@@ -107,7 +110,8 @@ def list_release_tags() -> list[str]:
     return tags
 
 
-def previous_tag(new_tag: str, tags: list[str] | None = None) -> str | None:
+def previous_tags(new_tag: str, tags: list[str] | None = None) -> list[str]:
+    """Every release tag older than new_tag, oldest first."""
     new_tag = version_to_tag(new_tag)
     new_tuple = parse_version_tuple(new_tag)
     if new_tuple is None:
@@ -119,10 +123,8 @@ def previous_tag(new_tag: str, tags: list[str] | None = None) -> str | None:
             continue
         if t < new_tuple:
             found.append((t, version_to_tag(tag) if not tag.startswith("v") else tag))
-    if not found:
-        return None
     found.sort()
-    return found[-1][1]
+    return [tag for _, tag in found]
 
 
 def self_entry_template(version_name: str, published_at: str, stars: int = 1) -> dict[str, Any]:
@@ -133,12 +135,20 @@ def self_entry_template(version_name: str, published_at: str, stars: int = 1) ->
         "stars": stars,
         "tv_friendly": True,
         "latest_release": {
-            "version": version_name,
+            "version": version_to_tag(version_name),
             "published_at": published_at,
             "prerelease": False,
         },
         "downloads": {"universal": apk_url_for_tag(tag)},
     }
+
+
+def advertised_version(new_tag: str, existing: Any) -> str:
+    """Keep a leading v when the catalog entry already uses one, and use v when inserting."""
+    tag = version_to_tag(new_tag)
+    if isinstance(existing, str) and existing and existing[0] not in "vV":
+        return tag_to_version_name(tag)
+    return tag
 
 
 def patch_catalog(
@@ -161,7 +171,7 @@ def patch_catalog(
                 continue
             before = json.dumps(app, ensure_ascii=False, sort_keys=True)
             lr = dict(app.get("latest_release") or {})
-            lr["version"] = version_name
+            lr["version"] = advertised_version(new_version_name, lr.get("version"))
             lr["published_at"] = published_at
             lr["prerelease"] = False
             app["latest_release"] = lr
@@ -243,17 +253,17 @@ def main() -> int:
     parser.add_argument("--new-tag", required=True, help="Newly published tag, e.g. v0.0.4")
     parser.add_argument(
         "--previous-tag",
-        help="Override previous release tag (default: highest semver below --new-tag)",
+        help="Patch only this earlier release (default: every release below --new-tag)",
     )
     parser.add_argument(
         "--catalog-in",
         type=Path,
-        help="Existing previous catalog JSON (skip download)",
+        help="Existing catalog JSON to patch locally (skip download)",
     )
     parser.add_argument(
         "--catalog-out",
         type=Path,
-        help="Write patched catalog here",
+        help="Write the patched catalog here (only with --catalog-in or one earlier release)",
     )
     parser.add_argument(
         "--published-at",
@@ -267,69 +277,65 @@ def main() -> int:
     parser.add_argument(
         "--upload",
         action="store_true",
-        help="Upload patched catalog.json to the previous release with --clobber",
+        help="Upload patched catalog.json to each earlier release that already has one",
     )
     args = parser.parse_args()
 
     new_tag = version_to_tag(args.new_tag)
-    prev = args.previous_tag
-    if not prev:
-        if args.catalog_in and not args.upload:
-            prev = "(local-file)"
-        else:
-            prev = previous_tag(new_tag)
-            if not prev:
-                print(f"No previous release before {new_tag}; nothing to patch")
-                return 0
-    if prev != "(local-file)":
-        prev = version_to_tag(prev)
-        print(f"Previous release: {prev}")
-
     if args.catalog_in:
-        raw = args.catalog_in.read_text(encoding="utf-8")
-        data = json.loads(raw)
+        targets = ["(local-file)"]
+    elif args.previous_tag:
+        targets = [version_to_tag(args.previous_tag)]
     else:
-        with tempfile.TemporaryDirectory() as tmp:
-            dest = Path(tmp) / "catalog.json"
-            if not download_release_catalog(prev, dest):
-                # Fall back to repo catalog so we can still insert ourselves.
-                fallback = ROOT / "app" / "assets" / "catalog.json"
-                print(
-                    f"WARNING: {prev} has no catalog.json; starting from {fallback}",
-                    file=sys.stderr,
-                )
-                data = json.loads(fallback.read_text(encoding="utf-8"))
-            else:
+        targets = previous_tags(new_tag)
+        if not targets:
+            print(f"No earlier release before {new_tag}; nothing to patch")
+            return 0
+
+    if args.catalog_out and len(targets) != 1:
+        raise SystemExit("--catalog-out needs --catalog-in or a single earlier release")
+
+    print("Earlier releases: " + ", ".join(targets))
+    for prev in targets:
+        if prev == "(local-file)":
+            data = json.loads(args.catalog_in.read_text(encoding="utf-8"))
+        else:
+            with tempfile.TemporaryDirectory() as tmp:
+                dest = Path(tmp) / "catalog.json"
+                if not download_release_catalog(prev, dest):
+                    print(f"Skip {prev}: no catalog.json on that release")
+                    continue
                 data = json.loads(dest.read_text(encoding="utf-8"))
 
-    changed = patch_catalog(
-        data,
-        new_version_name=new_tag,
-        published_at=args.published_at,
-    )
-    out = args.catalog_out
-    if out is None and (args.upload or not args.dry_run):
-        out = Path(tempfile.mkdtemp()) / "catalog.json"
-    if out is not None:
-        dump_catalog(data, out)
-        print(f"Wrote {out}")
-
-    if not changed:
-        print("Catalog already advertised this version for the store app")
-    else:
-        print(
-            f"Patched self entry to version={tag_to_version_name(new_tag)} "
-            f"apk={apk_url_for_tag(new_tag)}"
+        changed = patch_catalog(
+            data,
+            new_version_name=new_tag,
+            published_at=args.published_at,
         )
+        out = args.catalog_out
+        if out is None:
+            out = Path(tempfile.mkdtemp()) / "catalog.json"
+        dump_catalog(data, out)
+        print(f"Wrote {out} for {prev}")
 
-    if args.upload and not args.dry_run:
-        if prev == "(local-file)":
-            raise SystemExit("Cannot --upload without a real --previous-tag")
-        assert out is not None
-        upload_release_catalog(prev, out)
-        print(f"Uploaded catalog.json to release {prev}")
-    elif args.dry_run:
-        print("Dry-run complete (no upload)")
+        if not changed:
+            print(f"{prev}: store app already advertised {version_to_tag(new_tag)}")
+        else:
+            print(
+                f"{prev}: patched store app to {version_to_tag(new_tag)} "
+                f"apk={apk_url_for_tag(new_tag)}"
+            )
+
+        if args.upload and not args.dry_run:
+            if prev == "(local-file)":
+                raise SystemExit("Cannot --upload without a real release tag")
+            if changed:
+                upload_release_catalog(prev, out)
+                print(f"Uploaded catalog.json to release {prev}")
+            else:
+                print(f"No upload for {prev}")
+        elif args.dry_run:
+            print(f"Dry-run: no upload for {prev}")
 
     return 0
 
