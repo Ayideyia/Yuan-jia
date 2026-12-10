@@ -16,42 +16,33 @@ final class Focus {
         view.setClickable(true);
         view.setDefaultFocusHighlightEnabled(false);
         skin.apply(false);
-        view.setOnFocusChangeListener(new View.OnFocusChangeListener() {
-            @Override
-            public void onFocusChange(View v, boolean hasFocus) {
-                skin.apply(hasFocus);
-                Motion.elevate(v, hasFocus);
-                Motion.focusScale(v, hasFocus ? scale : 1f);
-            }
+        view.setOnFocusChangeListener((v, hasFocus) -> {
+            skin.apply(hasFocus);
+            Motion.elevate(v, hasFocus);
+            Motion.focusScale(v, hasFocus ? scale : 1f);
         });
-        view.setOnKeyListener(new View.OnKeyListener() {
-            @Override
-            public boolean onKey(View v, int keyCode, KeyEvent event) {
-                if (keyCode != KeyEvent.KEYCODE_DPAD_CENTER
-                        && keyCode != KeyEvent.KEYCODE_ENTER) {
-                    return false;
-                }
-                float target = v.hasFocus() ? scale : 1f;
-                if (event.getAction() == KeyEvent.ACTION_DOWN && event.getRepeatCount() == 0) {
-                    Motion.pressDown(v, target);
-                } else if (event.getAction() == KeyEvent.ACTION_UP) {
-                    Motion.pressUp(v, target);
-                }
+        view.setOnKeyListener((v, keyCode, event) -> {
+            if (keyCode != KeyEvent.KEYCODE_DPAD_CENTER
+                    && keyCode != KeyEvent.KEYCODE_ENTER) {
                 return false;
             }
+            float target = v.hasFocus() ? scale : 1f;
+            if (event.getAction() == KeyEvent.ACTION_DOWN && event.getRepeatCount() == 0) {
+                Motion.pressDown(v, target);
+            } else if (event.getAction() == KeyEvent.ACTION_UP) {
+                Motion.pressUp(v, target);
+            }
+            return false;
         });
     }
 
     static void field(final Context context, final View view) {
         view.setDefaultFocusHighlightEnabled(false);
         paintField(context, view, false);
-        view.setOnFocusChangeListener(new View.OnFocusChangeListener() {
-            @Override
-            public void onFocusChange(View v, boolean hasFocus) {
-                paintField(context, v, hasFocus);
-                Motion.elevate(v, hasFocus);
-                Motion.focusScale(v, hasFocus ? 1.02f : 1f);
-            }
+        view.setOnFocusChangeListener((v, hasFocus) -> {
+            paintField(context, v, hasFocus);
+            Motion.elevate(v, hasFocus);
+            Motion.focusScale(v, hasFocus ? 1.02f : 1f);
         });
     }
 
@@ -78,22 +69,14 @@ final class Focus {
     }
 
     static Skin outline(final Context context, final View view) {
-        return new Skin() {
-            @Override
-            public void apply(boolean focused) {
-                view.setBackground(round(context.getColor(R.color.paper), dp(context, 6)));
-                view.setForeground(null);
-            }
+        return focused -> {
+            view.setBackground(round(context.getColor(R.color.paper), dp(context, 6)));
+            view.setForeground(null);
         };
     }
 
     static Skin paper(final Context context, final View view) {
-        return new Skin() {
-            @Override
-            public void apply(boolean focused) {
-                view.setBackground(round(context.getColor(R.color.paper), dp(context, 6)));
-            }
-        };
+        return focused -> view.setBackground(round(context.getColor(R.color.paper), dp(context, 6)));
     }
 
     static GradientDrawable round(int color, int radiusPx) {

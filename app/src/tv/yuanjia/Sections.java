@@ -43,14 +43,11 @@ final class Sections {
             action.setText(actionText);
             action.setVisibility(View.VISIBLE);
             action.setOnClickListener(more);
-            Focus.arm(action, 1.03f, new Focus.Skin() {
-                @Override
-                public void apply(boolean focused) {
-                    if (focused) {
-                        action.setBackground(Focus.round(context.getColor(R.color.paper), Focus.dp(context, 6)));
-                    } else {
-                        action.setBackground(null);
-                    }
+            Focus.arm(action, 1.03f, focused -> {
+                if (focused) {
+                    action.setBackground(Focus.round(context.getColor(R.color.paper), Focus.dp(context, 6)));
+                } else {
+                    action.setBackground(null);
                 }
             });
         }

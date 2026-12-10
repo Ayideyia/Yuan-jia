@@ -156,19 +156,16 @@ final class Installer {
         busy = true;
         pendingName = name;
         Downloads.get(context).markInstalling(name);
-        new Thread(new Runnable() {
-            @Override
-            public void run() {
-                try {
-                    commit(name, version, file);
-                } catch (Exception error) {
-                    String detail = error.getMessage();
-                    String message = context.getString(R.string.install_failed);
-                    if (detail != null && detail.length() > 0 && detail.length() < 80) {
-                        message = message + "：" + detail;
-                    }
-                    fail(name, message);
+        new Thread(() -> {
+            try {
+                commit(name, version, file);
+            } catch (Exception error) {
+                String detail = error.getMessage();
+                String message = context.getString(R.string.install_failed);
+                if (detail != null && detail.length() > 0 && detail.length() < 80) {
+                    message = message + "：" + detail;
                 }
+                fail(name, message);
             }
         }, "install").start();
     }
@@ -268,25 +265,19 @@ final class Installer {
     }
 
     private void succeed(final String name, final String version, final String pkg) {
-        main.post(new Runnable() {
-            @Override
-            public void run() {
-                busy = false;
-                if (pkg != null && pkg.length() > 0) {
-                    remember(name, version, pkg);
-                }
-                Downloads.get(context).installed(name);
+        main.post(() -> {
+            busy = false;
+            if (pkg != null && pkg.length() > 0) {
+                remember(name, version, pkg);
             }
+            Downloads.get(context).installed(name);
         });
     }
 
     private void fail(final String name, final String message) {
-        main.post(new Runnable() {
-            @Override
-            public void run() {
-                busy = false;
-                Downloads.get(context).installFailed(name, message);
-            }
+        main.post(() -> {
+            busy = false;
+            Downloads.get(context).installFailed(name, message);
         });
     }
 

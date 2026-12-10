@@ -53,12 +53,7 @@ final class AppListPage {
             Focus.arm(card, 1.03f, Focus.outline(context, card));
             Motion.enter(card, i);
             if (opener != null) {
-                card.setOnClickListener(new View.OnClickListener() {
-                    @Override
-                    public void onClick(View v) {
-                        opener.open(app);
-                    }
-                });
+                card.setOnClickListener(v -> opener.open(app));
             }
             line.addView(card);
             if (first == null) {

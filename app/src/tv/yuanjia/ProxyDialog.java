@@ -27,30 +27,12 @@ final class ProxyDialog {
         TextView cancel = root.findViewById(R.id.proxy_cancel);
         TextView save = root.findViewById(R.id.proxy_save);
         final int accent = activity.getColor(R.color.accent);
-        Focus.arm(cancel, 1.04f, new Focus.Skin() {
-            @Override
-            public void apply(boolean focused) {
-                cancel.setBackground(null);
-            }
-        });
-        Focus.arm(save, 1.04f, new Focus.Skin() {
-            @Override
-            public void apply(boolean focused) {
-                save.setBackground(Focus.round(accent, Focus.dp(activity, 6)));
-            }
-        });
-        cancel.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                dialog.dismiss();
-            }
-        });
-        save.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                DownloadProxy.save(activity, host.getText().toString(), port.getText().toString());
-                dialog.dismiss();
-            }
+        Focus.arm(cancel, 1.04f, focused -> cancel.setBackground(null));
+        Focus.arm(save, 1.04f, focused -> save.setBackground(Focus.round(accent, Focus.dp(activity, 6))));
+        cancel.setOnClickListener(view -> dialog.dismiss());
+        save.setOnClickListener(view -> {
+            DownloadProxy.save(activity, host.getText().toString(), port.getText().toString());
+            dialog.dismiss();
         });
         dialog.setContentView(root);
         Window window = dialog.getWindow();
@@ -66,12 +48,11 @@ final class ProxyDialog {
     /** Focus scale draws past the content padding; every ancestor must allow it. */
     private static void unclip(View view) {
         View current = view;
-        while (current instanceof ViewGroup) {
-            ViewGroup group = (ViewGroup) current;
+        while (current instanceof ViewGroup group) {
             group.setClipChildren(false);
             group.setClipToPadding(false);
             ViewParent parent = group.getParent();
-            current = parent instanceof View ? (View) parent : null;
+            current = parent instanceof View parentView ? parentView : null;
         }
     }
 }

@@ -40,12 +40,7 @@ final class DetailPage {
         button.setOnClickListener(onAction);
         final int accent = context.getColor(R.color.accent);
         final int ink = context.getColor(R.color.ink);
-        Focus.arm(button, 1.04f, new Focus.Skin() {
-            @Override
-            public void apply(boolean focused) {
-                button.setBackground(Focus.round(accent, Focus.dp(context, 6)));
-            }
-        });
+        Focus.arm(button, 1.04f, focused -> button.setBackground(Focus.round(accent, Focus.dp(context, 6))));
         TextView cancel = page.findViewById(R.id.detail_cancel);
         cancel.setOnClickListener(onCancel);
         Focus.arm(cancel, 1.04f, Focus.paper(context, cancel));

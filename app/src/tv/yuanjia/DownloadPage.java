@@ -21,12 +21,9 @@ final class DownloadPage {
 
     static View show(Context context, LinearLayout content, Catalog catalog, List<Downloads.Task> tasks, Actions actions) {
         Sections.heading(context, content, context.getString(R.string.download_title),
-                context.getString(R.string.proxy_config), new View.OnClickListener() {
-                    @Override
-                    public void onClick(View view) {
-                        if (context instanceof Activity) {
-                            ProxyDialog.show((Activity) context);
-                        }
+                context.getString(R.string.proxy_config), view -> {
+                    if (context instanceof Activity activity) {
+                        ProxyDialog.show(activity);
                     }
                 });
         if (tasks.isEmpty()) {
@@ -50,7 +47,7 @@ final class DownloadPage {
         int rows = 0;
         for (int i = 0; i < content.getChildCount(); i++) {
             Object tag = content.getChildAt(i).getTag();
-            if (tag instanceof String && ((String) tag).startsWith("row:")) {
+            if (tag instanceof String rowTag && rowTag.startsWith("row:")) {
                 rows++;
             }
         }
@@ -101,30 +98,10 @@ final class DownloadPage {
         Focus.arm(cancel, 1.04f, Focus.paper(context, cancel));
         Focus.arm(install, 1.04f, Focus.paper(context, install));
         Focus.arm(delete, 1.04f, Focus.paper(context, delete));
-        toggle.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                actions.toggle(task);
-            }
-        });
-        cancel.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                actions.delete(task);
-            }
-        });
-        install.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                actions.install(task);
-            }
-        });
-        delete.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                actions.delete(task);
-            }
-        });
+        toggle.setOnClickListener(view -> actions.toggle(task));
+        cancel.setOnClickListener(view -> actions.delete(task));
+        install.setOnClickListener(view -> actions.install(task));
+        delete.setOnClickListener(view -> actions.delete(task));
         Motion.enter(row, index);
         content.addView(row);
         if (toggle.getVisibility() == View.VISIBLE) {

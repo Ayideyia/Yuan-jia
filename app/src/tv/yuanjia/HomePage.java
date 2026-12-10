@@ -23,12 +23,7 @@ final class HomePage {
         Sections.heading(context, content, context.getString(R.string.section_recent), null);
         blocks(context, content, catalog.recent(), opener, animate);
         Sections.gap(content, Focus.px(context, R.dimen.gap_section));
-        Sections.heading(context, content, context.getString(R.string.section_recommend), new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                openAll.run();
-            }
-        });
+        Sections.heading(context, content, context.getString(R.string.section_recommend), view -> openAll.run());
         slips(context, content, catalog.recommended(posterApp), opener, animate);
         return poster;
     }
@@ -87,17 +82,14 @@ final class HomePage {
 
     private static final Handler handler = new Handler(Looper.getMainLooper());
     private static boolean resumed;
-    private static final Runnable rotate = new Runnable() {
-        @Override
-        public void run() {
-            if (!resumed) {
-                return;
-            }
-            if (posterDue()) {
-                redrawPoster();
-            }
-            scheduleRotation();
+    private static final Runnable rotate = () -> {
+        if (!resumed) {
+            return;
         }
+        if (posterDue()) {
+            redrawPoster();
+        }
+        scheduleRotation();
     };
 
     /** First paint of home gets a light stagger; rebuilds after detail do not. */
@@ -188,13 +180,10 @@ final class HomePage {
 
     private static View poster(final Context context, LinearLayout stage, final Catalog.AppEntry app, Catalog.Opener opener) {
         final View frame = LayoutInflater.from(context).inflate(R.layout.item_poster, stage, false);
-        Focus.arm(frame, 1.02f, new Focus.Skin() {
-            @Override
-            public void apply(boolean focused) {
-                int radius = Focus.dp(context, 8);
-                frame.setBackground(Focus.round(context.getColor(R.color.cover), radius));
-                frame.setForeground(null);
-            }
+        Focus.arm(frame, 1.02f, focused -> {
+            int radius = Focus.dp(context, 8);
+            frame.setBackground(Focus.round(context.getColor(R.color.cover), radius));
+            frame.setForeground(null);
         });
         bindPoster(frame, app, opener);
         return frame;
@@ -235,15 +224,12 @@ final class HomePage {
             cell.findViewById(R.id.runner_rule).setVisibility(View.GONE);
         }
         final View line = cell.findViewById(R.id.runner_line);
-        Focus.arm(line, 1.03f, new Focus.Skin() {
-            @Override
-            public void apply(boolean focused) {
-                if (!focused) {
-                    line.setBackground(null);
-                    return;
-                }
-                line.setBackground(Focus.round(context.getColor(R.color.paper), Focus.dp(context, 6)));
+        Focus.arm(line, 1.03f, focused -> {
+            if (!focused) {
+                line.setBackground(null);
+                return;
             }
+            line.setBackground(Focus.round(context.getColor(R.color.paper), Focus.dp(context, 6)));
         });
         if (rank == 1 && poster != null) {
             line.setId(View.generateViewId());
@@ -296,12 +282,7 @@ final class HomePage {
             if (i > 0) {
                 Sections.leadGap(block, gap);
             }
-            Focus.arm(block, 1.04f, new Focus.Skin() {
-                @Override
-                public void apply(boolean focused) {
-                    block.setBackground(Focus.round(app.color, Focus.dp(context, 6)));
-                }
-            });
+            Focus.arm(block, 1.04f, focused -> block.setBackground(Focus.round(app.color, Focus.dp(context, 6))));
             if (animate) {
                 Motion.enter(block, i);
             }
@@ -338,12 +319,7 @@ final class HomePage {
         if (opener == null) {
             return;
         }
-        view.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                opener.open(app);
-            }
-        });
+        view.setOnClickListener(v -> opener.open(app));
     }
 
     private static String rankLabel(int rank) {

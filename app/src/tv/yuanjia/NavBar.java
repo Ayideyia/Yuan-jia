@@ -97,36 +97,25 @@ final class NavBar {
         label.setText(title);
         final Item nav = new Item(id, title, item, label, item.findViewById(R.id.nav_bar));
         items.add(nav);
-        item.setOnFocusChangeListener(new View.OnFocusChangeListener() {
-            @Override
-            public void onFocusChange(View view, boolean hasFocus) {
-                paint();
-                Motion.elevate(view, hasFocus);
-                Motion.focusScale(view, hasFocus ? 1.05f : 1f);
-            }
+        item.setOnFocusChangeListener((view, hasFocus) -> {
+            paint();
+            Motion.elevate(view, hasFocus);
+            Motion.focusScale(view, hasFocus ? 1.05f : 1f);
         });
-        item.setOnKeyListener(new View.OnKeyListener() {
-            @Override
-            public boolean onKey(View v, int keyCode, KeyEvent event) {
-                if (keyCode != KeyEvent.KEYCODE_DPAD_CENTER
-                        && keyCode != KeyEvent.KEYCODE_ENTER) {
-                    return false;
-                }
-                float target = v.hasFocus() ? 1.05f : 1f;
-                if (event.getAction() == KeyEvent.ACTION_DOWN && event.getRepeatCount() == 0) {
-                    Motion.pressDown(v, target);
-                } else if (event.getAction() == KeyEvent.ACTION_UP) {
-                    Motion.pressUp(v, target);
-                }
+        item.setOnKeyListener((v, keyCode, event) -> {
+            if (keyCode != KeyEvent.KEYCODE_DPAD_CENTER
+                    && keyCode != KeyEvent.KEYCODE_ENTER) {
                 return false;
             }
-        });
-        item.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                listener.onSelect(id);
+            float target = v.hasFocus() ? 1.05f : 1f;
+            if (event.getAction() == KeyEvent.ACTION_DOWN && event.getRepeatCount() == 0) {
+                Motion.pressDown(v, target);
+            } else if (event.getAction() == KeyEvent.ACTION_UP) {
+                Motion.pressUp(v, target);
             }
+            return false;
         });
+        item.setOnClickListener(view -> listener.onSelect(id));
         parent.addView(item);
     }
 

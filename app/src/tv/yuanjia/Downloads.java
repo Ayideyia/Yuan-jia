@@ -232,17 +232,14 @@ final class Downloads {
         task.message = context.getString(R.string.connecting);
         final int gen = task.gen;
         changed();
-        new Thread(new Runnable() {
-            @Override
-            public void run() {
-                try {
-                    fetch(task, gen, false);
-                } catch (Exception error) {
-                    if (gen != task.gen) {
-                        return;
-                    }
-                    postFail(task, gen, error);
+        new Thread(() -> {
+            try {
+                fetch(task, gen, false);
+            } catch (Exception error) {
+                if (gen != task.gen) {
+                    return;
                 }
+                postFail(task, gen, error);
             }
         }, "download").start();
     }
@@ -345,37 +342,31 @@ final class Downloads {
 
     private void postProgress(final Task task, final int gen, final long got, final long total) {
         final String message = progressText(got, total);
-        main.post(new Runnable() {
-            @Override
-            public void run() {
-                if (gen != task.gen || task.state != RUN) {
-                    return;
-                }
-                task.message = message;
-                dispatch();
+        main.post(() -> {
+            if (gen != task.gen || task.state != RUN) {
+                return;
             }
+            task.message = message;
+            dispatch();
         });
     }
 
     private void postReady(final Task task, final int gen, final File apk) {
-        main.post(new Runnable() {
-            @Override
-            public void run() {
-                if (gen != task.gen || !tasks.contains(task)) {
-                    return;
-                }
-                boolean install = task.installWhenDone;
-                task.state = READY;
-                task.installWhenDone = false;
-                task.message = context.getString(R.string.download_ready);
-                changed();
-                if (!install) {
-                    return;
-                }
-                android.app.Activity host = Installer.get(context).foreground();
-                if (host != null) {
-                    Installer.get(context).install(host, task.name, task.version, apk);
-                }
+        main.post(() -> {
+            if (gen != task.gen || !tasks.contains(task)) {
+                return;
+            }
+            boolean install = task.installWhenDone;
+            task.state = READY;
+            task.installWhenDone = false;
+            task.message = context.getString(R.string.download_ready);
+            changed();
+            if (!install) {
+                return;
+            }
+            android.app.Activity host = Installer.get(context).foreground();
+            if (host != null) {
+                Installer.get(context).install(host, task.name, task.version, apk);
             }
         });
     }
@@ -387,17 +378,14 @@ final class Downloads {
             message = message + "：" + detail;
         }
         final String text = message;
-        main.post(new Runnable() {
-            @Override
-            public void run() {
-                if (gen != task.gen || !tasks.contains(task)) {
-                    return;
-                }
-                task.state = FAIL;
-                task.installWhenDone = false;
-                task.message = text;
-                changed();
+        main.post(() -> {
+            if (gen != task.gen || !tasks.contains(task)) {
+                return;
             }
+            task.state = FAIL;
+            task.installWhenDone = false;
+            task.message = text;
+            changed();
         });
     }
 

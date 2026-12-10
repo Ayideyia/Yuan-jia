@@ -43,22 +43,14 @@ public class MainActivity extends Activity {
     private View sourceFocus;
     private View sourceEntry;
 
-    private final Downloads.Listener watch = new Downloads.Listener() {
-        @Override
-        public void onChanged() {
-            if (nav != null) {
-                nav.setDownloadCount(Downloads.get(MainActivity.this).tasks().size());
-            }
-            onDownloadsChanged();
+    private final Downloads.Listener watch = () -> {
+        if (nav != null) {
+            nav.setDownloadCount(Downloads.get(MainActivity.this).tasks().size());
         }
+        onDownloadsChanged();
     };
 
-    private final Catalog.Opener opener = new Catalog.Opener() {
-        @Override
-        public void open(Catalog.AppEntry app) {
-            showDetail(page, app);
-        }
-    };
+    private final Catalog.Opener opener = app -> showDetail(page, app);
 
     private final DownloadPage.Actions downloadActions = new DownloadPage.Actions() {
         @Override
@@ -102,12 +94,7 @@ public class MainActivity extends Activity {
         scroller = findViewById(R.id.scroller);
         applyInsets();
 
-        NavBar.Listener listener = new NavBar.Listener() {
-            @Override
-            public void onSelect(String id) {
-                showSection(id, true);
-            }
-        };
+        NavBar.Listener listener = id -> showSection(id, true);
 
         List<String> categories = Collections.emptyList();
         try {
@@ -194,23 +181,15 @@ public class MainActivity extends Activity {
         nav.paint(selectedNavId());
         if (scroller != null) {
             // ScrollView clamps to 0 until the restored children are laid out.
-            scroller.post(new Runnable() {
-                @Override
-                public void run() {
-                    scroller.scrollTo(0, scrollY);
-                }
-            });
+            scroller.post(() -> scroller.scrollTo(0, scrollY));
         }
         if (focus != null) {
             focus.requestFocus();
             // Re-check after the restored views are laid out, in case attaching
             // them moved focus somewhere else.
-            content.post(new Runnable() {
-                @Override
-                public void run() {
-                    if (!focus.hasFocus()) {
-                        focus.requestFocus();
-                    }
+            content.post(() -> {
+                if (!focus.hasFocus()) {
+                    focus.requestFocus();
                 }
             });
         }
@@ -268,26 +247,11 @@ public class MainActivity extends Activity {
         if (detail != null) {
             final Catalog.AppEntry shown = detail;
             return DetailPage.show(this, content, shown, actionLabel(), statusLabel(), canCancel(),
-                    new View.OnClickListener() {
-                        @Override
-                        public void onClick(View view) {
-                            onDetailAction(shown);
-                        }
-                    },
-                    new View.OnClickListener() {
-                        @Override
-                        public void onClick(View view) {
-                            Downloads.get(MainActivity.this).delete(shown.name);
-                        }
-                    });
+                    view -> onDetailAction(shown),
+                    view -> Downloads.get(MainActivity.this).delete(shown.name));
         }
         if (Catalog.HOME.equals(page)) {
-            return HomePage.show(this, content, catalog, new Runnable() {
-                @Override
-                public void run() {
-                    showSection(Catalog.ALL, false);
-                }
-            }, opener);
+            return HomePage.show(this, content, catalog, () -> showSection(Catalog.ALL, false), opener);
         }
         if (Catalog.SETTINGS.equals(page)) {
             SettingsPage.show(this, content, catalog.apps.size());
@@ -324,27 +288,24 @@ public class MainActivity extends Activity {
         if (shape.equals(downloadShape) && DownloadPage.update(content, downloads.tasks())) {
             return;
         }
-        content.post(new Runnable() {
-            @Override
-            public void run() {
-                if (content == null || !Catalog.DOWNLOADS.equals(page) || detail != null) {
-                    return;
-                }
-                if (!shape.equals(downloads.shape())) {
-                    onDownloadsChanged();
-                    return;
-                }
-                downloadShape = shape;
-                boolean keepNav = entry == null || (nav != null && nav.hasFocus());
-                content.removeAllViews();
-                entry = DownloadPage.show(MainActivity.this, content, catalog, downloads.tasks(), downloadActions);
-                if (keepNav) {
-                    nav.focus(Catalog.DOWNLOADS);
-                } else if (entry != null) {
-                    entry.requestFocus();
-                } else {
-                    nav.focus(Catalog.DOWNLOADS);
-                }
+        content.post(() -> {
+            if (content == null || !Catalog.DOWNLOADS.equals(page) || detail != null) {
+                return;
+            }
+            if (!shape.equals(downloads.shape())) {
+                onDownloadsChanged();
+                return;
+            }
+            downloadShape = shape;
+            boolean keepNav = entry == null || (nav != null && nav.hasFocus());
+            content.removeAllViews();
+            entry = DownloadPage.show(MainActivity.this, content, catalog, downloads.tasks(), downloadActions);
+            if (keepNav) {
+                nav.focus(Catalog.DOWNLOADS);
+            } else if (entry != null) {
+                entry.requestFocus();
+            } else {
+                nav.focus(Catalog.DOWNLOADS);
             }
         });
     }
@@ -486,28 +447,25 @@ public class MainActivity extends Activity {
 
     private void applyInsets() {
         final View root = findViewById(R.id.root);
-        root.setOnApplyWindowInsetsListener(new View.OnApplyWindowInsetsListener() {
-            @Override
-            public WindowInsets onApplyWindowInsets(View view, WindowInsets insets) {
-                int left;
-                int top;
-                int right;
-                int bottom;
-                if (Build.VERSION.SDK_INT >= 30) {
-                    android.graphics.Insets bars = insets.getInsets(WindowInsets.Type.systemBars());
-                    left = bars.left;
-                    top = bars.top;
-                    right = bars.right;
-                    bottom = bars.bottom;
-                } else {
-                    left = insets.getSystemWindowInsetLeft();
-                    top = insets.getSystemWindowInsetTop();
-                    right = insets.getSystemWindowInsetRight();
-                    bottom = insets.getSystemWindowInsetBottom();
-                }
-                view.setPadding(left, top, right, bottom);
-                return insets;
+        root.setOnApplyWindowInsetsListener((view, insets) -> {
+            int left;
+            int top;
+            int right;
+            int bottom;
+            if (Build.VERSION.SDK_INT >= 30) {
+                android.graphics.Insets bars = insets.getInsets(WindowInsets.Type.systemBars());
+                left = bars.left;
+                top = bars.top;
+                right = bars.right;
+                bottom = bars.bottom;
+            } else {
+                left = insets.getSystemWindowInsetLeft();
+                top = insets.getSystemWindowInsetTop();
+                right = insets.getSystemWindowInsetRight();
+                bottom = insets.getSystemWindowInsetBottom();
             }
+            view.setPadding(left, top, right, bottom);
+            return insets;
         });
         root.requestApplyInsets();
     }

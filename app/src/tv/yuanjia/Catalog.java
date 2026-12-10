@@ -9,7 +9,6 @@ import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.Comparator;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Random;
@@ -69,15 +68,12 @@ final class Catalog {
 
     List<AppEntry> recent() {
         List<AppEntry> list = new ArrayList<AppEntry>(apps);
-        Collections.sort(list, new Comparator<AppEntry>() {
-            @Override
-            public int compare(AppEntry a, AppEntry b) {
-                int byDate = b.published.compareTo(a.published);
-                if (byDate != 0) {
-                    return byDate;
-                }
-                return b.stars - a.stars;
+        Collections.sort(list, (a, b) -> {
+            int byDate = b.published.compareTo(a.published);
+            if (byDate != 0) {
+                return byDate;
             }
+            return b.stars - a.stars;
         });
         return take(list, RECENT);
     }
@@ -166,12 +162,7 @@ final class Catalog {
     }
 
     private static void sortByStars(List<AppEntry> list) {
-        Collections.sort(list, new Comparator<AppEntry>() {
-            @Override
-            public int compare(AppEntry a, AppEntry b) {
-                return b.stars - a.stars;
-            }
-        });
+        Collections.sort(list, (a, b) -> b.stars - a.stars);
     }
 
     private static List<AppEntry> take(List<AppEntry> list, int count) {
