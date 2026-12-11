@@ -4,20 +4,7 @@
       "id": "影音",
       "apps": [
         {
-          "name": "开源应用商店",
-          "description": "Android TV 上的 GitHub 开源应用目录。可以浏览、下载并安装开源应用的 Release 安装包。",
-          "stars": 1,
-          "tv_friendly": true,
-          "latest_release": {
-            "version": "v0.0.4",
-            "published_at": "2026-12-11",
-            "prerelease": false
-          },
-          "downloads": {
-            "universal": "https://github.com/Ayideyia/Yuan-jia/releases/download/v0.0.4/yuanjia-release.apk"
-          }
-        },
-        {
+          "id": "org.smarttube.stable",
           "name": "SmartTube",
           "description": "专为 Android TV 打造的 YouTube 客户端，无广告、支持 SponsorBlock，遥控器操作友好",
           "stars": 37087,
@@ -37,6 +24,7 @@
           }
         },
         {
+          "id": "com.lagradost.cloudstream3",
           "name": "CloudStream",
           "description": "基于扩展源的影视/动漫聚合播放器",
           "stars": 11579,
@@ -53,6 +41,7 @@
           }
         },
         {
+          "id": "com.nuvio.tv",
           "name": "NuvioTV",
           "description": "面向 Android TV 的影视流媒体客户端",
           "stars": 3850,
@@ -72,6 +61,7 @@
           }
         },
         {
+          "id": "com.ghosten.player",
           "name": "Ghosten Player",
           "description": "支持网盘直连、元数据刮削、IPTV 的视频播放器，提供 TV 版 APK",
           "stars": 3515,
@@ -90,6 +80,7 @@
           }
         },
         {
+          "id": "com.brouken.player",
           "name": "Just (Video) Player",
           "description": "基于 ExoPlayer 的简洁本地/网络视频播放器",
           "stars": 2847,
@@ -106,6 +97,7 @@
           }
         },
         {
+          "id": "is.xyz.mpv",
           "name": "mpv-android",
           "description": "mpv 播放器的 Android 移植版，格式支持广",
           "stars": 3767,
@@ -126,6 +118,7 @@
           }
         },
         {
+          "id": "org.courville.nova",
           "name": "Nova Video Player",
           "description": "本地与网络共享（SMB/UPnP）视频播放器，带刮削信息墙",
           "stars": 4877,
@@ -146,6 +139,7 @@
           }
         },
         {
+          "id": "org.videolan.vlc",
           "name": "VLC for Android",
           "description": "老牌全格式播放器，官方支持 Android TV 界面",
           "stars": 4210,
@@ -165,6 +159,7 @@
           }
         },
         {
+          "id": "dev.anilbeesetti.nextplayer",
           "name": "Next Player",
           "description": "基于 Media3 的现代本地视频播放器",
           "stars": 4896,
@@ -184,6 +179,7 @@
           }
         },
         {
+          "id": "tv.own.owntv",
           "name": "OwnTV",
           "description": "原生 Android TV IPTV 播放器，支持 M3U 与 EPG",
           "stars": 955,
@@ -200,6 +196,7 @@
           }
         },
         {
+          "id": "tv.megacubo.app",
           "name": "Megacubo",
           "description": "跨平台 IPTV 播放器，支持 M3U 列表和节目单",
           "stars": 637,
@@ -215,6 +212,7 @@
           }
         },
         {
+          "id": "com.horsenma.yourtv",
           "name": "yourTV",
           "description": "安卓电视直播应用，支持 IPTV 与网页视频，可自定义源",
           "stars": 1365,
@@ -230,6 +228,7 @@
           }
         },
         {
+          "id": "com.htwmedia.htv",
           "name": "HTV",
           "description": "免费无广告的电视直播 App，手机与电视盒子通用",
           "stars": 882,
@@ -246,6 +245,7 @@
           }
         },
         {
+          "id": "org.jellyfin.androidtv",
           "name": "Jellyfin for Android TV",
           "description": "Jellyfin 官方 Android TV 客户端",
           "stars": 4799,
@@ -261,6 +261,7 @@
           }
         },
         {
+          "id": "com.github.damontecres.wholphin",
           "name": "Wholphin",
           "description": "第三方开源 Jellyfin Android TV 客户端",
           "stars": 3494,
@@ -279,6 +280,7 @@
           }
         },
         {
+          "id": "com.fredrikburmester.streamyfin",
           "name": "Streamyfin",
           "description": "基于 Expo 的现代 Jellyfin 客户端，提供 TV 版 APK",
           "stars": 5418,
@@ -295,6 +297,7 @@
           }
         },
         {
+          "id": "org.xbmc.kodi",
           "name": "Kodi",
           "description": "著名的开源家庭影院媒体中心，电视盒子常用",
           "stars": 21606,
@@ -313,6 +316,7 @@
           }
         },
         {
+          "id": "nl.giejay.android.tv.immich",
           "name": "Immich Android TV",
           "description": "自托管相册 Immich 的 Android TV 客户端",
           "stars": 946,
@@ -328,6 +332,7 @@
           }
         },
         {
+          "id": "com.limelight",
           "name": "Moonlight",
           "description": "GameStream/Sunshine 游戏串流客户端，支持 Android TV",
           "stars": 7765,
@@ -344,6 +349,7 @@
           }
         },
         {
+          "id": "com.prodigytech.jellybox",
           "name": "JellyBox Player",
           "description": "Navidrome/Jellyfin/Emby 音乐播放器，Android TV 上有专为遥控器设计的电视界面",
           "stars": 912,
@@ -360,6 +366,7 @@
           }
         },
         {
+          "id": "cn.toside.music.mobile",
           "name": "ZL-Music TV",
           "description": "面向 Android TV/电视盒子的大屏音乐播放器（洛雪音乐生态二开），支持遥控器焦点导航和手机扫码控制",
           "stars": 282,
@@ -380,6 +387,7 @@
           }
         },
         {
+          "id": "org.moonfin.androidtv",
           "name": "Moonfin",
           "description": "Jellyfin/Emby/Plex 等多端媒体客户端，手机与电视共用 APK，电视上自动使用大屏界面",
           "stars": 1338,
@@ -396,6 +404,7 @@
           "notes": "自 3.1.1 起手机与 Android TV 合并为同一 APK"
         },
         {
+          "id": "nl.jknaapen.fladder",
           "name": "Fladder",
           "description": "基于 Flutter 的跨平台 Jellyfin 前端，支持 Android TV",
           "stars": 2775,
@@ -413,6 +422,7 @@
           }
         },
         {
+          "id": "us.materialio.app.tv",
           "name": "Materialious",
           "description": "Material 风格的 YouTube / Invidious 前端，单独提供 Android TV 版 APK",
           "stars": 1265,
@@ -436,6 +446,7 @@
           "notes": "电视盒子请下载 downloads 中的 tv_* 链接"
         },
         {
+          "id": "app.orpheon",
           "name": "Orpheon",
           "description": "基于扩展源的音乐播放器，单独提供 Android TV / Google TV 版 APK",
           "stars": 2507,
@@ -455,6 +466,7 @@
           "notes": "电视盒子请下载 tv_universal"
         },
         {
+          "id": "dev.aaa1115910.bv.debug",
           "name": "BV",
           "description": "哔哩哔哩第三方 Android TV 客户端",
           "stars": 3950,
@@ -471,6 +483,7 @@
           "notes": "正式版为 v0.2.9；更新的 alpha 预发布版未收录"
         },
         {
+          "id": "com.fgl27.twitch",
           "name": "SmartTwitchTV",
           "description": "面向 Android TV 的 Twitch 网页客户端",
           "stars": 706,
@@ -486,6 +499,7 @@
           }
         },
         {
+          "id": "io.github.grahamzen.anime.tv",
           "name": "Izuko TV",
           "description": "面向 Android TV 的番剧应用，基于 Animeko，直连 Bangumi",
           "stars": 760,
@@ -507,6 +521,7 @@
           }
         },
         {
+          "id": "com.ipvio.stream",
           "name": "IPVIO Stream",
           "description": "面向 Android TV / Fire TV 的开源 IPTV 播放器",
           "stars": 976,
@@ -522,6 +537,7 @@
           }
         },
         {
+          "id": "com.eanyatonic.cctvViewer",
           "name": "CCTV Viewer",
           "description": "机顶盒 / Android TV 网页视频浏览器，可用遥控器缩放网页",
           "stars": 2979,
@@ -538,6 +554,7 @@
           }
         },
         {
+          "id": "xiao.bu.tv",
           "name": "NativeWasmTv",
           "description": "面向 Android 电视与盒子的横屏网页直播播放器",
           "stars": 582,
@@ -556,6 +573,7 @@
           }
         },
         {
+          "id": "com.tmplayer",
           "name": "TMPlayer",
           "description": "在 Android TV / Fire TV 上播放 Telegram 聊天中视频的非官方客户端",
           "stars": 285,
@@ -571,6 +589,7 @@
           }
         },
         {
+          "id": "com.lumera.app",
           "name": "Lumera",
           "description": "面向 Android TV 的 Stremio 插件流媒体客户端，使用 Compose for TV",
           "stars": 241,
@@ -587,6 +606,7 @@
           "notes": "版本名带 beta，但 GitHub 未标为 pre-release"
         },
         {
+          "id": "dev.alder",
           "name": "Alder",
           "description": "面向 Android TV 的 Stremio 自定义客户端",
           "stars": 232,
@@ -602,6 +622,7 @@
           }
         },
         {
+          "id": "com.notdxbi.dxbi.tv",
           "name": "dx.bi",
           "description": "跨平台 Stremio 风格流媒体应用，单独提供 Android TV / Fire TV 版 APK",
           "stars": 278,
@@ -619,6 +640,7 @@
           "notes": "电视盒子请下载 tv_universal"
         },
         {
+          "id": "com.arvio.tv",
           "name": "ARVIO",
           "description": "跨平台媒体中心，支持 Android TV / Google TV / Fire TV",
           "stars": 923,
@@ -634,6 +656,7 @@
           }
         },
         {
+          "id": "com.debrify.app",
           "name": "Debrify",
           "description": "个人媒体中心，支持 Android TV 遥控器导航",
           "stars": 682,
@@ -650,6 +673,7 @@
           "notes": "最新发布均为 beta/alpha 命名，此处取未标 pre-release 的 v0.11.0-beta.1"
         },
         {
+          "id": "io.github.aedev.flow",
           "name": "Flow",
           "description": "隐私友好的 YouTube / YouTube Music 客户端，含专门的 Android TV 界面",
           "stars": 4049,
@@ -675,6 +699,7 @@
       "id": "桌面",
       "apps": [
         {
+          "id": "app.orchard.tv",
           "name": "Aerial TV",
           "description": "参照 tvOS 设计的开源 Android TV 桌面，无广告",
           "stars": 14457,
@@ -692,6 +717,7 @@
           }
         },
         {
+          "id": "com.jacky.launcher",
           "name": "AndroidTVLauncher",
           "description": "Leanback 风格的电视桌面",
           "stars": 3140,
@@ -708,6 +734,7 @@
           }
         },
         {
+          "id": "com.threethan.launcher",
           "name": "Lightning Launcher",
           "description": "Android TV 替代桌面",
           "stars": 683,
@@ -723,6 +750,7 @@
           }
         },
         {
+          "id": "com.leanbitlab.ltvL",
           "name": "LTvLauncher",
           "description": "极简开源 Android TV 桌面，带流量小组件与屏保",
           "stars": 517,
@@ -740,6 +768,7 @@
           }
         },
         {
+          "id": "com.leslie.tvhome",
           "name": "Tigris",
           "description": "tvOS 风格 Android TV 桌面",
           "stars": 710,
@@ -756,6 +785,7 @@
           }
         },
         {
+          "id": "com.gentv.tv",
           "name": "GenTV",
           "description": "无广告的 Android TV 桌面，可用手机安装和遥控",
           "stars": 850,
@@ -771,6 +801,7 @@
           }
         },
         {
+          "id": "io.freemytv",
           "name": "Free My TV",
           "description": "面向 Google TV 等的无广告电视桌面",
           "stars": 7098,
@@ -786,6 +817,7 @@
           }
         },
         {
+          "id": "app.couchtv.launcher",
           "name": "Couch TV",
           "description": "无广告的 Android TV / Google TV 桌面，可配套手机遥控",
           "stars": 2019,
@@ -802,6 +834,7 @@
           "notes": "此处收录 couch-tv-home 电视桌面 APK；同版本还有 sync/ontv 等配套包"
         },
         {
+          "id": "com.omeda.arc",
           "name": "Arc Launcher",
           "description": "开源 Android TV 桌面，带流量小组件与 OLED 友好屏保（LTvLauncher/FLauncher 系定制）",
           "stars": 659,
@@ -819,6 +852,7 @@
           }
         },
         {
+          "id": "com.techgenius.tvoslauncher",
           "name": "tvOS Launcher",
           "description": "仿 tvOS / macOS 风格的 Android TV 桌面",
           "stars": 691,
@@ -834,6 +868,7 @@
           }
         },
         {
+          "id": "dev.plume",
           "name": "Plume",
           "description": "轻量无广告的 Android TV / Google TV 桌面",
           "stars": 465,
@@ -849,6 +884,7 @@
           }
         },
         {
+          "id": "dev.luma.tv",
           "name": "Luma TV",
           "description": "仿 tvOS 风格的简洁 Android TV / Google TV 桌面",
           "stars": 265,
@@ -864,6 +900,7 @@
           }
         },
         {
+          "id": "com.tvbridge.app",
           "name": "OneTV",
           "description": "Android 电视桌面，支持直播、网页浏览、手机遥控和文件传输",
           "stars": 271,
@@ -881,6 +918,7 @@
           }
         },
         {
+          "id": "sa.urtv.home",
           "name": "UrTV",
           "description": "面向 Android TV / Google TV 的阿拉伯语桌面与屏保",
           "stars": 274,
@@ -899,6 +937,7 @@
           "notes": "此处收录 urtv-home；同版本还有 screensaver/rescue"
         },
         {
+          "id": "me.efesser.flauncher",
           "name": "FLauncher",
           "description": "Android TV 替代桌面（FLauncher 的 GitHub 分支）",
           "stars": 320,
@@ -921,6 +960,7 @@
           }
         },
         {
+          "id": "io.github.op7418.guizangtv",
           "name": "归藏电视",
           "description": "面向国内小米电视的简洁 Android 桌面",
           "stars": 308,
@@ -941,6 +981,7 @@
       "id": "文件",
       "apps": [
         {
+          "id": "za.kilowatch.ultimatefilemanager.foss",
           "name": "Ultimate File Manager",
           "description": "文件管理器，单独提供 TV 版 APK",
           "stars": 386,
@@ -957,6 +998,7 @@
           }
         },
         {
+          "id": "app.fluffy",
           "name": "Fluffy",
           "description": "面向电视的文件管理器，界面以电视为主，支持常见压缩包浏览与解压",
           "stars": 232,
@@ -976,6 +1018,7 @@
           }
         },
         {
+          "id": "org.localsend.localsend_app",
           "name": "LocalSend",
           "description": "局域网跨平台文件/文本传输工具",
           "stars": 103189,
@@ -993,6 +1036,7 @@
           }
         },
         {
+          "id": "com.playbridge.player",
           "name": "PlayBridge（TV Player）",
           "description": "开源投屏套件：手机浏览，电视播放",
           "stars": 420,
@@ -1011,6 +1055,7 @@
           }
         },
         {
+          "id": "io.github.jqssun.airplay",
           "name": "Android AirPlay Server",
           "description": "在 Android 设备上接收 AirPlay 投屏",
           "stars": 1162,
@@ -1026,6 +1071,7 @@
           }
         },
         {
+          "id": "org.proninyaroslav.libretorrent",
           "name": "LibreTorrent",
           "description": "开源 BT 下载客户端",
           "stars": 4179,
@@ -1050,6 +1096,22 @@
       "id": "工具",
       "apps": [
         {
+          "id": "tv.yuanjia",
+          "name": "开源应用商店",
+          "description": "Android TV 上的 GitHub 开源应用目录。可以浏览、下载并安装开源应用的 Release 安装包。",
+          "stars": 1,
+          "tv_friendly": true,
+          "latest_release": {
+            "version": "v0.0.4",
+            "published_at": "2026-12-11",
+            "prerelease": false
+          },
+          "downloads": {
+            "universal": "https://github.com/Ayideyia/Yuan-jia/releases/download/v0.0.4/yuanjia-release.apk"
+          }
+        },
+        {
+          "id": "io.github.virresh.matvt",
           "name": "MATVT",
           "description": "用电视遥控器控制的 Android TV 虚拟鼠标",
           "stars": 399,
@@ -1066,6 +1128,7 @@
           }
         },
         {
+          "id": "io.github.wingedpanther.openshelf",
           "name": "OpenShelf",
           "description": "Android TV 应用商店，从 GitHub 安装开源电视应用",
           "stars": 1364,
@@ -1081,6 +1144,7 @@
           }
         },
         {
+          "id": "com.apkupdater.ci",
           "name": "APKUpdater",
           "description": "从 GitHub/F-Droid 等来源检查并更新已安装应用",
           "stars": 4120,
@@ -1096,6 +1160,7 @@
           }
         },
         {
+          "id": "app.flicky",
           "name": "Flicky",
           "description": "面向 Android TV 的 F-Droid 客户端，电视界面为主",
           "stars": 491,
@@ -1115,6 +1180,7 @@
           }
         },
         {
+          "id": "org.liskovsoft.androidtv.rukeyboard",
           "name": "LeanKeyboard",
           "description": "专为 Android TV/机顶盒设计的遥控器键盘",
           "stars": 419,
@@ -1130,6 +1196,7 @@
           }
         },
         {
+          "id": "com.whitedns.vpn",
           "name": "WhiteVPN",
           "description": "开源 VPN / 代理客户端，支持 Android 与 Android TV",
           "stars": 426,
@@ -1154,6 +1221,7 @@
       "id": "娱乐",
       "apps": [
         {
+          "id": "com.swordfish.lemuroid",
           "name": "Lemuroid",
           "description": "多合一复古游戏模拟器",
           "stars": 4601,
@@ -1170,6 +1238,7 @@
           }
         },
         {
+          "id": "com.spyou.watch_app",
           "name": "Zangetsu",
           "description": "动漫、影视、漫画与轻小说聚合应用，单独提供 Android TV 版 APK",
           "stars": 647,
@@ -1189,6 +1258,7 @@
           }
         },
         {
+          "id": "deckers.thibault.aves.libre",
           "name": "Aves",
           "description": "注重隐私与元数据的图库",
           "stars": 5648,
@@ -1206,6 +1276,7 @@
           }
         },
         {
+          "id": "com.neilturner.aerialviews",
           "name": "Aerial Views",
           "description": "Apple TV 风格航拍视频屏保",
           "stars": 1244,

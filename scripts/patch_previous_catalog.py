@@ -8,7 +8,7 @@ so each earlier release catalog must advertise the newest store APK. This script
   * finds every release whose version is below the new tag
   * downloads each of those catalog.json files
   * updates only the Yuan-jia / 开源应用商店 entry (version + download URL),
-    inserting it at the front of the first category when missing
+    placing it as the first item of the 工具 category
   * leaves every other app untouched
   * skips an earlier release that has no catalog.json, instead of publishing
     the current repo catalog onto it
@@ -130,6 +130,7 @@ def previous_tags(new_tag: str, tags: list[str] | None = None) -> list[str]:
 def self_entry_template(version_name: str, published_at: str, stars: int = 1) -> dict[str, Any]:
     tag = version_to_tag(version_name)
     return {
+        "id": "tv.yuanjia",
         "name": SELF_NAME,
         "description": SELF_DESCRIPTION,
         "stars": stars,
@@ -164,17 +165,23 @@ def patch_catalog(
     download = apk_url_for_tag(version_name)
 
     categories = data.get("categories") or []
+    before_catalog = json.dumps(data, ensure_ascii=False, sort_keys=True)
     for category in categories:
         apps = category.get("apps") or []
-        for app in apps:
+        for index, app in enumerate(apps):
             if not is_self_app(app):
                 continue
-            before = json.dumps(app, ensure_ascii=False, sort_keys=True)
             lr = dict(app.get("latest_release") or {})
             lr["version"] = advertised_version(new_version_name, lr.get("version"))
             lr["published_at"] = published_at
             lr["prerelease"] = False
             app["latest_release"] = lr
+            # Keep an existing app id; only fill it in when the entry has none.
+            if not app.get("id"):
+                reordered = {"id": "tv.yuanjia"}
+                reordered.update(app)
+                app.clear()
+                app.update(reordered)
             downloads = dict(app.get("downloads") or {})
             if not downloads:
                 downloads = {"universal": download}
@@ -188,20 +195,37 @@ def patch_catalog(
                 ):
                     downloads["universal"] = download
             app["downloads"] = downloads
-            after = json.dumps(app, ensure_ascii=False, sort_keys=True)
-            return before != after
+            apps.pop(index)
+            category["apps"] = apps
+            place_self_in_tools(data, app)
+            after_catalog = json.dumps(data, ensure_ascii=False, sort_keys=True)
+            return before_catalog != after_catalog
 
-    # Missing: insert at the front of the first category.
-    if not categories:
-        data["categories"] = [{"id": "影音", "apps": []}]
-        categories = data["categories"]
-    first = categories[0]
-    apps = list(first.get("apps") or [])
-    # Prefer stars from an existing self entry in the repo catalog when inserting.
-    stars = 1
-    apps.insert(0, self_entry_template(version_name, published_at, stars=stars))
-    first["apps"] = apps
+    # Missing: insert as the first item of 工具.
+    place_self_in_tools(
+        data,
+        self_entry_template(version_name, published_at, stars=1),
+    )
     return True
+
+
+def place_self_in_tools(data: dict[str, Any], app: dict[str, Any]) -> None:
+    """Put the store entry at the front of the 工具 category."""
+    categories = data.get("categories")
+    if not isinstance(categories, list):
+        categories = []
+        data["categories"] = categories
+    tools = None
+    for category in categories:
+        if isinstance(category, dict) and category.get("id") == "工具":
+            tools = category
+            break
+    if tools is None:
+        tools = {"id": "工具", "apps": []}
+        categories.append(tools)
+    apps = list(tools.get("apps") or [])
+    apps.insert(0, app)
+    tools["apps"] = apps
 
 
 def download_release_catalog(tag: str, dest: Path) -> bool:

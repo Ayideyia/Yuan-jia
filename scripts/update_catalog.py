@@ -3,7 +3,7 @@
 
 Updates stars / license / latest_release / downloads for apps already listed in
 app/assets/catalog.json. Does not add/remove apps or categories, and never
-rewrites description / notes / tv_friendly.
+rewrites description / notes / tv_friendly / id.
 
 Usage:
   python3 scripts/update_catalog.py --dry-run
@@ -780,7 +780,7 @@ def validate_structure(old: dict[str, Any], new: dict[str, Any]) -> list[str]:
         for oa, na in zip(oc["apps"], nc["apps"]):
             if oa["name"] != na["name"]:
                 errors.append(f"app order/name changed: {oa['name']} -> {na['name']}")
-            for frozen in ("description", "notes", "tv_friendly"):
+            for frozen in ("description", "notes", "tv_friendly", "id"):
                 if oa.get(frozen) != na.get(frozen):
                     errors.append(f"{oa['name']}.{frozen} changed")
             extra = set(na.keys()) - set(oa.keys())
