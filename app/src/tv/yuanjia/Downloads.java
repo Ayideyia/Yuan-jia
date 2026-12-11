@@ -366,7 +366,7 @@ final class Downloads {
             }
             android.app.Activity host = Installer.get(context).foreground();
             if (host != null) {
-                Installer.get(context).install(host, task.name, task.version, apk);
+                Installer.get(context).install(host, task.name, apk);
             }
         });
     }

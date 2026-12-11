@@ -6,7 +6,6 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
-import android.content.SharedPreferences;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageInstaller;
 import android.content.pm.PackageManager;
@@ -26,6 +25,7 @@ import java.lang.ref.WeakReference;
 /** Installs an already downloaded apk. The session lives with the process, not with one page. */
 final class Installer {
     static final String ACTION = "tv.yuanjia.INSTALL_COMMIT";
+    static final String SELF_ID = "tv.yuanjia";
 
     private static Installer instance;
 
@@ -41,7 +41,6 @@ final class Installer {
     private WeakReference<Activity> foreground = new WeakReference<Activity>(null);
     private int waitingKey;
     private String waitingName;
-    private String waitingVersion;
     private File waitingFile;
     private String pendingPackage = "";
     private String pendingName = "";
@@ -79,7 +78,7 @@ final class Installer {
         return foreground.get();
     }
 
-    void install(Activity activity, String name, String version, File file) {
+    void install(Activity activity, String name, File file) {
         if (file == null || !file.exists()) {
             Downloads.get(context).installFailed(name, activity.getString(R.string.no_apk));
             return;
@@ -87,7 +86,6 @@ final class Installer {
         if (!activity.getPackageManager().canRequestPackageInstalls()) {
             waitingKey = System.identityHashCode(activity);
             waitingName = name;
-            waitingVersion = version;
             waitingFile = file;
             try {
                 Intent intent = new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES);
@@ -103,7 +101,7 @@ final class Installer {
         if (busy) {
             return;
         }
-        begin(name, version, file);
+        begin(name, file);
     }
 
     void resumePermission(Activity activity) {
@@ -111,59 +109,43 @@ final class Installer {
             return;
         }
         String name = waitingName;
-        String version = waitingVersion;
         File file = waitingFile;
         clearWaiting();
         if (activity.getPackageManager().canRequestPackageInstalls()) {
-            install(activity, name, version, file);
+            install(activity, name, file);
         } else {
             Downloads.get(context).note(name, activity.getString(R.string.install_permission_denied));
         }
     }
 
-    /**
-     * Catalog row for this store itself: download URL points at
-     * {@code github.com/Ayideyia/Yuan-jia} release APKs.
-     */
+    /** This store itself: catalog {@code id} is {@code tv.yuanjia}. */
     boolean isSelf(Catalog.AppEntry app) {
-        if (app == null || app.apkUrls == null) {
+        if (app == null) {
             return false;
         }
-        for (int i = 0; i < app.apkUrls.length; i++) {
-            if (isSelfDownloadUrl(app.apkUrls[i])) {
-                return true;
-            }
+        String id = app.id == null ? "" : app.id;
+        if (id.length() > 0) {
+            return SELF_ID.equals(id) || id.equals(context.getPackageName());
         }
         return false;
     }
 
     /**
-     * Installed and already at the catalog version (no update offered).
-     * Own app uses PackageManager versionName vs catalog; other apps use the
-     * remembered catalog version string from a prior install through this store.
+     * Installed and not older than the catalog APK {@code versionName}.
+     * When {@code version_name} is missing, an installed app is treated as current
+     * so the button shows open / 已安装 instead of a false update.
      */
     boolean isCurrent(Catalog.AppEntry app) {
-        if (isSelf(app)) {
-            return isInstalled(app) && !hasUpdate(app);
-        }
-        return isInstalled(app) && app.version.equals(prefs().getString(verKey(app.name), ""));
+        return isInstalled(app) && !hasUpdate(app);
     }
 
     /**
-     * Present on the device. Own app is detected via PackageManager even when
-     * it was not installed through this store; other apps need a remembered
-     * package in prefs.
+     * Present on the device. Uses catalog {@code id} (package name) via
+     * PackageManager, including apps not installed through this store.
+     * Old catalogs without {@code id} cannot be detected as installed.
      */
     boolean isInstalled(Catalog.AppEntry app) {
-        if (isSelf(app)) {
-            try {
-                installedInfo(context.getPackageName());
-                return true;
-            } catch (PackageManager.NameNotFoundException error) {
-                return false;
-            }
-        }
-        String pkg = prefs().getString(pkgKey(app.name), "");
+        String pkg = packageId(app);
         if (pkg.length() == 0) {
             return false;
         }
@@ -176,30 +158,34 @@ final class Installer {
     }
 
     /**
-     * Catalog version is newer than what is on the device. Own app uses numeric
-     * version comparison against the installed package; other apps treat a
-     * remembered install whose catalog version string differs as an update.
+     * Catalog APK {@code versionName} is numerically newer than the installed
+     * package. Missing catalog {@code version_name} never counts as an update.
      */
     boolean hasUpdate(Catalog.AppEntry app) {
-        if (isSelf(app)) {
-            String installed = installedVersionName(context.getPackageName());
-            if (installed == null) {
-                return false;
-            }
-            return Versions.catalogNewer(app.version, installed);
+        String catalogVersion = app == null || app.versionName == null ? "" : app.versionName;
+        if (catalogVersion.length() == 0) {
+            return false;
         }
-        return isInstalled(app) && !app.version.equals(prefs().getString(verKey(app.name), ""));
+        String pkg = packageId(app);
+        if (pkg.length() == 0) {
+            return false;
+        }
+        String installed = installedVersionName(pkg);
+        if (installed == null) {
+            return false;
+        }
+        return Versions.catalogNewer(catalogVersion, installed);
     }
 
     /**
-     * Open another app installed through this store. Do not call for the own
-     * app when it is already current — that would only restart ourselves.
+     * Open an installed app by catalog package id. Do not call for the own app
+     * when it is already current — that would only restart ourselves.
      */
     void launch(Activity activity, Catalog.AppEntry app) {
         if (isSelf(app)) {
             return;
         }
-        String pkg = prefs().getString(pkgKey(app.name), "");
+        String pkg = packageId(app);
         PackageManager pm = activity.getPackageManager();
         Intent launch = pkg.length() == 0 ? null : pm.getLaunchIntentForPackage(pkg);
         if (launch == null && pkg.length() > 0) {
@@ -212,14 +198,11 @@ final class Installer {
         activity.startActivity(launch);
     }
 
-    private static boolean isSelfDownloadUrl(String url) {
-        if (url == null || url.length() == 0) {
-            return false;
+    private String packageId(Catalog.AppEntry app) {
+        if (app == null || app.id == null) {
+            return "";
         }
-        int scheme = url.indexOf("://");
-        String path = scheme >= 0 ? url.substring(scheme + 3) : url;
-        return path.startsWith("github.com/Ayideyia/Yuan-jia/releases/")
-                && path.toLowerCase().contains(".apk");
+        return app.id;
     }
 
     private String installedVersionName(String pkg) {
@@ -231,13 +214,13 @@ final class Installer {
         }
     }
 
-    private void begin(final String name, final String version, final File file) {
+    private void begin(final String name, final File file) {
         busy = true;
         pendingName = name;
         Downloads.get(context).markInstalling(name);
         new Thread(() -> {
             try {
-                commit(name, version, file);
+                commit(name, file);
             } catch (Exception error) {
                 String detail = error.getMessage();
                 String message = context.getString(R.string.install_failed);
@@ -249,13 +232,13 @@ final class Installer {
         }, "install").start();
     }
 
-    private void commit(String name, String version, File file) throws Exception {
+    private void commit(String name, File file) throws Exception {
         file.setReadable(true, false);
         PackageInfo archive = archiveInfo(file.getAbsolutePath());
         ApkMeta meta = ApkMeta.read(file);
         pendingPackage = packageOf(archive, meta);
-        if (pendingPackage.length() > 0 && alreadyCurrent(pendingPackage, archive, meta, version)) {
-            succeed(name, version, pendingPackage);
+        if (pendingPackage.length() > 0 && alreadyCurrent(pendingPackage, archive, meta)) {
+            succeed(name);
             return;
         }
         PackageInstaller installer = context.getPackageManager().getPackageInstaller();
@@ -282,7 +265,6 @@ final class Installer {
             Intent callback = new Intent(ACTION);
             callback.setPackage(context.getPackageName());
             callback.putExtra("name", name);
-            callback.putExtra("version", version);
             callback.putExtra("pkg", pendingPackage);
             int flags = PendingIntent.FLAG_UPDATE_CURRENT;
             if (Build.VERSION.SDK_INT >= 31) {
@@ -300,7 +282,6 @@ final class Installer {
 
     private void onInstallResult(Intent intent) {
         final String name = intent.getStringExtra("name");
-        final String version = intent.getStringExtra("version");
         int status = intent.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE);
         if (status == PackageInstaller.STATUS_PENDING_USER_ACTION) {
             Intent confirm = confirmIntent(intent);
@@ -315,16 +296,6 @@ final class Installer {
         }
         busy = false;
         if (status == PackageInstaller.STATUS_SUCCESS) {
-            String pkg = intent.getStringExtra("pkg");
-            if (pkg == null || pkg.length() == 0) {
-                pkg = intent.getStringExtra(PackageInstaller.EXTRA_PACKAGE_NAME);
-            }
-            if (pkg == null || pkg.length() == 0) {
-                pkg = pendingPackage;
-            }
-            if (name != null && pkg != null && pkg.length() > 0) {
-                remember(name, version == null ? "" : version, pkg);
-            }
             Downloads.get(context).installed(name);
             return;
         }
@@ -343,12 +314,9 @@ final class Installer {
         Downloads.get(context).installFailed(name == null ? pendingName : name, message);
     }
 
-    private void succeed(final String name, final String version, final String pkg) {
+    private void succeed(final String name) {
         main.post(() -> {
             busy = false;
-            if (pkg != null && pkg.length() > 0) {
-                remember(name, version, pkg);
-            }
             Downloads.get(context).installed(name);
         });
     }
@@ -373,7 +341,6 @@ final class Installer {
     private void clearWaiting() {
         waitingKey = 0;
         waitingName = null;
-        waitingVersion = null;
         waitingFile = null;
     }
 
@@ -411,7 +378,7 @@ final class Installer {
         return "";
     }
 
-    private boolean alreadyCurrent(String pkg, PackageInfo archive, ApkMeta meta, String version) {
+    private boolean alreadyCurrent(String pkg, PackageInfo archive, ApkMeta meta) {
         try {
             PackageInfo installed = installedInfo(pkg);
             long code = archive == null ? 0 : versionCode(archive);
@@ -421,15 +388,12 @@ final class Installer {
             if (code > 0) {
                 return versionCode(installed) >= code;
             }
-            String name = installed.versionName == null ? "" : stripVersion(installed.versionName);
-            return name.length() > 0 && name.equals(version);
+            String want = meta == null ? "" : Versions.strip(meta.versionName);
+            String have = installed.versionName == null ? "" : Versions.strip(installed.versionName);
+            return want.length() > 0 && want.equals(have);
         } catch (PackageManager.NameNotFoundException error) {
             return false;
         }
-    }
-
-    private static String stripVersion(String version) {
-        return Versions.strip(version);
     }
 
     private static Intent leanbackIntent(PackageManager pm, String pkg) {
@@ -450,22 +414,6 @@ final class Installer {
             return info.getLongVersionCode();
         }
         return info.versionCode;
-    }
-
-    private void remember(String name, String version, String pkg) {
-        prefs().edit().putString(pkgKey(name), pkg).putString(verKey(name), version).commit();
-    }
-
-    private SharedPreferences prefs() {
-        return context.getSharedPreferences("installs", Context.MODE_PRIVATE);
-    }
-
-    private static String pkgKey(String name) {
-        return "pkg:" + name;
-    }
-
-    private static String verKey(String name) {
-        return "ver:" + name;
     }
 
     private static Intent confirmIntent(Intent intent) {

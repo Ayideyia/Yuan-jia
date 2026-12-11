@@ -29,6 +29,14 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v4
+
+      - name: Install Android build-tools (aapt for APK versionName)
+        run: |
+          sdkmanager --install "build-tools;35.0.0" > /dev/null
+          echo "ANDROID_HOME=$ANDROID_HOME" >> "$GITHUB_ENV"
+
       - name: Refresh catalog.json
         id: refresh
         env:

@@ -190,9 +190,14 @@ final class Catalog {
     }
 
     static final class AppEntry {
+        /** Package name from catalog {@code id}; empty when an old catalog omits it. */
+        final String id;
         final String name;
         final String description;
+        /** Display version from {@code latest_release.version}. */
         final String version;
+        /** APK {@code versionName} from {@code latest_release.version_name}; empty when missing. */
+        final String versionName;
         final String published;
         final String license;
         final String notes;
@@ -204,12 +209,15 @@ final class Catalog {
         final String[] apkKeys;
         final String[] apkUrls;
 
-        AppEntry(String name, String description, String version, String published, String license, String notes,
+        AppEntry(String id, String name, String description, String version, String versionName,
+                 String published, String license, String notes,
                  String nav, int stars, int color, int tvKind, boolean prerelease,
                  String[] apkKeys, String[] apkUrls) {
+            this.id = id;
             this.name = name;
             this.description = description;
             this.version = version;
+            this.versionName = versionName;
             this.published = published;
             this.license = license;
             this.notes = notes;
@@ -295,6 +303,7 @@ final class Catalog {
         }
 
         static AppEntry from(JSONObject app, String nav) {
+            String id = app.optString("id", "");
             String name = app.optString("name", "");
             String description = app.optString("description", "");
             JSONObject release = app.optJSONObject("latest_release");
@@ -302,6 +311,7 @@ final class Catalog {
             if (version.startsWith("v") || version.startsWith("V")) {
                 version = version.substring(1);
             }
+            String versionName = release == null ? "" : release.optString("version_name", "");
             String published = release == null ? "" : release.optString("published_at", "");
             boolean prerelease = release != null && release.optBoolean("prerelease", false);
             Object tv = app.opt("tv_friendly");
@@ -327,9 +337,11 @@ final class Catalog {
             }
             int color = COLORS[Math.floorMod(name.hashCode(), COLORS.length)];
             return new AppEntry(
+                    id,
                     name,
                     description,
                     version,
+                    versionName,
                     published,
                     app.optString("license", ""),
                     app.optString("notes", ""),

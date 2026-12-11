@@ -14,7 +14,8 @@
           "latest_release": {
             "version": "32.80s",
             "published_at": "2026-11-19",
-            "prerelease": false
+            "prerelease": false,
+            "version_name": "32.80"
           },
           "downloads": {
             "arm64-v8a": "https://github.com/yuliskov/SmartTube/releases/download/32.80s/SmartTube_stable_32.80_arm64-v8a.apk",
@@ -34,7 +35,8 @@
           "latest_release": {
             "version": "v4.9.1",
             "published_at": "2026-11-09",
-            "prerelease": false
+            "prerelease": false,
+            "version_name": "4.9.1"
           },
           "downloads": {
             "universal": "https://github.com/recloudstream/cloudstream/releases/download/v4.9.1/4.9.1.apk"
@@ -50,7 +52,8 @@
           "latest_release": {
             "version": "1.1.1",
             "published_at": "2026-11-21",
-            "prerelease": false
+            "prerelease": false,
+            "version_name": "1.1.1"
           },
           "downloads": {
             "arm64-v8a": "https://github.com/NuvioMedia/NuvioTV/releases/download/1.1.1/app-full-arm64-v8a-release.apk",
@@ -70,7 +73,8 @@
           "latest_release": {
             "version": "v2.4.7",
             "published_at": "2026-09-22",
-            "prerelease": false
+            "prerelease": false,
+            "version_name": "2.4.7"
           },
           "downloads": {
             "arm64-v8a": "https://github.com/GhostenEditor/Ghosten-Player/releases/download/v2.4.7/app-arm64-v8a-release.apk",
@@ -89,7 +93,8 @@
           "latest_release": {
             "version": "v0.220",
             "published_at": "2026-11-12",
-            "prerelease": false
+            "prerelease": false,
+            "version_name": "0.220"
           },
           "downloads": {
             "universal": "https://github.com/moneytoo/Player/releases/download/v0.220/Just.Player.v0.220.apk",
@@ -106,7 +111,8 @@
           "latest_release": {
             "version": "2026-09-17",
             "published_at": "2026-09-17",
-            "prerelease": false
+            "prerelease": false,
+            "version_name": "2026-09-17-release"
           },
           "downloads": {
             "arm64-v8a": "https://github.com/mpv-android/mpv-android/releases/download/2026-09-17/app-default-arm64-v8a-release.apk",
@@ -128,7 +134,8 @@
           "latest_release": {
             "version": "v6.6.11",
             "published_at": "2026-12-07",
-            "prerelease": false
+            "prerelease": false,
+            "version_name": "6.6.11-20261207.2233"
           },
           "downloads": {
             "arm64-v8a": "https://github.com/nova-video-player/aos-AVP/releases/download/v6.6.11/org.courville.nova-2677205-6.6.11-20261207.2233-arm64-v8a-release.apk",
@@ -149,7 +156,8 @@
           "latest_release": {
             "version": "3.7.2",
             "published_at": "2026-10-14",
-            "prerelease": false
+            "prerelease": false,
+            "version_name": "3.7.2"
           },
           "downloads": {
             "arm64-v8a": "https://download.videolan.org/pub/videolan/vlc-android/3.7.2/VLC-Android-3.7.2-arm64-v8a.apk",
@@ -168,7 +176,8 @@
           "latest_release": {
             "version": "v0.21.0",
             "published_at": "2026-11-14",
-            "prerelease": false
+            "prerelease": false,
+            "version_name": "0.21.0"
           },
           "downloads": {
             "arm64-v8a": "https://github.com/anilbeesetti/nextplayer/releases/download/v0.21.0/nextplayer-v0.21.0-arm64-v8a.apk",
@@ -188,7 +197,8 @@
           "latest_release": {
             "version": "v5.2.2",
             "published_at": "2026-11-09",
-            "prerelease": false
+            "prerelease": false,
+            "version_name": "5.2.2"
           },
           "downloads": {
             "universal": "https://github.com/ahXN00/OwnTV/releases/download/v5.2.2/OwnTV.apk",
@@ -205,7 +215,8 @@
           "latest_release": {
             "version": "v17.8.2",
             "published_at": "2026-12-09",
-            "prerelease": false
+            "prerelease": false,
+            "version_name": "17.8.2"
           },
           "downloads": {
             "universal": "https://github.com/EdenwareApps/Megacubo/releases/download/v17.8.2/Megacubo_17.8.2_android.apk"
@@ -221,7 +232,8 @@
           "latest_release": {
             "version": "v2.4.3",
             "published_at": "2026-07-03",
-            "prerelease": false
+            "prerelease": false,
+            "version_name": "2.4.3"
           },
           "downloads": {
             "universal": "https://github.com/horsemail/yourtv/releases/download/v2.4.3/yourtv_v2.4.3.apk"
@@ -237,7 +249,8 @@
           "latest_release": {
             "version": "v6.0.8",
             "published_at": "2026-11-11",
-            "prerelease": false
+            "prerelease": false,
+            "version_name": "6.0.8"
           },
           "downloads": {
             "armeabi-v7a": "https://github.com/HTWMedia/HTV/releases/download/v6.0.8/HTV-6.0.8-armeabi-v7a.apk",
@@ -254,7 +267,8 @@
           "latest_release": {
             "version": "v0.20.2",
             "published_at": "2026-12-07",
-            "prerelease": false
+            "prerelease": false,
+            "version_name": "0.20.2"
           },
           "downloads": {
             "universal": "https://github.com/jellyfin/jellyfin-androidtv/releases/download/v0.20.2/jellyfin-androidtv-v0.20.2-release.apk"
@@ -270,7 +284,8 @@
           "latest_release": {
             "version": "v1.1.2",
             "published_at": "2026-11-20",
-            "prerelease": false
+            "prerelease": false,
+            "version_name": "1.1.2-0-gc530f5c5"
           },
           "downloads": {
             "arm64-v8a": "https://github.com/damontecres/Wholphin/releases/download/v1.1.2/Wholphin-arm64-v8a.apk",
@@ -289,7 +304,8 @@
           "latest_release": {
             "version": "v0.55.2",
             "published_at": "2026-10-16",
-            "prerelease": false
+            "prerelease": false,
+            "version_name": "0.55.2"
           },
           "downloads": {
             "tv_universal": "https://github.com/streamyfin/streamyfin/releases/download/v0.55.2/streamyfin-android-tv-apk.apk",
@@ -307,7 +323,8 @@
           "latest_release": {
             "version": "21.3 Omega",
             "published_at": "2025-12-13",
-            "prerelease": false
+            "prerelease": false,
+            "version_name": "21.3"
           },
           "downloads": {
             "arm64-v8a": "https://mirrors.kodi.tv/releases/android/arm64-v8a/kodi-21.3-Omega-arm64-v8a.apk",
@@ -325,7 +342,8 @@
           "latest_release": {
             "version": "v7.0.0",
             "published_at": "2026-11-13",
-            "prerelease": false
+            "prerelease": false,
+            "version_name": "7.0.0"
           },
           "downloads": {
             "universal": "https://github.com/giejay/Immich-Android-TV/releases/download/v7.0.0/ImmichTV-7.0.0.apk"
@@ -341,7 +359,8 @@
           "latest_release": {
             "version": "v12.2",
             "published_at": "2026-09-12",
-            "prerelease": false
+            "prerelease": false,
+            "version_name": "12.2"
           },
           "downloads": {
             "universal": "https://github.com/moonlight-stream/moonlight-android/releases/download/v12.2/app-nonRoot-release.apk",
@@ -359,7 +378,8 @@
           "latest_release": {
             "version": "v2.13.0",
             "published_at": "2026-11-25",
-            "prerelease": false
+            "prerelease": false,
+            "version_name": "2.13.0"
           },
           "downloads": {
             "universal": "https://github.com/avdept/JellyBoxPlayer/releases/download/v2.13.0/jellybox-universal.apk"
@@ -376,7 +396,8 @@
           "latest_release": {
             "version": "v1.9.34",
             "published_at": "2026-12-10",
-            "prerelease": false
+            "prerelease": false,
+            "version_name": "1.9.34"
           },
           "downloads": {
             "arm64-v8a": "https://github.com/kaosZL/ZL_Musicos/releases/download/v1.9.34/ZL-Musicos-v1.9.34-arm64-v8a.apk",
@@ -396,7 +417,8 @@
           "latest_release": {
             "version": "3.1.1",
             "published_at": "2026-11-19",
-            "prerelease": false
+            "prerelease": false,
+            "version_name": "3.1.1"
           },
           "downloads": {
             "universal": "https://github.com/Moonfin-Client/Moonfin-Core/releases/download/3.1.1/Moonfin_Android_v3.1.1.apk"
@@ -413,7 +435,8 @@
           "latest_release": {
             "version": "v0.12.1",
             "published_at": "2026-11-20",
-            "prerelease": false
+            "prerelease": false,
+            "version_name": "0.12.1"
           },
           "downloads": {
             "arm64-v8a": "https://github.com/DonutWare/Fladder/releases/download/v0.12.1/Fladder-Android-0.12.1-arm64-v8a.apk",
@@ -431,7 +454,8 @@
           "latest_release": {
             "version": "1.19.11",
             "published_at": "2026-12-10",
-            "prerelease": false
+            "prerelease": false,
+            "version_name": "1.19.11"
           },
           "downloads": {
             "arm64-v8a": "https://github.com/Materialious/Materialious/releases/download/1.19.11/app-arm64-v8a-release-signed.apk",
@@ -455,7 +479,8 @@
           "latest_release": {
             "version": "v1.0.0",
             "published_at": "2026-11-17",
-            "prerelease": false
+            "prerelease": false,
+            "version_name": "1.0.0"
           },
           "downloads": {
             "armeabi-v7a": "https://github.com/kota-zo/Orpheon/releases/download/v1.0.0/Orpheon-1.0.0-ARMv7.apk",
@@ -475,7 +500,8 @@
           "latest_release": {
             "version": "v0.2.9",
             "published_at": "2024-12-06",
-            "prerelease": false
+            "prerelease": false,
+            "version_name": "0.2.9.r693.f86ceda.debug"
           },
           "downloads": {
             "universal": "https://github.com/aaa1115910/bv/releases/download/v0.2.9/BV_693_0.2.9.r693.f86ceda.debug_default_universal.apk"
@@ -492,7 +518,8 @@
           "latest_release": {
             "version": "379",
             "published_at": "2026-03-17",
-            "prerelease": false
+            "prerelease": false,
+            "version_name": "3.0.379"
           },
           "downloads": {
             "universal": "https://github.com/fgl27/SmartTwitchTV/releases/download/379/SmartTV_twitch_3_0_379.apk"
@@ -508,7 +535,8 @@
           "latest_release": {
             "version": "v1.0.10",
             "published_at": "2026-12-06",
-            "prerelease": false
+            "prerelease": false,
+            "version_name": "1.0.10-tv"
           },
           "downloads": {
             "arm64-v8a": "https://github.com/GrahamZen/izuko-tv/releases/download/v1.0.10/izuko-1.0.10-arm64-v8a.apk",
@@ -530,7 +558,8 @@
           "latest_release": {
             "version": "v1.5.6",
             "published_at": "2026-12-07",
-            "prerelease": false
+            "prerelease": false,
+            "version_name": "1.5.6"
           },
           "downloads": {
             "universal": "https://github.com/Emrodev/IPVIO-Stream/releases/download/v1.5.6/IPVIO-Stream.apk"
@@ -546,7 +575,8 @@
           "latest_release": {
             "version": "v1.8.0",
             "published_at": "2025-02-03",
-            "prerelease": false
+            "prerelease": false,
+            "version_name": "1.8.0"
           },
           "downloads": {
             "universal": "https://github.com/Eanya-Tonic/CCTV_Viewer/releases/download/v1.8.0/1.8.0.apk",
@@ -563,7 +593,8 @@
           "latest_release": {
             "version": "v1.8.2",
             "published_at": "2026-11-03",
-            "prerelease": false
+            "prerelease": false,
+            "version_name": "1.8.2"
           },
           "downloads": {
             "armeabi-v7a": "https://github.com/buhanzhe/NativeWasmTv/releases/download/v1.8.2/nTv.apk",
@@ -582,7 +613,8 @@
           "latest_release": {
             "version": "v1.29.0",
             "published_at": "2026-11-26",
-            "prerelease": false
+            "prerelease": false,
+            "version_name": "1.29.0"
           },
           "downloads": {
             "universal": "https://github.com/dracu-lah/TMPlayer/releases/download/v1.29.0/TMPlayer-1.29.0-universal.apk"
@@ -598,7 +630,8 @@
           "latest_release": {
             "version": "v0.1.8-beta",
             "published_at": "2026-03-11",
-            "prerelease": false
+            "prerelease": false,
+            "version_name": "0.1.8-beta"
           },
           "downloads": {
             "universal": "https://github.com/LumeraD3v/Lumera/releases/download/v0.1.8-beta/Lumera-v0.1.8-beta.apk"
@@ -615,7 +648,8 @@
           "latest_release": {
             "version": "v1.4",
             "published_at": "2026-11-23",
-            "prerelease": false
+            "prerelease": false,
+            "version_name": "1.4"
           },
           "downloads": {
             "universal": "https://github.com/aradhyas8/Alder/releases/download/v1.4/Alder-v1.4.apk"
@@ -631,7 +665,8 @@
           "latest_release": {
             "version": "v2.38.11",
             "published_at": "2026-12-07",
-            "prerelease": false
+            "prerelease": false,
+            "version_name": "2.38.11"
           },
           "downloads": {
             "phone_universal": "https://github.com/notdxbi/dxbi-stremio/releases/download/v2.38.11/dxbi-mobile.apk",
@@ -649,7 +684,8 @@
           "latest_release": {
             "version": "v2.5",
             "published_at": "2026-11-29",
-            "prerelease": false
+            "prerelease": false,
+            "version_name": "2.5"
           },
           "downloads": {
             "universal": "https://github.com/ProdigyV21/ARVIO/releases/download/v2.5/ARVIO-v2.5-sideload-release.apk"
@@ -665,7 +701,8 @@
           "latest_release": {
             "version": "v0.11.0-beta.1",
             "published_at": "2026-11-18",
-            "prerelease": false
+            "prerelease": false,
+            "version_name": "0.11.0-beta.1"
           },
           "downloads": {
             "universal": "https://github.com/varunsalian/debrify/releases/download/v0.11.0-beta.1/debrify-v0.11.0-beta.1.apk"
@@ -682,7 +719,8 @@
           "latest_release": {
             "version": "v3.0.5",
             "published_at": "2026-11-16",
-            "prerelease": false
+            "prerelease": false,
+            "version_name": "3.0.5"
           },
           "downloads": {
             "arm64-v8a": "https://github.com/Flow-Tube/Flow/releases/download/v3.0.5/flow-arm64-v8a.apk",
@@ -708,7 +746,8 @@
           "latest_release": {
             "version": "v2.28",
             "published_at": "2026-12-10",
-            "prerelease": false
+            "prerelease": false,
+            "version_name": "2.28"
           },
           "downloads": {
             "standard_universal": "https://github.com/pengchujin/aerial-tv/releases/download/v2.28/aerial-standard.apk",
@@ -727,7 +766,8 @@
           "latest_release": {
             "version": "2.1",
             "published_at": "2020-03-16",
-            "prerelease": false
+            "prerelease": false,
+            "version_name": "1.0"
           },
           "downloads": {
             "universal": "https://github.com/JackyAndroid/AndroidTVLauncher/releases/download/2.1/app.apk"
@@ -743,7 +783,8 @@
           "latest_release": {
             "version": "10.0.1",
             "published_at": "2026-07-13",
-            "prerelease": false
+            "prerelease": false,
+            "version_name": "10.0.1"
           },
           "downloads": {
             "universal": "https://github.com/threethan/LightningLauncher/releases/download/10.0.1/LightningLauncher.apk"
@@ -759,7 +800,8 @@
           "latest_release": {
             "version": "v2026.12.06",
             "published_at": "2026-12-05",
-            "prerelease": false
+            "prerelease": false,
+            "version_name": "2026.12.06"
           },
           "downloads": {
             "arm64-v8a": "https://github.com/leanbitlab-org/LtvLauncher/releases/download/v2026.12.06/LTvLauncher-arm64-v8a-release.apk",
@@ -777,7 +819,8 @@
           "latest_release": {
             "version": "v2.0.30",
             "published_at": "2026-12-02",
-            "prerelease": false
+            "prerelease": false,
+            "version_name": "2.0.30"
           },
           "downloads": {
             "standard_universal": "https://github.com/lesnolie/Tigris/releases/download/v2.0.30/Tigris-v2.0.30.apk",
@@ -794,7 +837,8 @@
           "latest_release": {
             "version": "v3.7.28",
             "published_at": "2026-12-08",
-            "prerelease": false
+            "prerelease": false,
+            "version_name": "3.7.28"
           },
           "downloads": {
             "universal": "https://github.com/Elaine-Lynn/GenTV/releases/download/v3.7.28/gentv-tv-v3.7.28-code50.apk"
@@ -810,7 +854,8 @@
           "latest_release": {
             "version": "v2.0.0",
             "published_at": "2026-12-03",
-            "prerelease": false
+            "prerelease": false,
+            "version_name": "2.0"
           },
           "downloads": {
             "universal": "https://github.com/simbasjungles/free-my-tv/releases/download/v2.0.0/FreeMyTV.apk"
@@ -826,7 +871,8 @@
           "latest_release": {
             "version": "v0.13.38",
             "published_at": "2026-12-09",
-            "prerelease": false
+            "prerelease": false,
+            "version_name": "0.13.38"
           },
           "downloads": {
             "universal": "https://github.com/Seagey/couch-tv/releases/download/v0.13.38/couch-tv-home.apk"
@@ -843,7 +889,8 @@
           "latest_release": {
             "version": "1.3.0",
             "published_at": "2026-11-30",
-            "prerelease": false
+            "prerelease": false,
+            "version_name": "1.3.0"
           },
           "downloads": {
             "arm64-v8a": "https://github.com/meddouribadis/arclauncher/releases/download/1.3.0/arclauncher-1.3.0-arm64-v8a.apk",
@@ -861,7 +908,8 @@
           "latest_release": {
             "version": "v2.3.0",
             "published_at": "2026-11-29",
-            "prerelease": false
+            "prerelease": false,
+            "version_name": "2.3.0"
           },
           "downloads": {
             "universal": "https://github.com/techgenius1/tvOS-Launcher/releases/download/v2.3.0/tvOS-Launcher-v2.3.0.apk"
@@ -877,7 +925,8 @@
           "latest_release": {
             "version": "v1.8",
             "published_at": "2026-11-23",
-            "prerelease": false
+            "prerelease": false,
+            "version_name": "1.8"
           },
           "downloads": {
             "universal": "https://github.com/aradhyas8/Plume_Launcher/releases/download/v1.8/Plume-1.8.apk"
@@ -893,7 +942,8 @@
           "latest_release": {
             "version": "v2.8.1",
             "published_at": "2026-12-06",
-            "prerelease": false
+            "prerelease": false,
+            "version_name": "2.8.1"
           },
           "downloads": {
             "universal": "https://github.com/0xProbabillity/luma-tv/releases/download/v2.8.1/luma-tv.apk"
@@ -909,7 +959,8 @@
           "latest_release": {
             "version": "v1.19",
             "published_at": "2026-12-06",
-            "prerelease": false
+            "prerelease": false,
+            "version_name": "1.19"
           },
           "downloads": {
             "arm64-v8a": "https://github.com/MrJelly/OneTV/releases/download/v1.19/One-1.19-arm64-v8a.apk",
@@ -927,7 +978,8 @@
           "latest_release": {
             "version": "v4.3.737",
             "published_at": "2026-12-09",
-            "prerelease": false
+            "prerelease": false,
+            "version_name": "4.3.8"
           },
           "downloads": {
             "universal": "https://github.com/tshi-dev/UrTV/releases/download/v4.3.737/urtv-home.apk",
@@ -946,7 +998,8 @@
           "latest_release": {
             "version": "v2025.07.001",
             "published_at": "2025-07-27",
-            "prerelease": false
+            "prerelease": false,
+            "version_name": "2025.07.001"
           },
           "downloads": {
             "arm64-v8a": "https://github.com/osrosal/flauncher/releases/download/v2025.07.001/flauncher-arm64-v8a-release.apk",
@@ -969,7 +1022,8 @@
           "latest_release": {
             "version": "v0.3.0",
             "published_at": "2026-10-21",
-            "prerelease": false
+            "prerelease": false,
+            "version_name": "0.3.0"
           },
           "downloads": {
             "universal": "https://github.com/op7418/guizang-tv/releases/download/v0.3.0/guizang-tv-v0.3.0.apk"
@@ -990,7 +1044,8 @@
           "latest_release": {
             "version": "v2.2.9",
             "published_at": "2026-12-04",
-            "prerelease": false
+            "prerelease": false,
+            "version_name": "2.2.9-FOSS"
           },
           "downloads": {
             "tv_universal": "https://github.com/Kilowatch/ultimate-file-manager-pro/releases/download/v2.2.9/tv-foss-release.apk",
@@ -1007,7 +1062,8 @@
           "latest_release": {
             "version": "4.7.3",
             "published_at": "2026-12-06",
-            "prerelease": false
+            "prerelease": false,
+            "version_name": "4.7.3"
           },
           "downloads": {
             "arm64-v8a": "https://github.com/mlm-games/Fluffy/releases/download/4.7.3/fluffy-4.7.3-arm64-v8a.apk",
@@ -1027,7 +1083,8 @@
           "latest_release": {
             "version": "v1.19.0",
             "published_at": "2026-11-24",
-            "prerelease": false
+            "prerelease": false,
+            "version_name": "1.19.0"
           },
           "downloads": {
             "arm64-v8a": "https://github.com/localsend/localsend/releases/download/v1.19.0/LocalSend-1.19.0-android-arm64v8.apk",
@@ -1046,7 +1103,8 @@
           "latest_release": {
             "version": "tv-player-v0.17.0",
             "published_at": "2026-12-02",
-            "prerelease": false
+            "prerelease": false,
+            "version_name": "0.17.0"
           },
           "downloads": {
             "arm64-v8a": "https://github.com/playbridgeapp/playbridge/releases/download/tv-player-v0.17.0/playbridge-tv-player-0.17.0-app-foss-arm64-v8a-release.apk",
@@ -1064,7 +1122,8 @@
           "latest_release": {
             "version": "v0.0.36",
             "published_at": "2026-10-19",
-            "prerelease": false
+            "prerelease": false,
+            "version_name": "0.0.36"
           },
           "downloads": {
             "universal": "https://github.com/jqssun/android-airplay-server/releases/download/v0.0.36/app-release.apk"
@@ -1080,7 +1139,8 @@
           "latest_release": {
             "version": "4.1.1",
             "published_at": "2026-07-24",
-            "prerelease": false
+            "prerelease": false,
+            "version_name": "4.1.1"
           },
           "downloads": {
             "arm64-v8a": "https://github.com/proninyaroslav/libretorrent/releases/download/4.1.1/LibreTorrent-4.1.1-arm64-v8a.apk",
@@ -1104,7 +1164,8 @@
           "latest_release": {
             "version": "v0.0.4",
             "published_at": "2026-12-11",
-            "prerelease": false
+            "prerelease": false,
+            "version_name": "0.0.4"
           },
           "downloads": {
             "universal": "https://github.com/Ayideyia/Yuan-jia/releases/download/v0.0.4/yuanjia-release.apk"
@@ -1121,7 +1182,8 @@
           "latest_release": {
             "version": "v1.0.6",
             "published_at": "2021-10-10",
-            "prerelease": false
+            "prerelease": false,
+            "version_name": "1.0.6"
           },
           "downloads": {
             "universal": "https://github.com/virresh/matvt/releases/download/v1.0.6/matvt-app-release-v1.0.6.apk"
@@ -1137,7 +1199,8 @@
           "latest_release": {
             "version": "v0.14.1",
             "published_at": "2026-12-10",
-            "prerelease": false
+            "prerelease": false,
+            "version_name": "0.14.1"
           },
           "downloads": {
             "universal": "https://github.com/wingedpanther/openshelf/releases/download/v0.14.1/OpenShelf.apk"
@@ -1153,7 +1216,8 @@
           "latest_release": {
             "version": "0.0.604-ci",
             "published_at": "2026-05-28",
-            "prerelease": false
+            "prerelease": false,
+            "version_name": "0.0.604"
           },
           "downloads": {
             "universal": "https://github.com/rumboalla/apkupdater/releases/download/0.0.604-ci/com.apkupdater.ci-release.apk"
@@ -1169,7 +1233,8 @@
           "latest_release": {
             "version": "4.6.6",
             "published_at": "2026-12-09",
-            "prerelease": false
+            "prerelease": false,
+            "version_name": "4.6.6"
           },
           "downloads": {
             "arm64-v8a": "https://github.com/mlm-games/flicky/releases/download/4.6.6/flicky-4.6.6-arm64-v8a.apk",
@@ -1189,7 +1254,8 @@
           "latest_release": {
             "version": "6.1.31",
             "published_at": "2025-04-22",
-            "prerelease": false
+            "prerelease": false,
+            "version_name": "6.1.31"
           },
           "downloads": {
             "universal": "https://github.com/yuliskov/LeanKeyboard/releases/download/6.1.31/LeanKeyboard_v6.1.31_playstore_r.apk"
@@ -1205,7 +1271,8 @@
           "latest_release": {
             "version": "v1.8.4",
             "published_at": "2026-12-02",
-            "prerelease": false
+            "prerelease": false,
+            "version_name": "1.8.4"
           },
           "downloads": {
             "arm64-v8a": "https://github.com/WhiteDNS/WhiteVPN/releases/download/v1.8.4/WhiteVPN-V1.8.4-arm64-v8a.apk",
@@ -1231,7 +1298,8 @@
           "latest_release": {
             "version": "1.17.0",
             "published_at": "2026-04-21",
-            "prerelease": false
+            "prerelease": false,
+            "version_name": "1.17.0"
           },
           "downloads": {
             "universal": "https://github.com/Swordfish90/Lemuroid/releases/download/1.17.0/lemuroid-app-free-dynamic-release.apk"
@@ -1248,7 +1316,8 @@
           "latest_release": {
             "version": "v2.3.7",
             "published_at": "2026-11-29",
-            "prerelease": false
+            "prerelease": false,
+            "version_name": "2.3.7"
           },
           "downloads": {
             "tv_universal": "https://github.com/Spyou/Zangetsu/releases/download/v2.3.7/Zangetsu-v2.3.7-tv.apk",
@@ -1267,7 +1336,8 @@
           "latest_release": {
             "version": "v1.15.14",
             "published_at": "2026-12-05",
-            "prerelease": false
+            "prerelease": false,
+            "version_name": "1.15.14"
           },
           "downloads": {
             "arm64-v8a": "https://github.com/deckerst/aves/releases/download/v1.15.14/app-libre-arm64-v8a-release.apk",
@@ -1285,7 +1355,8 @@
           "latest_release": {
             "version": "1.9.1",
             "published_at": "2026-12-10",
-            "prerelease": false
+            "prerelease": false,
+            "version_name": "1.9.1"
           },
           "downloads": {
             "universal": "https://github.com/theothernt/AerialViews/releases/download/1.9.1/aerial-views-1.9.1.apk"

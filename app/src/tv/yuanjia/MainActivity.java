@@ -81,7 +81,7 @@ public class MainActivity extends Activity {
         @Override
         public void install(Downloads.Task task) {
             Installer.get(MainActivity.this).install(
-                    MainActivity.this, task.name, task.version,
+                    MainActivity.this, task.name,
                     Downloads.get(MainActivity.this).apk(task.name));
         }
 
@@ -510,7 +510,7 @@ public class MainActivity extends Activity {
             return;
         }
         if (task != null && task.state == Downloads.READY) {
-            installer.install(this, shown.name, shown.version, downloads.apk(shown.name));
+            installer.install(this, shown.name, downloads.apk(shown.name));
             return;
         }
         downloads.start(shown, true);

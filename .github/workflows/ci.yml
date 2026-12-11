@@ -113,4 +113,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
         run: |
-          python3 scripts/patch_previous_catalog.py --new-tag "$TAG" --upload
+          # Release APK was built above; read its versionName for old clients' catalogs.
+          python3 scripts/patch_previous_catalog.py \
+            --new-tag "$TAG" \
+            --self-apk build/yuanjia-release.apk \
+            --upload

@@ -4,6 +4,8 @@
 Updates stars / license / latest_release / downloads for apps already listed in
 app/assets/catalog.json. Does not add/remove apps or categories, and never
 rewrites description / notes / tv_friendly / id.
+Also keeps latest_release.version_name (APK android:versionName) in sync via
+HTTP Range reads when downloads change or the field is missing.
 
 Usage:
   python3 scripts/update_catalog.py --dry-run
@@ -29,6 +31,8 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
+
+from apk_meta import choose_download, read_url
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG_PATH = ROOT / "app" / "assets" / "catalog.json"
@@ -172,6 +176,107 @@ def release_tag_for_version(version_name: str) -> str:
 def dump_catalog(data: dict[str, Any], path: Path) -> None:
     text = json.dumps(data, ensure_ascii=False, indent=2)
     path.write_text(text, encoding="utf-8")
+
+
+
+def assign_latest_release(
+    app: dict[str, Any],
+    *,
+    version: str,
+    published_at: str,
+    prerelease: bool,
+    version_name: str | None = None,
+) -> dict[str, Any]:
+    """Replace latest_release while preserving version_name unless a new one is given."""
+    old = dict(app.get("latest_release") or {})
+    vn = version_name if version_name is not None else old.get("version_name")
+    new_lr: dict[str, Any] = {
+        "version": version,
+        "published_at": published_at,
+        "prerelease": prerelease,
+    }
+    if isinstance(vn, str) and vn:
+        new_lr["version_name"] = vn
+    app["latest_release"] = new_lr
+    return new_lr
+
+
+def ensure_apk_version_name(
+    app: dict[str, Any],
+    change: Change,
+    previous_downloads: dict[str, str],
+) -> None:
+    """Fill or refresh latest_release.version_name from the APK that matches app id.
+
+    Re-reads only when downloads changed or version_name is missing. Uses HTTP
+    Range so the weekly job does not download full APKs.
+    """
+    lr = dict(app.get("latest_release") or {})
+    downloads = dict(app.get("downloads") or {})
+    existing = lr.get("version_name")
+    downloads_changed = downloads != previous_downloads
+    if isinstance(existing, str) and existing and not downloads_changed:
+        # Keep key order stable.
+        assign_latest_release(
+            app,
+            version=lr.get("version", ""),
+            published_at=lr.get("published_at", ""),
+            prerelease=bool(lr.get("prerelease", False)),
+            version_name=existing,
+        )
+        return
+
+    package_id = app.get("id")
+    if not isinstance(package_id, str) or not package_id:
+        change.errors.append("missing app id; skipped version_name")
+        return
+    if not downloads:
+        change.errors.append("no downloads; skipped version_name")
+        return
+
+    def probe_pkg(url: str) -> str:
+        pkg, _ver = read_url(url)
+        return pkg
+
+    try:
+        key, url = choose_download(downloads, package_id=package_id, probe=probe_pkg)
+        pkg, ver = read_url(url)
+    except Exception as e:  # noqa: BLE001
+        change.errors.append(f"version_name: {e}")
+        # Preserve previous value if any.
+        if isinstance(existing, str) and existing:
+            assign_latest_release(
+                app,
+                version=lr.get("version", ""),
+                published_at=lr.get("published_at", ""),
+                prerelease=bool(lr.get("prerelease", False)),
+                version_name=existing,
+            )
+        return
+
+    if pkg != package_id:
+        change.errors.append(
+            f"version_name: chosen {key} package {pkg} != id {package_id}"
+        )
+        if isinstance(existing, str) and existing:
+            assign_latest_release(
+                app,
+                version=lr.get("version", ""),
+                published_at=lr.get("published_at", ""),
+                prerelease=bool(lr.get("prerelease", False)),
+                version_name=existing,
+            )
+        return
+
+    if existing != ver:
+        change.fields["version_name"] = {"old": existing, "new": ver, "download_key": key}
+    assign_latest_release(
+        app,
+        version=lr.get("version", ""),
+        published_at=lr.get("published_at", ""),
+        prerelease=bool(lr.get("prerelease", False)),
+        version_name=ver,
+    )
 
 
 def parse_repo_from_downloads(downloads: dict[str, str]) -> tuple[str, str, str] | None:
@@ -506,17 +611,15 @@ def update_vlc(app: dict[str, Any], gh: GitHubClient, change: Change) -> None:
         published = app["latest_release"]["published_at"]
         if chosen != old_ver:
             published = _last_modified_date(next(iter(chosen_files.values()))) or published
-        new_lr = {
-            "version": chosen,
-            "published_at": published,
-            "prerelease": False,
-        }
-        if new_lr != app["latest_release"]:
-            change.fields["latest_release"] = {
-                "old": dict(app["latest_release"]),
-                "new": new_lr,
-            }
-            app["latest_release"] = new_lr
+        old_lr = dict(app["latest_release"])
+        new_lr = assign_latest_release(
+            app,
+            version=chosen,
+            published_at=published,
+            prerelease=False,
+        )
+        if new_lr != old_lr:
+            change.fields["latest_release"] = {"old": old_lr, "new": dict(new_lr)}
         if chosen_files != downloads:
             change.fields["downloads"] = {
                 "old": downloads,
@@ -605,17 +708,15 @@ def update_kodi(app: dict[str, Any], gh: GitHubClient, change: Change) -> None:
         published = app["latest_release"]["published_at"]
         if version_label != old_ver:
             published = _last_modified_date(next(iter(new_downloads.values()))) or published
-        new_lr = {
-            "version": version_label,
-            "published_at": published,
-            "prerelease": False,
-        }
-        if new_lr != app["latest_release"]:
-            change.fields["latest_release"] = {
-                "old": dict(app["latest_release"]),
-                "new": new_lr,
-            }
-            app["latest_release"] = new_lr
+        old_lr = dict(app["latest_release"])
+        new_lr = assign_latest_release(
+            app,
+            version=version_label,
+            published_at=published,
+            prerelease=False,
+        )
+        if new_lr != old_lr:
+            change.fields["latest_release"] = {"old": old_lr, "new": dict(new_lr)}
         if new_downloads != downloads:
             change.fields["downloads"] = {"old": downloads, "new": new_downloads}
             app["downloads"] = new_downloads
@@ -717,17 +818,15 @@ def update_github_app(app: dict[str, Any], gh: GitHubClient, change: Change) -> 
         if not current_prerelease:
             new_prerelease = False
 
-    new_lr = {
-        "version": new_tag,
-        "published_at": published,
-        "prerelease": new_prerelease,
-    }
-    if new_lr != app["latest_release"]:
-        change.fields["latest_release"] = {
-            "old": dict(app["latest_release"]),
-            "new": new_lr,
-        }
-        app["latest_release"] = new_lr
+    old_lr = dict(app["latest_release"])
+    new_lr = assign_latest_release(
+        app,
+        version=new_tag,
+        published_at=published,
+        prerelease=new_prerelease,
+    )
+    if new_lr != old_lr:
+        change.fields["latest_release"] = {"old": old_lr, "new": dict(new_lr)}
     if mapped != downloads:
         change.fields["downloads"] = {"old": downloads, "new": mapped}
         app["downloads"] = mapped
@@ -741,6 +840,7 @@ def refresh_catalog(data: dict[str, Any], gh: GitHubClient) -> list[Change]:
     for category in data["categories"]:
         for app in category["apps"]:
             change = Change(name=app["name"])
+            previous_downloads = dict(app.get("downloads") or {})
             try:
                 if app["name"] in SPECIAL_APPS:
                     kind = SPECIAL_APPS[app["name"]]["kind"]
@@ -753,6 +853,10 @@ def refresh_catalog(data: dict[str, Any], gh: GitHubClient) -> list[Change]:
             except Exception as e:  # noqa: BLE001
                 change.errors.append(str(e))
                 change.kept_reason = "Unhandled error; kept original release fields"
+            try:
+                ensure_apk_version_name(app, change, previous_downloads)
+            except Exception as e:  # noqa: BLE001
+                change.errors.append(f"version_name: {e}")
             if change.fields or change.kept_reason or change.errors:
                 changes.append(change)
             # Be polite to API / mirrors
@@ -792,8 +896,10 @@ def validate_structure(old: dict[str, Any], new: dict[str, Any]) -> list[str]:
             if set(oa.get("downloads", {})) != set(na.get("downloads", {})):
                 errors.append(f"{oa['name']} download keys changed")
             lr_keys = list(na.get("latest_release", {}).keys())
-            if lr_keys != ["version", "published_at", "prerelease"]:
+            if lr_keys != ["version", "published_at", "prerelease", "version_name"]:
                 errors.append(f"{oa['name']} latest_release keys {lr_keys}")
+            if not na.get("latest_release", {}).get("version_name"):
+                errors.append(f"{oa['name']} latest_release.version_name missing")
     return errors
 
 
@@ -924,6 +1030,11 @@ def main() -> int:
                         print(f"      downloads[{k}]:")
                         print(f"        old: {old_d[k]}")
                         print(f"        new: {new_d[k]}")
+            elif field_name == "version_name":
+                print(
+                    f"      version_name: {delta.get('old')} -> {delta.get('new')}"
+                    + (f" (key={delta.get('download_key')})" if delta.get("download_key") else "")
+                )
     if kept_apps:
         print(f"Apps kept release/downloads ({len(kept_apps)}):")
         for c in kept_apps:

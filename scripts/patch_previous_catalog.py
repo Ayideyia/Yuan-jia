@@ -7,8 +7,8 @@ so each earlier release catalog must advertise the newest store APK. This script
 
   * finds every release whose version is below the new tag
   * downloads each of those catalog.json files
-  * updates only the Yuan-jia / 开源应用商店 entry (version + download URL),
-    placing it as the first item of the 工具 category
+  * updates only the Yuan-jia / 开源应用商店 entry (version + download URL +
+    id + APK version_name), placing it as the first item of the 工具 category
   * leaves every other app untouched
   * skips an earlier release that has no catalog.json, instead of publishing
     the current repo catalog onto it
@@ -38,6 +38,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from apk_meta import read_local
+
 ROOT = Path(__file__).resolve().parents[1]
 REPO_SLUG = "Ayideyia/Yuan-jia"
 SELF_NAME = "开源应用商店"
@@ -46,6 +48,39 @@ SELF_DESCRIPTION = (
     "可以浏览、下载并安装开源应用的 Release 安装包。"
 )
 SELF_DOWNLOAD_MARK = "github.com/Ayideyia/Yuan-jia/releases/"
+SELF_ID = "tv.yuanjia"
+SELF_APK_CANDIDATES = (
+    ROOT / "build" / "yuanjia-release.apk",
+    ROOT / "build" / "yuanjia-debug.apk",
+)
+
+
+def resolve_self_version_name(
+    *,
+    apk_path: Path | None = None,
+    fallback: str | None = None,
+) -> str:
+    """Prefer the APK built in this CI run; else fallback (usually the new tag name)."""
+    if apk_path is not None and not apk_path.is_file():
+        raise RuntimeError(f"--self-apk not found: {apk_path}")
+    candidates: list[Path] = []
+    if apk_path is not None:
+        candidates.append(apk_path)
+    candidates.extend(SELF_APK_CANDIDATES)
+    for path in candidates:
+        if path.is_file():
+            pkg, ver = read_local(path)
+            if pkg != SELF_ID:
+                raise RuntimeError(f"{path} package is {pkg}, expected {SELF_ID}")
+            if not ver:
+                raise RuntimeError(f"{path} has empty versionName")
+            return ver
+    if fallback:
+        return fallback
+    raise RuntimeError(
+        "No local Yuan-jia APK found for version_name; pass --self-apk or build first"
+    )
+
 
 def dump_catalog(data: dict[str, Any], path: Path) -> None:
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -127,10 +162,17 @@ def previous_tags(new_tag: str, tags: list[str] | None = None) -> list[str]:
     return [tag for _, tag in found]
 
 
-def self_entry_template(version_name: str, published_at: str, stars: int = 1) -> dict[str, Any]:
+def self_entry_template(
+    version_name: str,
+    published_at: str,
+    stars: int = 1,
+    *,
+    apk_version_name: str | None = None,
+) -> dict[str, Any]:
     tag = version_to_tag(version_name)
+    vn = apk_version_name or tag_to_version_name(version_name)
     return {
-        "id": "tv.yuanjia",
+        "id": SELF_ID,
         "name": SELF_NAME,
         "description": SELF_DESCRIPTION,
         "stars": stars,
@@ -139,6 +181,7 @@ def self_entry_template(version_name: str, published_at: str, stars: int = 1) ->
             "version": version_to_tag(version_name),
             "published_at": published_at,
             "prerelease": False,
+            "version_name": vn,
         },
         "downloads": {"universal": apk_url_for_tag(tag)},
     }
@@ -157,12 +200,14 @@ def patch_catalog(
     *,
     new_version_name: str,
     published_at: str | None = None,
+    apk_version_name: str | None = None,
 ) -> bool:
     """Mutate catalog in place. Returns True when a change was made."""
     if published_at is None:
         published_at = datetime.now(timezone.utc).date().isoformat()
     version_name = tag_to_version_name(new_version_name)
     download = apk_url_for_tag(version_name)
+    apk_vn = apk_version_name or version_name
 
     categories = data.get("categories") or []
     before_catalog = json.dumps(data, ensure_ascii=False, sort_keys=True)
@@ -172,16 +217,18 @@ def patch_catalog(
             if not is_self_app(app):
                 continue
             lr = dict(app.get("latest_release") or {})
-            lr["version"] = advertised_version(new_version_name, lr.get("version"))
-            lr["published_at"] = published_at
-            lr["prerelease"] = False
-            app["latest_release"] = lr
-            # Keep an existing app id; only fill it in when the entry has none.
-            if not app.get("id"):
-                reordered = {"id": "tv.yuanjia"}
-                reordered.update(app)
-                app.clear()
-                app.update(reordered)
+            new_lr = {
+                "version": advertised_version(new_version_name, lr.get("version")),
+                "published_at": published_at,
+                "prerelease": False,
+                "version_name": apk_vn,
+            }
+            app["latest_release"] = new_lr
+            # Always ensure id is tv.yuanjia and leads the object.
+            body = {k: v for k, v in app.items() if k != "id"}
+            app.clear()
+            app["id"] = SELF_ID
+            app.update(body)
             downloads = dict(app.get("downloads") or {})
             if not downloads:
                 downloads = {"universal": download}
@@ -204,7 +251,12 @@ def patch_catalog(
     # Missing: insert as the first item of 工具.
     place_self_in_tools(
         data,
-        self_entry_template(version_name, published_at, stars=1),
+        self_entry_template(
+            version_name,
+            published_at,
+            stars=1,
+            apk_version_name=apk_vn,
+        ),
     )
     return True
 
@@ -303,9 +355,19 @@ def main() -> int:
         action="store_true",
         help="Upload patched catalog.json to each earlier release that already has one",
     )
+    parser.add_argument(
+        "--self-apk",
+        type=Path,
+        help="Local Yuan-jia APK to read android:versionName from (default: build/yuanjia-release.apk)",
+    )
     args = parser.parse_args()
 
     new_tag = version_to_tag(args.new_tag)
+    apk_vn = resolve_self_version_name(
+        apk_path=args.self_apk,
+        fallback=tag_to_version_name(new_tag),
+    )
+    print(f"Store APK versionName={apk_vn}")
     if args.catalog_in:
         targets = ["(local-file)"]
     elif args.previous_tag:
@@ -335,6 +397,7 @@ def main() -> int:
             data,
             new_version_name=new_tag,
             published_at=args.published_at,
+            apk_version_name=apk_vn,
         )
         out = args.catalog_out
         if out is None:
