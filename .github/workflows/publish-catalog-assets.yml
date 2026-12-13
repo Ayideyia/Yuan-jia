@@ -1,0 +1,37 @@
+name: Publish catalog assets
+
+# One-shot: runs when this file is pushed, then the file is removed.
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/publish-catalog-assets.yml
+
+permissions:
+  contents: write
+
+jobs:
+  upload:
+    name: Replace catalog.json on published releases
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout default branch
+        uses: actions/checkout@v7
+
+      - name: Upload catalog.json
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          if ! grep -q '"name": "HentaiPark"' app/assets/catalog.json; then
+            echo "::error::catalog.json is missing HentaiPark"
+            exit 1
+          fi
+          for tag in v0.0.5 v0.0.4 v0.0.3; do
+            if gh release view "$tag" --json assets --jq '.assets[].name' | grep -qx catalog.json; then
+              gh release upload "$tag" app/assets/catalog.json --clobber
+              echo "Replaced catalog.json on $tag"
+            else
+              echo "Skip $tag: no catalog.json"
+            fi
+          done
