@@ -359,6 +359,18 @@ def fingerprint(filename: str, tokens: list[str]) -> tuple[str, ...]:
     return tuple(p for p in parts if p)
 
 
+def identity_fingerprint(filename: str, tag: str, version: str) -> tuple[str, ...]:
+    """Filename identity with version text and bare build numbers removed.
+
+    Flutter-style assets such as HentaiPark-0.15.6-87-android-arm64-v8a.apk
+    keep a build number that is not part of the release tag. Exact renaming
+    misses the next tag; this fingerprint still matches when that number is
+    the only extra change. An empty result is not an identity.
+    """
+    tokens = [t for t in version_tokens(tag, version, [filename]) if is_versionish(t)]
+    return tuple(part for part in fingerprint(filename, tokens) if not part.isdigit())
+
+
 def date_only(iso: str | None) -> str | None:
     if not iso:
         return None
@@ -438,6 +450,7 @@ def match_downloads(
         return None
 
     mapped: dict[str, str] = {}
+    used: set[str] = set()
     for key, old_url in old_downloads.items():
         m = GH_DOWNLOAD_RE.match(old_url)
         old_name = m.group(4) if m else Path(urllib.parse.urlparse(old_url).path).name
@@ -446,11 +459,25 @@ def match_downloads(
         )
         asset = None
         for name in expected:
-            if name in by_name:
+            if name in by_name and name not in used:
                 asset = by_name[name]
                 break
         if asset is None:
+            # Build numbers and versionCodes change independently of the tag.
+            # Accept one unused asset whose remaining name is identical.
+            ident = identity_fingerprint(old_name, old_tag, old_version)
+            if ident:
+                hits = [
+                    item
+                    for item in by_name.values()
+                    if item["name"] not in used
+                    and identity_fingerprint(item["name"], new_tag, new_version) == ident
+                ]
+                if len(hits) == 1:
+                    asset = hits[0]
+        if asset is None:
             return None
+        used.add(asset["name"])
         mapped[key] = asset["browser_download_url"]
     return mapped
 

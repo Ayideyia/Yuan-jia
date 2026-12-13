@@ -1361,6 +1361,26 @@
           "downloads": {
             "universal": "https://github.com/theothernt/AerialViews/releases/download/1.9.1/aerial-views-1.9.1.apk"
           }
+        },
+        {
+          "id": "com.hentaipark.hentai_park",
+          "name": "HentaiPark",
+          "description": "成人内容聚合客户端，涵盖图集、视频、音声、小说与游戏",
+          "stars": 10727,
+          "license": "AGPL-3.0",
+          "notes": "内容来自第三方站点，请注意版权合规。官方推荐 Android 手机版，安装包没有电视启动器入口；v0.16.x 仍为 pre-release，此处取最新正式版",
+          "tv_friendly": false,
+          "latest_release": {
+            "version": "v0.15.6",
+            "published_at": "2026-12-05",
+            "prerelease": false,
+            "version_name": "0.15.6"
+          },
+          "downloads": {
+            "arm64-v8a": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.15.6/HentaiPark-0.15.6-87-android-arm64-v8a.apk",
+            "armeabi-v7a": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.15.6/HentaiPark-0.15.6-87-android-armeabi-v7a.apk",
+            "x86_64": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.15.6/HentaiPark-0.15.6-87-android-x86_64.apk"
+          }
         }
       ]
     }
