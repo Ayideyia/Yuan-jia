@@ -7,28 +7,28 @@
           "id": "org.smarttube.stable",
           "name": "SmartTube",
           "description": "专为 Android TV 打造的 YouTube 客户端，无广告、支持 SponsorBlock，遥控器操作友好",
-          "stars": 37087,
+          "stars": 37212,
           "license": "MIT",
           "notes": "所有 GitHub Release 均标记为 pre-release，按 beta/stable 命名区分；此处取最新 stable 版",
           "tv_friendly": true,
           "latest_release": {
-            "version": "32.80s",
-            "published_at": "2026-11-19",
+            "version": "32.97s",
+            "published_at": "2026-12-14",
             "prerelease": false,
-            "version_name": "32.80"
+            "version_name": "32.97"
           },
           "downloads": {
-            "arm64-v8a": "https://github.com/yuliskov/SmartTube/releases/download/32.80s/SmartTube_stable_32.80_arm64-v8a.apk",
-            "armeabi-v7a": "https://github.com/yuliskov/SmartTube/releases/download/32.80s/SmartTube_stable_32.80_armeabi-v7a.apk",
-            "x86": "https://github.com/yuliskov/SmartTube/releases/download/32.80s/SmartTube_stable_32.80_x86.apk",
-            "universal": "https://github.com/yuliskov/SmartTube/releases/download/32.80s/SmartTube_stable_32.80_universal.apk"
+            "arm64-v8a": "https://github.com/yuliskov/SmartTube/releases/download/32.97s/SmartTube_stable_32.97_arm64-v8a.apk",
+            "armeabi-v7a": "https://github.com/yuliskov/SmartTube/releases/download/32.97s/SmartTube_stable_32.97_armeabi-v7a.apk",
+            "x86": "https://github.com/yuliskov/SmartTube/releases/download/32.97s/SmartTube_stable_32.97_x86.apk",
+            "universal": "https://github.com/yuliskov/SmartTube/releases/download/32.97s/SmartTube_stable_32.97_universal.apk"
           }
         },
         {
           "id": "com.lagradost.cloudstream3",
           "name": "CloudStream",
           "description": "基于扩展源的影视/动漫聚合播放器",
-          "stars": 11579,
+          "stars": 11631,
           "license": "GPL-3.0",
           "notes": "内容来自第三方扩展源，请注意版权合规",
           "tv_friendly": true,
@@ -46,7 +46,7 @@
           "id": "com.nuvio.tv",
           "name": "NuvioTV",
           "description": "面向 Android TV 的影视流媒体客户端",
-          "stars": 3850,
+          "stars": 3877,
           "license": "GPL-3.0",
           "tv_friendly": true,
           "latest_release": {
@@ -67,7 +67,7 @@
           "id": "com.ghosten.player",
           "name": "Ghosten Player",
           "description": "支持网盘直连、元数据刮削、IPTV 的视频播放器，提供 TV 版 APK",
-          "stars": 3515,
+          "stars": 3519,
           "license": "AGPL-3.0",
           "tv_friendly": true,
           "latest_release": {
@@ -87,7 +87,7 @@
           "id": "com.brouken.player",
           "name": "Just (Video) Player",
           "description": "基于 ExoPlayer 的简洁本地/网络视频播放器",
-          "stars": 2847,
+          "stars": 2849,
           "license": "Unlicense",
           "tv_friendly": true,
           "latest_release": {
@@ -105,7 +105,7 @@
           "id": "is.xyz.mpv",
           "name": "mpv-android",
           "description": "mpv 播放器的 Android 移植版，格式支持广",
-          "stars": 3767,
+          "stars": 3776,
           "license": "MIT",
           "tv_friendly": true,
           "latest_release": {
@@ -127,7 +127,7 @@
           "id": "org.courville.nova",
           "name": "Nova Video Player",
           "description": "本地与网络共享（SMB/UPnP）视频播放器，带刮削信息墙",
-          "stars": 4877,
+          "stars": 4882,
           "license": "Apache-2.0",
           "notes": "源码以 git submodule 形式分布在同组织的多个仓库中",
           "tv_friendly": true,
@@ -149,7 +149,7 @@
           "id": "org.videolan.vlc",
           "name": "VLC for Android",
           "description": "老牌全格式播放器，官方支持 Android TV 界面",
-          "stars": 4210,
+          "stars": 4215,
           "license": "GPL-2.0",
           "notes": "GitHub 仓库没有 Releases，APK 取自 VideoLAN 官方下载站",
           "tv_friendly": true,
@@ -170,7 +170,7 @@
           "id": "dev.anilbeesetti.nextplayer",
           "name": "Next Player",
           "description": "基于 Media3 的现代本地视频播放器",
-          "stars": 4896,
+          "stars": 4916,
           "license": "GPL-3.0",
           "tv_friendly": true,
           "latest_release": {
@@ -191,7 +191,7 @@
           "id": "tv.own.owntv",
           "name": "OwnTV",
           "description": "原生 Android TV IPTV 播放器，支持 M3U 与 EPG",
-          "stars": 955,
+          "stars": 973,
           "license": "GPL-3.0",
           "tv_friendly": true,
           "latest_release": {
@@ -243,7 +243,7 @@
           "id": "com.htwmedia.htv",
           "name": "HTV",
           "description": "免费无广告的电视直播 App，手机与电视盒子通用",
-          "stars": 882,
+          "stars": 887,
           "license": "Apache-2.0",
           "tv_friendly": true,
           "latest_release": {
@@ -261,7 +261,7 @@
           "id": "org.jellyfin.androidtv",
           "name": "Jellyfin for Android TV",
           "description": "Jellyfin 官方 Android TV 客户端",
-          "stars": 4799,
+          "stars": 4812,
           "license": "GPL-2.0",
           "tv_friendly": true,
           "latest_release": {
@@ -278,7 +278,7 @@
           "id": "com.github.damontecres.wholphin",
           "name": "Wholphin",
           "description": "第三方开源 Jellyfin Android TV 客户端",
-          "stars": 3494,
+          "stars": 3516,
           "license": "GPL-2.0",
           "tv_friendly": true,
           "latest_release": {
@@ -298,7 +298,7 @@
           "id": "com.fredrikburmester.streamyfin",
           "name": "Streamyfin",
           "description": "基于 Expo 的现代 Jellyfin 客户端，提供 TV 版 APK",
-          "stars": 5418,
+          "stars": 5430,
           "license": "MPL-2.0",
           "tv_friendly": true,
           "latest_release": {
@@ -316,7 +316,7 @@
           "id": "org.xbmc.kodi",
           "name": "Kodi",
           "description": "著名的开源家庭影院媒体中心，电视盒子常用",
-          "stars": 21606,
+          "stars": 21624,
           "license": "GPL-2.0",
           "notes": "GitHub Releases 没有 APK 资产，APK 取自 Kodi 官方镜像站",
           "tv_friendly": true,
@@ -336,24 +336,24 @@
           "id": "nl.giejay.android.tv.immich",
           "name": "Immich Android TV",
           "description": "自托管相册 Immich 的 Android TV 客户端",
-          "stars": 946,
+          "stars": 948,
           "license": "GPL-3.0",
           "tv_friendly": true,
           "latest_release": {
-            "version": "v7.0.0",
-            "published_at": "2026-11-13",
+            "version": "8.0.0",
+            "published_at": "2026-12-10",
             "prerelease": false,
-            "version_name": "7.0.0"
+            "version_name": "8.0.0"
           },
           "downloads": {
-            "universal": "https://github.com/giejay/Immich-Android-TV/releases/download/v7.0.0/ImmichTV-7.0.0.apk"
+            "universal": "https://github.com/giejay/Immich-Android-TV/releases/download/8.0.0/ImmichTV-8.0.0.apk"
           }
         },
         {
           "id": "com.limelight",
           "name": "Moonlight",
           "description": "GameStream/Sunshine 游戏串流客户端，支持 Android TV",
-          "stars": 7765,
+          "stars": 7802,
           "license": "GPL-3.0",
           "tv_friendly": true,
           "latest_release": {
@@ -371,7 +371,7 @@
           "id": "com.prodigytech.jellybox",
           "name": "JellyBox Player",
           "description": "Navidrome/Jellyfin/Emby 音乐播放器，Android TV 上有专为遥控器设计的电视界面",
-          "stars": 912,
+          "stars": 917,
           "license": "AGPL-3.0",
           "notes": "手机和电视共用同一个 APK，在电视上自动使用电视界面",
           "tv_friendly": true,
@@ -389,29 +389,29 @@
           "id": "cn.toside.music.mobile",
           "name": "ZL-Music TV",
           "description": "面向 Android TV/电视盒子的大屏音乐播放器（洛雪音乐生态二开），支持遥控器焦点导航和手机扫码控制",
-          "stars": 282,
+          "stars": 299,
           "license": "Apache-2.0",
           "notes": "基于洛雪音乐手机版二次开发；在线音乐来自第三方平台，请注意版权与平台条款",
           "tv_friendly": true,
           "latest_release": {
-            "version": "v1.9.34",
-            "published_at": "2026-12-10",
+            "version": "v1.9.35",
+            "published_at": "2026-12-11",
             "prerelease": false,
-            "version_name": "1.9.34"
+            "version_name": "1.9.35"
           },
           "downloads": {
-            "arm64-v8a": "https://github.com/kaosZL/ZL_Musicos/releases/download/v1.9.34/ZL-Musicos-v1.9.34-arm64-v8a.apk",
-            "armeabi-v7a": "https://github.com/kaosZL/ZL_Musicos/releases/download/v1.9.34/ZL-Musicos-v1.9.34-armeabi-v7a.apk",
-            "x86": "https://github.com/kaosZL/ZL_Musicos/releases/download/v1.9.34/ZL-Musicos-v1.9.34-x86.apk",
-            "x86_64": "https://github.com/kaosZL/ZL_Musicos/releases/download/v1.9.34/ZL-Musicos-v1.9.34-x86_64.apk",
-            "universal": "https://github.com/kaosZL/ZL_Musicos/releases/download/v1.9.34/ZL-Musicos-v1.9.34-universal.apk"
+            "arm64-v8a": "https://github.com/kaosZL/ZL_Musicos/releases/download/v1.9.35/ZL-Musicos-v1.9.35-arm64-v8a.apk",
+            "armeabi-v7a": "https://github.com/kaosZL/ZL_Musicos/releases/download/v1.9.35/ZL-Musicos-v1.9.35-armeabi-v7a.apk",
+            "x86": "https://github.com/kaosZL/ZL_Musicos/releases/download/v1.9.35/ZL-Musicos-v1.9.35-x86.apk",
+            "x86_64": "https://github.com/kaosZL/ZL_Musicos/releases/download/v1.9.35/ZL-Musicos-v1.9.35-x86_64.apk",
+            "universal": "https://github.com/kaosZL/ZL_Musicos/releases/download/v1.9.35/ZL-Musicos-v1.9.35-universal.apk"
           }
         },
         {
           "id": "org.moonfin.androidtv",
           "name": "Moonfin",
           "description": "Jellyfin/Emby/Plex 等多端媒体客户端，手机与电视共用 APK，电视上自动使用大屏界面",
-          "stars": 1338,
+          "stars": 1370,
           "license": "GPL-3.0",
           "tv_friendly": true,
           "latest_release": {
@@ -429,7 +429,7 @@
           "id": "nl.jknaapen.fladder",
           "name": "Fladder",
           "description": "基于 Flutter 的跨平台 Jellyfin 前端，支持 Android TV",
-          "stars": 2775,
+          "stars": 2782,
           "license": "GPL-3.0",
           "tv_friendly": true,
           "latest_release": {
@@ -448,24 +448,24 @@
           "id": "us.materialio.app.tv",
           "name": "Materialious",
           "description": "Material 风格的 YouTube / Invidious 前端，单独提供 Android TV 版 APK",
-          "stars": 1265,
+          "stars": 1266,
           "license": "AGPL-3.0",
           "tv_friendly": true,
           "latest_release": {
-            "version": "1.19.11",
+            "version": "1.19.12",
             "published_at": "2026-12-10",
             "prerelease": false,
-            "version_name": "1.19.11"
+            "version_name": "1.19.12"
           },
           "downloads": {
-            "arm64-v8a": "https://github.com/Materialious/Materialious/releases/download/1.19.11/app-arm64-v8a-release-signed.apk",
-            "tv_arm64-v8a": "https://github.com/Materialious/Materialious/releases/download/1.19.11/app-arm64-v8a-release-tv-signed.apk",
-            "armeabi-v7a": "https://github.com/Materialious/Materialious/releases/download/1.19.11/app-armeabi-v7a-release-signed.apk",
-            "tv_armeabi-v7a": "https://github.com/Materialious/Materialious/releases/download/1.19.11/app-armeabi-v7a-release-tv-signed.apk",
-            "universal": "https://github.com/Materialious/Materialious/releases/download/1.19.11/app-universal-release-signed.apk",
-            "tv_universal": "https://github.com/Materialious/Materialious/releases/download/1.19.11/app-universal-release-tv-signed.apk",
-            "x86_64": "https://github.com/Materialious/Materialious/releases/download/1.19.11/app-x86_64-release-signed.apk",
-            "tv_x86_64": "https://github.com/Materialious/Materialious/releases/download/1.19.11/app-x86_64-release-tv-signed.apk"
+            "arm64-v8a": "https://github.com/Materialious/Materialious/releases/download/1.19.12/app-arm64-v8a-release-signed.apk",
+            "tv_arm64-v8a": "https://github.com/Materialious/Materialious/releases/download/1.19.12/app-arm64-v8a-release-tv-signed.apk",
+            "armeabi-v7a": "https://github.com/Materialious/Materialious/releases/download/1.19.12/app-armeabi-v7a-release-signed.apk",
+            "tv_armeabi-v7a": "https://github.com/Materialious/Materialious/releases/download/1.19.12/app-armeabi-v7a-release-tv-signed.apk",
+            "universal": "https://github.com/Materialious/Materialious/releases/download/1.19.12/app-universal-release-signed.apk",
+            "tv_universal": "https://github.com/Materialious/Materialious/releases/download/1.19.12/app-universal-release-tv-signed.apk",
+            "x86_64": "https://github.com/Materialious/Materialious/releases/download/1.19.12/app-x86_64-release-signed.apk",
+            "tv_x86_64": "https://github.com/Materialious/Materialious/releases/download/1.19.12/app-x86_64-release-tv-signed.apk"
           },
           "notes": "电视盒子请下载 downloads 中的 tv_* 链接"
         },
@@ -473,7 +473,7 @@
           "id": "app.orpheon",
           "name": "Orpheon",
           "description": "基于扩展源的音乐播放器，单独提供 Android TV / Google TV 版 APK",
-          "stars": 2507,
+          "stars": 2534,
           "license": "GPL-3.0",
           "tv_friendly": true,
           "latest_release": {
@@ -494,7 +494,7 @@
           "id": "dev.aaa1115910.bv.debug",
           "name": "BV",
           "description": "哔哩哔哩第三方 Android TV 客户端",
-          "stars": 3950,
+          "stars": 3946,
           "license": "MIT",
           "tv_friendly": true,
           "latest_release": {
@@ -512,7 +512,7 @@
           "id": "com.fgl27.twitch",
           "name": "SmartTwitchTV",
           "description": "面向 Android TV 的 Twitch 网页客户端",
-          "stars": 706,
+          "stars": 709,
           "license": "GPL-3.0",
           "tv_friendly": true,
           "latest_release": {
@@ -529,7 +529,7 @@
           "id": "io.github.grahamzen.anime.tv",
           "name": "Izuko TV",
           "description": "面向 Android TV 的番剧应用，基于 Animeko，直连 Bangumi",
-          "stars": 760,
+          "stars": 764,
           "license": "AGPL-3.0",
           "tv_friendly": true,
           "latest_release": {
@@ -552,24 +552,24 @@
           "id": "com.ipvio.stream",
           "name": "IPVIO Stream",
           "description": "面向 Android TV / Fire TV 的开源 IPTV 播放器",
-          "stars": 976,
+          "stars": 995,
           "license": "GPL-3.0",
           "tv_friendly": true,
           "latest_release": {
-            "version": "v1.5.6",
-            "published_at": "2026-12-07",
+            "version": "v1.5.7",
+            "published_at": "2026-12-10",
             "prerelease": false,
-            "version_name": "1.5.6"
+            "version_name": "1.5.7"
           },
           "downloads": {
-            "universal": "https://github.com/Emrodev/IPVIO-Stream/releases/download/v1.5.6/IPVIO-Stream.apk"
+            "universal": "https://github.com/Emrodev/IPVIO-Stream/releases/download/v1.5.7/IPVIO-Stream.apk"
           }
         },
         {
           "id": "com.eanyatonic.cctvViewer",
           "name": "CCTV Viewer",
           "description": "机顶盒 / Android TV 网页视频浏览器，可用遥控器缩放网页",
-          "stars": 2979,
+          "stars": 2984,
           "license": "MIT",
           "tv_friendly": true,
           "latest_release": {
@@ -587,7 +587,7 @@
           "id": "xiao.bu.tv",
           "name": "NativeWasmTv",
           "description": "面向 Android 电视与盒子的横屏网页直播播放器",
-          "stars": 582,
+          "stars": 603,
           "license": "GPL-3.0",
           "tv_friendly": true,
           "latest_release": {
@@ -607,17 +607,17 @@
           "id": "com.tmplayer",
           "name": "TMPlayer",
           "description": "在 Android TV / Fire TV 上播放 Telegram 聊天中视频的非官方客户端",
-          "stars": 285,
+          "stars": 294,
           "license": "GPL-3.0",
           "tv_friendly": true,
           "latest_release": {
-            "version": "v1.29.0",
-            "published_at": "2026-11-26",
+            "version": "v1.29.2",
+            "published_at": "2026-12-11",
             "prerelease": false,
-            "version_name": "1.29.0"
+            "version_name": "1.29.2"
           },
           "downloads": {
-            "universal": "https://github.com/dracu-lah/TMPlayer/releases/download/v1.29.0/TMPlayer-1.29.0-universal.apk"
+            "universal": "https://github.com/dracu-lah/TMPlayer/releases/download/v1.29.2/TMPlayer-1.29.2-universal.apk"
           }
         },
         {
@@ -642,7 +642,7 @@
           "id": "dev.alder",
           "name": "Alder",
           "description": "面向 Android TV 的 Stremio 自定义客户端",
-          "stars": 232,
+          "stars": 234,
           "license": "GPL-3.0",
           "tv_friendly": true,
           "latest_release": {
@@ -659,7 +659,7 @@
           "id": "com.notdxbi.dxbi.tv",
           "name": "dx.bi",
           "description": "跨平台 Stremio 风格流媒体应用，单独提供 Android TV / Fire TV 版 APK",
-          "stars": 278,
+          "stars": 281,
           "license": "GPL-3.0",
           "tv_friendly": true,
           "latest_release": {
@@ -678,7 +678,7 @@
           "id": "com.arvio.tv",
           "name": "ARVIO",
           "description": "跨平台媒体中心，支持 Android TV / Google TV / Fire TV",
-          "stars": 923,
+          "stars": 929,
           "license": "Apache-2.0",
           "tv_friendly": true,
           "latest_release": {
@@ -695,7 +695,7 @@
           "id": "com.debrify.app",
           "name": "Debrify",
           "description": "个人媒体中心，支持 Android TV 遥控器导航",
-          "stars": 682,
+          "stars": 685,
           "license": "AGPL-3.0",
           "tv_friendly": true,
           "latest_release": {
@@ -713,7 +713,7 @@
           "id": "io.github.aedev.flow",
           "name": "Flow",
           "description": "隐私友好的 YouTube / YouTube Music 客户端，含专门的 Android TV 界面",
-          "stars": 4049,
+          "stars": 4126,
           "license": "GPL-3.0",
           "tv_friendly": true,
           "latest_release": {
@@ -740,26 +740,26 @@
           "id": "app.orchard.tv",
           "name": "Aerial TV",
           "description": "参照 tvOS 设计的开源 Android TV 桌面，无广告",
-          "stars": 14457,
+          "stars": 14761,
           "license": "MIT",
           "tv_friendly": true,
           "latest_release": {
-            "version": "v2.28",
-            "published_at": "2026-12-10",
+            "version": "v2.29",
+            "published_at": "2026-12-13",
             "prerelease": false,
-            "version_name": "2.28"
+            "version_name": "2.29"
           },
           "downloads": {
-            "standard_universal": "https://github.com/pengchujin/aerial-tv/releases/download/v2.28/aerial-standard.apk",
-            "guard_universal": "https://github.com/pengchujin/aerial-tv/releases/download/v2.28/aerial-guard.apk",
-            "lite_universal": "https://github.com/pengchujin/aerial-tv/releases/download/v2.28/aerial-lite.apk"
+            "standard_universal": "https://github.com/pengchujin/aerial-tv/releases/download/v2.29/aerial-standard.apk",
+            "guard_universal": "https://github.com/pengchujin/aerial-tv/releases/download/v2.29/aerial-guard.apk",
+            "lite_universal": "https://github.com/pengchujin/aerial-tv/releases/download/v2.29/aerial-lite.apk"
           }
         },
         {
           "id": "com.jacky.launcher",
           "name": "AndroidTVLauncher",
           "description": "Leanback 风格的电视桌面",
-          "stars": 3140,
+          "stars": 3141,
           "license": "GPL-3.0",
           "notes": "最新版本发布于 2020 年，项目较久未更新",
           "tv_friendly": true,
@@ -777,7 +777,7 @@
           "id": "com.threethan.launcher",
           "name": "Lightning Launcher",
           "description": "Android TV 替代桌面",
-          "stars": 683,
+          "stars": 685,
           "license": "GPL-3.0",
           "tv_friendly": true,
           "latest_release": {
@@ -794,26 +794,26 @@
           "id": "com.leanbitlab.ltvL",
           "name": "LTvLauncher",
           "description": "极简开源 Android TV 桌面，带流量小组件与屏保",
-          "stars": 517,
+          "stars": 525,
           "license": "GPL-3.0",
           "tv_friendly": true,
           "latest_release": {
-            "version": "v2026.12.06",
-            "published_at": "2026-12-05",
+            "version": "v2026.12.13",
+            "published_at": "2026-12-13",
             "prerelease": false,
-            "version_name": "2026.12.06"
+            "version_name": "2026.12.13"
           },
           "downloads": {
-            "arm64-v8a": "https://github.com/leanbitlab-org/LtvLauncher/releases/download/v2026.12.06/LTvLauncher-arm64-v8a-release.apk",
-            "armeabi-v7a": "https://github.com/leanbitlab-org/LtvLauncher/releases/download/v2026.12.06/LTvLauncher-armeabi-v7a-release.apk",
-            "universal": "https://github.com/leanbitlab-org/LtvLauncher/releases/download/v2026.12.06/LTvLauncher-universal-release.apk"
+            "arm64-v8a": "https://github.com/leanbitlab-org/LtvLauncher/releases/download/v2026.12.13/LTvLauncher-arm64-v8a-release.apk",
+            "armeabi-v7a": "https://github.com/leanbitlab-org/LtvLauncher/releases/download/v2026.12.13/LTvLauncher-armeabi-v7a-release.apk",
+            "universal": "https://github.com/leanbitlab-org/LtvLauncher/releases/download/v2026.12.13/LTvLauncher-universal-release.apk"
           }
         },
         {
           "id": "com.leslie.tvhome",
           "name": "Tigris",
           "description": "tvOS 风格 Android TV 桌面",
-          "stars": 710,
+          "stars": 716,
           "license": "MIT",
           "tv_friendly": true,
           "latest_release": {
@@ -831,7 +831,7 @@
           "id": "com.gentv.tv",
           "name": "GenTV",
           "description": "无广告的 Android TV 桌面，可用手机安装和遥控",
-          "stars": 850,
+          "stars": 948,
           "license": "MIT",
           "tv_friendly": true,
           "latest_release": {
@@ -848,7 +848,7 @@
           "id": "io.freemytv",
           "name": "Free My TV",
           "description": "面向 Google TV 等的无广告电视桌面",
-          "stars": 7098,
+          "stars": 7172,
           "license": "MIT",
           "tv_friendly": true,
           "latest_release": {
@@ -865,7 +865,7 @@
           "id": "app.couchtv.launcher",
           "name": "Couch TV",
           "description": "无广告的 Android TV / Google TV 桌面，可配套手机遥控",
-          "stars": 2019,
+          "stars": 2056,
           "license": "MIT",
           "tv_friendly": true,
           "latest_release": {
@@ -883,7 +883,7 @@
           "id": "com.omeda.arc",
           "name": "Arc Launcher",
           "description": "开源 Android TV 桌面，带流量小组件与 OLED 友好屏保（LTvLauncher/FLauncher 系定制）",
-          "stars": 659,
+          "stars": 663,
           "license": "GPL-3.0",
           "tv_friendly": true,
           "latest_release": {
@@ -902,24 +902,24 @@
           "id": "com.techgenius.tvoslauncher",
           "name": "tvOS Launcher",
           "description": "仿 tvOS / macOS 风格的 Android TV 桌面",
-          "stars": 691,
+          "stars": 724,
           "license": "Apache-2.0",
           "tv_friendly": true,
           "latest_release": {
-            "version": "v2.3.0",
-            "published_at": "2026-11-29",
+            "version": "v2.5.0",
+            "published_at": "2026-12-13",
             "prerelease": false,
-            "version_name": "2.3.0"
+            "version_name": "2.5.0"
           },
           "downloads": {
-            "universal": "https://github.com/techgenius1/tvOS-Launcher/releases/download/v2.3.0/tvOS-Launcher-v2.3.0.apk"
+            "universal": "https://github.com/techgenius1/tvOS-Launcher/releases/download/v2.5.0/tvOS-Launcher-v2.5.0.apk"
           }
         },
         {
           "id": "dev.plume",
           "name": "Plume",
           "description": "轻量无广告的 Android TV / Google TV 桌面",
-          "stars": 465,
+          "stars": 473,
           "license": "GPL-3.0",
           "tv_friendly": true,
           "latest_release": {
@@ -936,7 +936,7 @@
           "id": "dev.luma.tv",
           "name": "Luma TV",
           "description": "仿 tvOS 风格的简洁 Android TV / Google TV 桌面",
-          "stars": 265,
+          "stars": 266,
           "license": "MIT",
           "tv_friendly": true,
           "latest_release": {
@@ -953,26 +953,26 @@
           "id": "com.tvbridge.app",
           "name": "OneTV",
           "description": "Android 电视桌面，支持直播、网页浏览、手机遥控和文件传输",
-          "stars": 271,
+          "stars": 291,
           "license": "Apache-2.0",
           "tv_friendly": true,
           "latest_release": {
-            "version": "v1.19",
-            "published_at": "2026-12-06",
+            "version": "v1.22",
+            "published_at": "2026-12-12",
             "prerelease": false,
-            "version_name": "1.19"
+            "version_name": "1.22"
           },
           "downloads": {
-            "arm64-v8a": "https://github.com/MrJelly/OneTV/releases/download/v1.19/One-1.19-arm64-v8a.apk",
-            "armeabi-v7a": "https://github.com/MrJelly/OneTV/releases/download/v1.19/One-1.19-armeabi-v7a.apk",
-            "universal": "https://github.com/MrJelly/OneTV/releases/download/v1.19/One-1.19.apk"
+            "arm64-v8a": "https://github.com/MrJelly/OneTV/releases/download/v1.22/One-1.22-arm64-v8a.apk",
+            "armeabi-v7a": "https://github.com/MrJelly/OneTV/releases/download/v1.22/One-1.22-armeabi-v7a.apk",
+            "universal": "https://github.com/MrJelly/OneTV/releases/download/v1.22/One-1.22.apk"
           }
         },
         {
           "id": "sa.urtv.home",
           "name": "UrTV",
           "description": "面向 Android TV / Google TV 的阿拉伯语桌面与屏保",
-          "stars": 274,
+          "stars": 277,
           "license": "MIT",
           "tv_friendly": true,
           "latest_release": {
@@ -1038,25 +1038,25 @@
           "id": "za.kilowatch.ultimatefilemanager.foss",
           "name": "Ultimate File Manager",
           "description": "文件管理器，单独提供 TV 版 APK",
-          "stars": 386,
+          "stars": 409,
           "license": "GPL-3.0",
           "tv_friendly": true,
           "latest_release": {
-            "version": "v2.2.9",
-            "published_at": "2026-12-04",
+            "version": "v2.3.1",
+            "published_at": "2026-12-11",
             "prerelease": false,
-            "version_name": "2.2.9-FOSS"
+            "version_name": "2.3.1-FOSS"
           },
           "downloads": {
-            "tv_universal": "https://github.com/Kilowatch/ultimate-file-manager-pro/releases/download/v2.2.9/tv-foss-release.apk",
-            "mobile_universal": "https://github.com/Kilowatch/ultimate-file-manager-pro/releases/download/v2.2.9/mobile-foss-release.apk"
+            "tv_universal": "https://github.com/Kilowatch/ultimate-file-manager-pro/releases/download/v2.3.1/tv-foss-release.apk",
+            "mobile_universal": "https://github.com/Kilowatch/ultimate-file-manager-pro/releases/download/v2.3.1/mobile-foss-release.apk"
           }
         },
         {
           "id": "app.fluffy",
           "name": "Fluffy",
           "description": "面向电视的文件管理器，界面以电视为主，支持常见压缩包浏览与解压",
-          "stars": 232,
+          "stars": 235,
           "license": "GPL-3.0",
           "tv_friendly": true,
           "latest_release": {
@@ -1077,26 +1077,26 @@
           "id": "org.localsend.localsend_app",
           "name": "LocalSend",
           "description": "局域网跨平台文件/文本传输工具",
-          "stars": 103189,
+          "stars": 103876,
           "license": "Apache-2.0",
           "tv_friendly": true,
           "latest_release": {
-            "version": "v1.19.0",
-            "published_at": "2026-11-24",
+            "version": "v1.19.1",
+            "published_at": "2026-12-12",
             "prerelease": false,
-            "version_name": "1.19.0"
+            "version_name": "1.19.1"
           },
           "downloads": {
-            "arm64-v8a": "https://github.com/localsend/localsend/releases/download/v1.19.0/LocalSend-1.19.0-android-arm64v8.apk",
-            "armeabi-v7a": "https://github.com/localsend/localsend/releases/download/v1.19.0/LocalSend-1.19.0-android-arm32v7.apk",
-            "x86_64": "https://github.com/localsend/localsend/releases/download/v1.19.0/LocalSend-1.19.0-android-x64.apk"
+            "arm64-v8a": "https://github.com/localsend/localsend/releases/download/v1.19.1/LocalSend-1.19.1-android-arm64v8.apk",
+            "armeabi-v7a": "https://github.com/localsend/localsend/releases/download/v1.19.1/LocalSend-1.19.1-android-arm32v7.apk",
+            "x86_64": "https://github.com/localsend/localsend/releases/download/v1.19.1/LocalSend-1.19.1-android-x64.apk"
           }
         },
         {
           "id": "com.playbridge.player",
           "name": "PlayBridge（TV Player）",
           "description": "开源投屏套件：手机浏览，电视播放",
-          "stars": 420,
+          "stars": 425,
           "license": "MPL-2.0",
           "notes": "alpha 阶段；此处为 TV 端播放器",
           "tv_friendly": true,
@@ -1116,7 +1116,7 @@
           "id": "io.github.jqssun.airplay",
           "name": "Android AirPlay Server",
           "description": "在 Android 设备上接收 AirPlay 投屏",
-          "stars": 1162,
+          "stars": 1182,
           "license": "GPL-3.0",
           "tv_friendly": true,
           "latest_release": {
@@ -1133,7 +1133,7 @@
           "id": "org.proninyaroslav.libretorrent",
           "name": "LibreTorrent",
           "description": "开源 BT 下载客户端",
-          "stars": 4179,
+          "stars": 4189,
           "license": "GPL-3.0",
           "tv_friendly": true,
           "latest_release": {
@@ -1175,7 +1175,7 @@
           "id": "io.github.virresh.matvt",
           "name": "MATVT",
           "description": "用电视遥控器控制的 Android TV 虚拟鼠标",
-          "stars": 399,
+          "stars": 400,
           "license": "GPL-3.0",
           "notes": "最新的 v1.0.7-pre（2022 年）是预发布版，此处取最新正式版 v1.0.6",
           "tv_friendly": true,
@@ -1193,7 +1193,7 @@
           "id": "io.github.wingedpanther.openshelf",
           "name": "OpenShelf",
           "description": "Android TV 应用商店，从 GitHub 安装开源电视应用",
-          "stars": 1364,
+          "stars": 1414,
           "license": "GPL-3.0",
           "tv_friendly": true,
           "latest_release": {
@@ -1210,7 +1210,7 @@
           "id": "com.apkupdater.ci",
           "name": "APKUpdater",
           "description": "从 GitHub/F-Droid 等来源检查并更新已安装应用",
-          "stars": 4120,
+          "stars": 4119,
           "license": "GPL-3.0",
           "tv_friendly": true,
           "latest_release": {
@@ -1227,7 +1227,7 @@
           "id": "app.flicky",
           "name": "Flicky",
           "description": "面向 Android TV 的 F-Droid 客户端，电视界面为主",
-          "stars": 491,
+          "stars": 493,
           "license": "GPL-3.0",
           "tv_friendly": true,
           "latest_release": {
@@ -1248,7 +1248,7 @@
           "id": "org.liskovsoft.androidtv.rukeyboard",
           "name": "LeanKeyboard",
           "description": "专为 Android TV/机顶盒设计的遥控器键盘",
-          "stars": 419,
+          "stars": 421,
           "license": "MIT",
           "tv_friendly": true,
           "latest_release": {
@@ -1265,7 +1265,7 @@
           "id": "com.whitedns.vpn",
           "name": "WhiteVPN",
           "description": "开源 VPN / 代理客户端，支持 Android 与 Android TV",
-          "stars": 426,
+          "stars": 430,
           "license": "GPL-3.0",
           "tv_friendly": true,
           "latest_release": {
@@ -1291,7 +1291,7 @@
           "id": "com.swordfish.lemuroid",
           "name": "Lemuroid",
           "description": "多合一复古游戏模拟器",
-          "stars": 4601,
+          "stars": 4611,
           "license": "GPL-3.0",
           "notes": "支持手柄",
           "tv_friendly": true,
@@ -1309,28 +1309,28 @@
           "id": "com.spyou.watch_app",
           "name": "Zangetsu",
           "description": "动漫、影视、漫画与轻小说聚合应用，单独提供 Android TV 版 APK",
-          "stars": 647,
+          "stars": 679,
           "license": "GPL-3.0",
           "notes": "内容来自第三方扩展源，请注意版权合规",
           "tv_friendly": true,
           "latest_release": {
-            "version": "v2.3.7",
-            "published_at": "2026-11-29",
+            "version": "v2.3.8.1",
+            "published_at": "2026-12-11",
             "prerelease": false,
-            "version_name": "2.3.7"
+            "version_name": "2.3.8.1"
           },
           "downloads": {
-            "tv_universal": "https://github.com/Spyou/Zangetsu/releases/download/v2.3.7/Zangetsu-v2.3.7-tv.apk",
-            "arm64-v8a": "https://github.com/Spyou/Zangetsu/releases/download/v2.3.7/Zangetsu-v2.3.7-arm64-v8a.apk",
-            "armeabi-v7a": "https://github.com/Spyou/Zangetsu/releases/download/v2.3.7/Zangetsu-v2.3.7-armeabi-v7a.apk",
-            "universal": "https://github.com/Spyou/Zangetsu/releases/download/v2.3.7/Zangetsu-v2.3.7-universal.apk"
+            "tv_universal": "https://github.com/Spyou/Zangetsu/releases/download/v2.3.8.1/Zangetsu-v2.3.8.1-tv.apk",
+            "arm64-v8a": "https://github.com/Spyou/Zangetsu/releases/download/v2.3.8.1/Zangetsu-v2.3.8.1-arm64-v8a.apk",
+            "armeabi-v7a": "https://github.com/Spyou/Zangetsu/releases/download/v2.3.8.1/Zangetsu-v2.3.8.1-armeabi-v7a.apk",
+            "universal": "https://github.com/Spyou/Zangetsu/releases/download/v2.3.8.1/Zangetsu-v2.3.8.1-universal.apk"
           }
         },
         {
           "id": "deckers.thibault.aves.libre",
           "name": "Aves",
           "description": "注重隐私与元数据的图库",
-          "stars": 5648,
+          "stars": 5667,
           "license": "BSD-3-Clause",
           "tv_friendly": true,
           "latest_release": {
@@ -1349,7 +1349,7 @@
           "id": "com.neilturner.aerialviews",
           "name": "Aerial Views",
           "description": "Apple TV 风格航拍视频屏保",
-          "stars": 1244,
+          "stars": 1254,
           "license": "GPL-3.0",
           "tv_friendly": true,
           "latest_release": {
@@ -1366,7 +1366,7 @@
           "id": "com.hentaipark.hentai_park",
           "name": "HentaiPark",
           "description": "成人内容聚合客户端，涵盖图集、视频、音声、小说与游戏",
-          "stars": 10727,
+          "stars": 14518,
           "license": "AGPL-3.0",
           "notes": "内容来自第三方站点，请注意版权合规。官方推荐 Android 手机版，安装包没有电视启动器入口；v0.16.x 仍为 pre-release，此处取最新正式版",
           "tv_friendly": false,
